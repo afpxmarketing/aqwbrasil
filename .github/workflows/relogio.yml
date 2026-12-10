@@ -1,0 +1,48 @@
+# Relógio dos robôs.
+# Os agendamentos (schedule) do GitHub não estão disparando neste repositório,
+# então este relógio faz o papel deles: fica ligado por quase 6 horas,
+# dispara o robô de notícias a cada 15 min (nos minutos :00, :15, :30, :45)
+# e o robô de guias uma vez por dia, às 9h de Brasília (12h UTC).
+# No fim, religa a si mesmo. Se ele parar, basta rodá-lo de novo em
+# Actions → Relógio dos robôs → Run workflow.
+name: Relógio dos robôs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: relogio
+  cancel-in-progress: false
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Disparar os robôs no horário
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          fim=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$fim" ]; do
+            agora=$(date -u +%H:%M)
+            echo "$agora notícias"
+            gh workflow run robo.yml -R "$REPO" --ref main || echo "falhou ao disparar notícias"
+            if [ "$(date -u +%H)" = "12" ] && [ "$(date -u +%M)" -lt 15 ]; then
+              echo "$agora guias do dia"
+              gh workflow run guias.yml -R "$REPO" --ref main || echo "falhou ao disparar guias"
+            fi
+            # Dorme até o próximo quarto de hora (:00, :15, :30, :45).
+            sleep $(( 900 - $(date +%s) % 900 + 5 ))
+          done
+
+      - name: Religar o relógio
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run relogio.yml -R "${{ github.repository }}" --ref main
