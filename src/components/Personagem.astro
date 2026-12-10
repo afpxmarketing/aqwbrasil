@@ -9,7 +9,8 @@ const base = swf ? swf.replace(/[^/]*$/, '').replace(/etc\/chardetail\/$/, '') :
   <div class="personagem vidro" data-swf={swf} data-fv={flashvars} data-base={base}>
     <div class="personagem-palco">
       <img class="personagem-poster" src={poster} alt="" loading="lazy" decoding="async" />
-      <p class="personagem-status" role="status">Carregando {nome}…</p>
+      <button type="button" class="btn primary personagem-botao">Ver personagem animado</button>
+      <p class="personagem-status" role="status" hidden></p>
     </div>
     <p class="muted personagem-nota">Personagem renderizado com o <a href="https://ruffle.rs" rel="noopener" target="_blank">Ruffle</a> a partir do player oficial da Artix. Se não aparecer, veja na <a href={`https://account.aq.com/CharPage?id=${encodeURIComponent(nome)}`} rel="noopener" target="_blank">character page oficial</a>.</p>
   </div>
@@ -27,6 +28,8 @@ const base = swf ? swf.replace(/[^/]*$/, '').replace(/etc\/chardetail\/$/, '') :
     }
     function iniciar() {
       if (iniciado) return; iniciado = true;
+      box.querySelector('.personagem-botao').hidden = true;
+      status.hidden = false; status.textContent = 'Carregando o personagem…';
       window.RufflePlayer = window.RufflePlayer || {};
       window.RufflePlayer.config = { autoplay: 'on', unmuteOverlay: 'hidden', splashScreen: false, contextMenu: 'off', letterbox: 'on', allowScriptAccess: false, warnOnUnsupportedContent: false, showSwfDownload: false };
       var s = document.createElement('script');
@@ -40,15 +43,12 @@ const base = swf ? swf.replace(/[^/]*$/, '').replace(/etc\/chardetail\/$/, '') :
         var player = ruffle.createPlayer();
         player.style.width = '100%'; player.style.height = '100%';
         palco.appendChild(player);
-        player.load({ url: box.dataset.swf, parameters: box.dataset.fv, base: box.dataset.base, backgroundColor: '#FEF0C1' })
+        player.load({ url: box.dataset.swf, parameters: box.dataset.fv.replace(/^&/, ''), backgroundColor: '#FEF0C1' })
           .then(function () { box.classList.add('pronto'); })
           .catch(falhou);
         player.addEventListener('loadedmetadata', function () { box.classList.add('pronto'); });
       } catch (e) { falhou(); }
     }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); iniciar(); } }, { rootMargin: '200px' });
-      io.observe(box);
-    } else iniciar();
+    box.querySelector('.personagem-botao').addEventListener('click', iniciar);
   })();
 </script>

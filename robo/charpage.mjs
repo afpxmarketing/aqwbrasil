@@ -78,6 +78,7 @@ async function main() {
   const fv = html.match(/flashvars\s*[=:]\s*["'`]([^"'`]+)["'`]/i) || html.match(/name=["']flashvars["']\s+value=["']([^"']+)["']/i)
     || html.match(/parameters\s*[=:]\s*["'`]([^"'`]+)["'`]/i);
   const flashvars = fv ? fv[1].replace(/&amp;/g, '&') : atual?.flashvars || null;
+  if (process.env.DEBUG_PLAYER) { for (const m of html.matchAll(/[^\n]{0,400}(characterB|RufflePlayer|swfobject|embedSWF|ExternalInterface|flashvars)[^\n]{0,600}/gi)) console.log('PLAYER>>', m[0].replace(/intColor[^&]*&/g,'').slice(0,1000)); for (const m of html.matchAll(/<script[^>]*src=["']([^"']+)/gi)) console.log('SCRIPT>>', m[1]); }
   console.log(`(player: swf=${swf ? 'ok' : 'não achado'}, flashvars=${flashvars ? flashvars.length + ' chars' : 'não achados'})`);
   if (!flashvars) {
     const trecho = html.match(/[^\n]{0,200}(characterB|ruffle|flashvars|swfobject)[^\n]{0,300}/i);

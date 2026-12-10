@@ -289,10 +289,13 @@ img{max-width:100%}
 
 /* ---------- ficha do personagem ---------- */
 .ficha{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:'personagem resumo' 'personagem equip';gap:18px}
-.ficha-personagem{grid-area:personagem}.ficha-resumo{grid-area:resumo}.ficha-equip{grid-area:equip}
-.personagem{padding:8px;border-radius:var(--r-g);height:100%;display:flex;flex-direction:column}
-.personagem-palco{position:relative;flex:1;min-height:320px;aspect-ratio:550/350;border-radius:calc(var(--r-g) - 8px);overflow:hidden;background:#FEF0C1}
-.personagem-palco ruffle-player,.personagem-palco ruffle-object{position:absolute;inset:0;width:100%;height:100%}
+.ficha>*{min-width:0}
+.ficha-personagem{grid-area:personagem;min-width:0}.ficha-resumo{grid-area:resumo}.ficha-equip{grid-area:equip}
+.personagem{padding:8px;border-radius:var(--r-g);height:100%;display:flex;flex-direction:column;overflow:hidden;max-width:100%}
+.personagem-palco{position:relative;width:100%;max-width:100%;min-height:0;aspect-ratio:550/350;contain:size layout paint;border-radius:calc(var(--r-g) - 8px);overflow:hidden;background:#FEF0C1}
+.personagem-palco ruffle-player,.personagem-palco ruffle-object{position:absolute !important;inset:0;width:100% !important;height:100% !important;max-width:100%;display:block}
+.personagem-botao{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;white-space:nowrap}
+.personagem.pronto .personagem-botao{display:none}
 .personagem-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;transition:opacity .4s}
 .personagem.pronto .personagem-poster,.personagem.pronto .personagem-status{opacity:0;pointer-events:none}
 .personagem-status{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;white-space:nowrap}
