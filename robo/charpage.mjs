@@ -56,17 +56,36 @@ async function main() {
       const rb = await fetch(`${BASE}/CharPage/Badges?ccid=${ccid}`, { headers: { 'user-agent': UA, accept: 'application/json' } });
       if (rb.ok) {
         const lista = await rb.json();
-        badges = (Array.isArray(lista) ? lista : []).map((b) => ({
-          titulo: b.sTitle || b.title || '',
-          categoria: b.sCategory || b.category || 'Outras',
-          descricao: (b.sDesc || b.description || '').replace(/<[^>]+>/g, '').trim(),
-        })).filter((b) => b.titulo);
+        const arr = Array.isArray(lista) ? lista : [];
+        if (arr[0]) console.log(`(campos de uma badge: ${JSON.stringify(arr[0]).slice(0, 400)})`);
+        const base = await baseDasImagens(html, arr);
+        badges = arr.map((b) => {
+          const arq = arquivoDaBadge(b);
+          return {
+            titulo: b.sTitle || b.title || '',
+            categoria: b.sCategory || b.category || 'Outras',
+            descricao: (b.sDesc || b.description || '').replace(/<[^>]+>/g, '').trim(),
+            ...(arq && base && { imagem: /^https?:/.test(arq) ? arq : base + arq.replace(/^\//, '') }),
+          };
+        }).filter((b) => b.titulo);
+        console.log(`(imagens das badges: ${base || 'base não encontrada'})`);
       } else console.log(`(badges: HTTP ${rb.status}, mantendo as anteriores)`);
     } catch (e) { console.log(`(badges: ${e.message}, mantendo as anteriores)`); }
   } else console.log('(ccid não encontrado na página; badges mantidas)');
 
+  // Parâmetros do personagem para o player (characterB.swf) que a página oficial usa.
+  const swf = (html.match(/https?:\/\/game\.aq\.com\/[^"'\s]*chardetail\/[^"'\s]*\.swf[^"'\s]*/i) || [])[0] || atual?.swf || null;
+  const fv = html.match(/flashvars\s*[=:]\s*["'`]([^"'`]+)["'`]/i) || html.match(/name=["']flashvars["']\s+value=["']([^"']+)["']/i)
+    || html.match(/parameters\s*[=:]\s*["'`]([^"'`]+)["'`]/i);
+  const flashvars = fv ? fv[1].replace(/&amp;/g, '&') : atual?.flashvars || null;
+  console.log(`(player: swf=${swf ? 'ok' : 'não achado'}, flashvars=${flashvars ? flashvars.length + ' chars' : 'não achados'})`);
+  if (!flashvars) {
+    const trecho = html.match(/[^\n]{0,200}(characterB|ruffle|flashvars|swfobject)[^\n]{0,300}/i);
+    if (trecho) console.log(`(trecho do player: ${trecho[0].replace(/\s+/g, ' ').slice(0, 500)})`);
+  }
+
   const novo = {
-    nome, nivel, ...ficha,
+    nome, nivel, ...ficha, swf, flashvars,
     links: Object.fromEntries(Object.values(ficha).filter((v) => links[v]).map((v) => [v, links[v]])),
     badges,
     url,
@@ -78,6 +97,38 @@ async function main() {
     await fs.writeFile(ARQ, JSON.stringify({ ...novo, atualizado: new Date().toISOString() }, null, 2) + '\n');
   }
   if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `ficha=${igual || TESTE ? 0 : 1}\n`);
+}
+
+function arquivoDaBadge(b) {
+  for (const [k, v] of Object.entries(b)) {
+    if (typeof v === 'string' && /file|img|image|icon|art/i.test(k) && /\.(png|jpe?g|gif|webp|swf)$/i.test(v)) return v;
+  }
+  for (const v of Object.values(b)) if (typeof v === 'string' && /\.(png|jpe?g|gif|webp)$/i.test(v)) return v;
+  return null;
+}
+
+// Descobre a pasta das imagens: procura no HTML/JS da página e confirma com um arquivo real.
+async function baseDasImagens(html, badges) {
+  const exemplo = badges.map(arquivoDaBadge).find(Boolean);
+  if (!exemplo) return null;
+  if (/^https?:/.test(exemplo)) return '';
+  const candidatas = new Set();
+  const achar = (txt) => { for (const m of txt.matchAll(/["'`]((?:https?:)?\/\/[^"'`]*?\/(?:[\w-]*badges?[\w-]*)\/)/gi)) candidatas.add(m[1].startsWith('//') ? 'https:' + m[1] : m[1]); };
+  achar(html);
+  for (const m of html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)) {
+    const src = new URL(m[1], BASE).toString();
+    if (!/aq\.com/.test(src)) continue;
+    try { const r = await fetch(src, { headers: { 'user-agent': UA } }); if (r.ok) achar(await r.text()); } catch {}
+  }
+  for (const m of html.matchAll(/["'](\/[\w\/-]*badges?[\w-]*\/)/gi)) candidatas.add(BASE + m[1]);
+  ['https://www.aq.com/images/badges/', 'https://account.aq.com/images/badges/', 'https://game.aq.com/game/gamefiles/badges/', 'https://www.aq.com/media/badges/'].forEach((c) => candidatas.add(c));
+  for (const c of candidatas) {
+    try {
+      const r = await fetch(c + exemplo.replace(/^\//, ''), { method: 'GET', headers: { 'user-agent': UA } });
+      if (r.ok && /image|octet|shockwave/i.test(r.headers.get('content-type') || '')) return c;
+    } catch {}
+  }
+  return null;
 }
 
 async function lerJson(arq, padrao) {
