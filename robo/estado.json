@@ -2,7 +2,8 @@
   "fontes": {
     "infinity-posts": "2026-12-10T11:43:03.267Z",
     "aqw-design-notes": "2026-12-10T12:04:48.869Z",
-    "aq3d-news": "2026-12-10T12:04:49.096Z"
+    "aq3d-news": "2026-12-10T12:04:49.096Z",
+    "infinity-quick-posts": "2026-12-10T22:39:52.627Z"
   },
   "vistos": {
     "https://www.aq.com/gamedesignnotes/aqw-frostvalgifting2026-4dec26-10545": "2026-12-09T23:00:00.000Z",
@@ -43,7 +44,23 @@
     "https://aq3d.com/news/frostval-2026-bundles-plus-new-daily-boss/": "2026-12-10T12:06:24.422Z",
     "https://www.aq.com/gamedesignnotes/aqw-frostvalreturns-4dec26-10542": "2026-12-10T12:06:56.867Z",
     "https://www.aq.com/gamedesignnotes/aqw-holidayacbonus-4dec26-10543": "2026-12-10T12:07:20.634Z",
-    "https://www.aq.com/gamedesignnotes/aqw-frostvalgiftingrewardpoll-4dec26-10544": "2026-12-10T12:07:44.843Z"
+    "https://www.aq.com/gamedesignnotes/aqw-frostvalgiftingrewardpoll-4dec26-10544": "2026-12-10T12:07:44.843Z",
+    "https://aq2d.com/quick-posts/cutscene_face_off/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/battleon-briefing-vol-19/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/breakthrough_cutscenes/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/foundertowerstatues/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/battleon-briefing-vol-18/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/new_kickstarter_post_pirate_prerelease/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/friday_the_sneevilteenth/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/cry_and_run_home_to_mamma/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/battleon-briefing-vol-17/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/dark_fantasy/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/battleon-briefing-vol-16/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/mogloween_2026/": "ignorado-backfill",
+    "https://aq2d.com/quick-posts/battleon-briefing-vol-20/": "antigo",
+    "https://aq2d.com/quick-posts/major_cutscene_victory/": "2026-12-10T22:40:11.333Z"
   },
-  "falhas": {}
+  "falhas": {
+    "https://aq2d.com/quick-posts/battleon-briefing-vol-21/": 1
+  }
 }
