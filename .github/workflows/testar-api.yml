@@ -1,0 +1,16 @@
+# Teste manual das APIs em produção (ranking e enquete).
+name: Testar APIs
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          S=https://aqwbrasil.com.br
+          echo "--- enquete GET"; curl -s -w " [%{http_code}]\n" $S/api/enquete.php
+          echo "--- ranking POST ldonator"; curl -s -w " [%{http_code}]\n" -X POST -H 'content-type: application/json' -d '{"nome":"ldonator"}' $S/api/ranking.php
+          echo "--- ranking POST inexistente"; curl -s -w " [%{http_code}]\n" -X POST -H 'content-type: application/json' -d '{"nome":"zzqxnaoexiste9182"}' $S/api/ranking.php
+          echo "--- ranking GET"; curl -s -w " [%{http_code}]\n" $S/api/ranking.php
+          echo "--- base direto (deve ser 404)"; curl -s -o /dev/null -w "[%{http_code}]\n" $S/api/_base.php
+          echo "--- aqwdle.json"; curl -s -o /dev/null -w "[%{http_code}]\n" $S/dados/aqwdle.json
+          echo "--- GTM na home"; curl -s $S/ | grep -o "GTM-NBM36FJ9" | head -1
