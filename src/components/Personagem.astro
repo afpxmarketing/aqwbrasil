@@ -31,7 +31,7 @@ const base = swf ? swf.replace(/[^/]*$/, '').replace(/etc\/chardetail\/$/, '') :
       box.querySelector('.personagem-botao').hidden = true;
       status.hidden = false; status.textContent = 'Carregando o personagem…';
       window.RufflePlayer = window.RufflePlayer || {};
-      window.RufflePlayer.config = { autoplay: 'on', unmuteOverlay: 'hidden', splashScreen: false, contextMenu: 'off', letterbox: 'on', allowScriptAccess: false, warnOnUnsupportedContent: false, showSwfDownload: false };
+      window.RufflePlayer.config = { autoplay: 'on', unmuteOverlay: 'hidden', splashScreen: false, contextMenu: 'off', letterbox: 'on', allowScriptAccess: true, scale: 'showAll', quality: 'high', wmode: 'opaque', backgroundColor: '#FEF0C1', warnOnUnsupportedContent: false, showSwfDownload: false };
       var s = document.createElement('script');
       s.src = 'https://unpkg.com/@ruffle-rs/ruffle';
       s.onload = montar; s.onerror = falhou;
@@ -43,7 +43,7 @@ const base = swf ? swf.replace(/[^/]*$/, '').replace(/etc\/chardetail\/$/, '') :
         var player = ruffle.createPlayer();
         player.style.width = '100%'; player.style.height = '100%';
         palco.appendChild(player);
-        player.load({ url: box.dataset.swf, parameters: box.dataset.fv.replace(/^&/, ''), backgroundColor: '#FEF0C1' })
+        player.load({ url: box.dataset.swf, parameters: box.dataset.fv, allowScriptAccess: true, scale: 'showAll', quality: 'high', backgroundColor: '#FEF0C1' })
           .then(function () { box.classList.add('pronto'); })
           .catch(falhou);
         player.addEventListener('loadedmetadata', function () { box.classList.add('pronto'); });
