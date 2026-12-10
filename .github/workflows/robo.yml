@@ -1,3 +1,4 @@
+# Agendamento reativado em 2026-12-10 (commit atribuído a uma conta do GitHub).
 # Robô de notícias: a cada 15 minutos confere os sites oficiais,
 # escreve as matérias novas, gera o site e entrega no ramo "site".
 # A Hostinger está ligada a esse ramo e publica sozinha a cada atualização.

@@ -1,3 +1,4 @@
+# Agendamento reativado em 2026-12-10 (commit atribuído a uma conta do GitHub).
 # Robô de guias: a cada hora escreve os próximos guias da fila
 # (robo/guias-fila.json) a partir da AQW Wiki e publica o site.
 name: Robô de guias
