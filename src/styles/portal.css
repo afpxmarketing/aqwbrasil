@@ -447,7 +447,10 @@ img{max-width:100%}
 @media (min-width:861px){
   .capa-fantasia .capa-heroi{width:140%}
   .capa-fantasia .capa-esq{transform:translateX(12%)}
-  .capa-fantasia .capa-dir{transform:translateX(-12%)}
+  .capa-fantasia .capa-dir{width:180%;transform:translateX(-12%)}
+}
+@media (max-width:860px){
+  .capa-fantasia .capa-dir{margin-top:48px;transform:scale(1.26) translateX(-4%)}
 }
 
 /* ===== Navegação com mais itens ===== */
