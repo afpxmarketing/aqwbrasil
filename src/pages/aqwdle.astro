@@ -14,7 +14,7 @@ import TopoCena from '../components/TopoCena.astro';
       <h2 id="t-dle" class="sr-only">Desafio de hoje</h2>
       <div class="dle-grade">
         <div class="vidro dle-painel">
-          <div class="dle-imagem" data-dle-imagem hidden><img alt="Imagem da classe (dica)" referrerpolicy="no-referrer" /></div>
+          <div class="dle-imagem" data-dle-imagem hidden><img alt="Ícone de uma habilidade da classe (dica)" referrerpolicy="no-referrer" /></div>
           <ol class="dle-dicas" data-dle-dicas></ol>
           <form class="dle-form" data-dle-form autocomplete="off">
             <label class="sr-only" for="dle-palpite">Seu palpite</label>
@@ -73,14 +73,15 @@ import TopoCena from '../components/TopoCena.astro';
       }
       function dicas() {
         var r = resposta, d = [];
-        var custo = [r.preco, r.tags && r.tags.length ? r.tags.join(', ') : null].filter(Boolean).join(' · ');
-        d.push({ t: 'Como se paga', v: custo || 'Sem preço listado na Wiki' });
+        var preco = r.preco && !/^n\/?a$/i.test(r.preco) ? r.preco : null;
+        var custo = [preco, r.tags && r.tags.length ? r.tags.join(', ') : null].filter(Boolean).join(' · ');
+        d.push({ t: 'Como se consegue', v: custo || 'Sem preço: vem de merge shop ou de recompensa' });
         if (r.local) d.push({ t: 'Onde consegue', v: mascarar(r.local) });
         if (r.descricao) d.push({ t: 'Descrição', v: mascarar(r.descricao) });
-        if (r.imagem) d.push({ t: 'Imagem', img: 14 });
+        if (r.imagem) d.push({ t: 'Ícone de habilidade', img: 6 });
         var letras = r.nome.replace(/[^A-Za-z0-9]/g, '').length;
         d.push({ t: 'Nome', v: 'Começa com "' + r.nome[0].toUpperCase() + '", tem ' + letras + ' letras e ' + r.nome.split(/\s+/).length + (r.nome.split(/\s+/).length === 1 ? ' palavra' : ' palavras') });
-        if (r.imagem) d.push({ t: 'Imagem mais nítida', img: 4 });
+        if (r.imagem) d.push({ t: 'Ícone sem borrão', img: 0 });
         return d;
       }
       function desenhar() {
@@ -89,7 +90,7 @@ import TopoCena from '../components/TopoCena.astro';
         var ol = $('[data-dle-dicas]'); ol.replaceChildren();
         var blur = null;
         todas.slice(0, abertas).forEach(function (d) {
-          if (d.img) { blur = d.img; return; }
+          if ('img' in d) { blur = d.img; return; }
           var li = document.createElement('li');
           var b = document.createElement('strong'); b.textContent = d.t + ': ';
           li.append(b, document.createTextNode(d.v)); ol.appendChild(li);
@@ -99,7 +100,7 @@ import TopoCena from '../components/TopoCena.astro';
           caixa.hidden = false;
           var img = caixa.querySelector('img');
           if (img.getAttribute('src') !== resposta.imagem) { img.src = resposta.imagem; img.onerror = function () { caixa.hidden = true; }; }
-          img.style.filter = estado.fim ? 'none' : 'blur(' + blur + 'px) saturate(.7)';
+          img.style.filter = estado.fim || !blur ? 'none' : 'blur(' + blur + 'px) saturate(.7)';
         } else caixa.hidden = true;
         var ul = $('[data-dle-palpites]'); ul.replaceChildren();
         estado.palpites.forEach(function (g) {

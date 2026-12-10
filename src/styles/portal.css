@@ -531,3 +531,4 @@ img{max-width:100%}
 .dle-imagem[hidden],.dle-fim[hidden],.dle-sugestoes[hidden]{display:none}
 .dle-fim .actions{justify-content:flex-start}
 @media (max-width:1560px) and (min-width:861px){.brand-bar nav a{padding:0 12px;letter-spacing:.02em}.brand-bar .wrap>.btn.primary{display:none}}
+.dle-imagem img{width:96px;height:96px;object-fit:contain;border-radius:12px}

@@ -90,13 +90,14 @@ async function lerClasse({ slug, nome }) {
   if (/legend/i.test(texto.slice(0, 400))) tags.push('Legend');
   if (/rare/i.test(raridade || '')) tags.push('Rare');
   if (!descricao && !local) return null;
+  if (/test|trial|preview|\(ioda\)/i.test(titulo)) return null;
   return {
-    nome: titulo.replace(/\s*\([^)]*\)\s*$/g, '').trim(),
+    nome: limparNome(titulo),
     slug,
     local: local?.slice(0, 160) || null,
     preco: preco?.slice(0, 80) || null,
     raridade: raridade?.slice(0, 40) || null,
-    descricao: descricao?.replace(/^Recommended enhancements?:[^.]*\.\s*/i, '').slice(0, 400) || null,
+    descricao: descricao?.replace(/\[[^\]]*\]\s*/g, '').replace(/Recommended enhancements?:[^.]*\.?\s*/gi, '').trim().slice(0, 400) || null,
     tags: [...new Set(tags)],
     imagem: img ? (img.startsWith('//') ? 'https:' + img : img) : null,
   };
@@ -124,6 +125,12 @@ async function main() {
   if (TESTE || classes.length < 30) { if (classes.length < 30) console.log('poucas classes lidas; arquivo mantido'); return; }
   await fs.mkdir(path.dirname(ARQ), { recursive: true });
   await fs.writeFile(ARQ, JSON.stringify({ fonte: `${WIKI}/classes`, licenca: 'CC BY-SA 3.0', atualizado: new Date().toISOString(), classes }) + '\n');
+}
+
+function limparNome(n) {
+  let antes;
+  do { antes = n; n = n.replace(/\s*\((class|merge|0 ac|legend|non-legend|ac|ioda)\)\s*$/i, ''); } while (n !== antes);
+  return n.trim();
 }
 
 function hash(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
