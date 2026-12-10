@@ -1,0 +1,69 @@
+# Robô de guias: a cada hora escreve os próximos guias da fila
+# (robo/guias-fila.json) a partir da AQW Wiki e publica o site.
+name: Robô de guias
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Mesmo grupo do robô de notícias: os dois nunca rodam ao mesmo tempo.
+concurrency:
+  group: robo
+  cancel-in-progress: false
+
+jobs:
+  guias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Escrever os próximos guias
+        id: guias
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GUIAS_POR_RODADA: ${{ vars.GUIAS_POR_RODADA || '3' }}
+        run: node robo/guias.mjs
+
+      - name: Salvar guias no repositório
+        run: |
+          git config user.name "robo-aqwbrasil"
+          git config user.email "robo@users.noreply.github.com"
+          git add src/content/guias robo/estado-guias.json robo/novas-guias.json
+          git diff --cached --quiet || (git commit -m "Guias: ${{ steps.guias.outputs.guias }} novo(s)" && git pull --rebase && git push)
+
+      - name: Gerar o site
+        id: build
+        if: steps.guias.outputs.guias != '0' && steps.guias.outputs.guias != ''
+        run: npm run build
+
+      - name: Entregar no ramo "site" (a Hostinger publica dele)
+        if: steps.build.outcome == 'success'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: site
+          publish_dir: ./dist
+          force_orphan: true
+          enable_jekyll: true
+          user_name: robo-aqwbrasil
+          user_email: robo@users.noreply.github.com
+          commit_message: Site atualizado
+
+      - name: Avisar Bing, IAs e Google
+        if: steps.build.outcome == 'success'
+        run: |
+          sleep 60
+          npm run avisar

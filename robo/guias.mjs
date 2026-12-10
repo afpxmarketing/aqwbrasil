@@ -1,0 +1,241 @@
+// =============================================================
+//  ROBÔ DE GUIAS
+//  Pega os próximos assuntos de robo/guias-fila.json, pesquisa cada um
+//  na AQW Wiki (conteúdo CC BY-SA 3.0), e pede à IA um guia ORIGINAL em
+//  português, assinado pelo Ldonator, usando só os fatos da Wiki.
+//  Cada guia sai com as páginas consultadas como fonte e a licença.
+//
+//  Uso: node robo/guias.mjs [--teste]     GUIAS_POR_RODADA=3 (padrão)
+// =============================================================
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import * as cheerio from 'cheerio';
+import { AUTOR, SITE } from '../site.config.mjs';
+
+const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ARQ_FILA = path.join(RAIZ, 'robo/guias-fila.json');
+const ARQ_ESTADO = path.join(RAIZ, 'robo/estado-guias.json');
+const ARQ_NOVAS = path.join(RAIZ, 'robo/novas-guias.json');
+const PASTA = path.join(RAIZ, 'src/content/guias');
+const WIKI = 'http://aqwwiki.wikidot.com';
+const TESTE = process.argv.includes('--teste');
+const POR_RODADA = Number(process.env.GUIAS_POR_RODADA || 3);
+const MODELO = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
+const MAX_TENTATIVAS = 2;
+const UA = `${SITE.nome}-guias/1.0 (+${SITE.url})`;
+
+const ARTES = {
+  sombrio: ['/assets/necromancer-guard.webp', '/assets/necromancer-air.webp', '/assets/ldonator.webp'],
+  luz: ['/assets/artix-guard.webp', '/assets/artix-air.webp', '/assets/artix-strike.webp'],
+};
+const SOMBRIO = /dark|doom|shadow|necro|void|legion|chaos|blood|death|undead|vampire|lich|abyss|nulgath|nation|evil|corrupt|night|lycan|witch|reaper|soul/i;
+
+async function main() {
+  if (!TESTE && !process.env.ANTHROPIC_API_KEY) {
+    console.log('ANTHROPIC_API_KEY não configurada: nenhum guia escrito.');
+    return saida(0);
+  }
+  const fila = JSON.parse(await fs.readFile(ARQ_FILA, 'utf8'));
+  const estado = await lerJson(ARQ_ESTADO, { feitos: {}, falhas: {} });
+  const existentes = new Set((await fs.readdir(PASTA).catch(() => [])).map((f) => f.replace(/\.md$/, '')));
+
+  const pendentes = fila.filter((t) => !estado.feitos[t.id] && !existentes.has(t.id));
+  const lote = pendentes.slice(0, POR_RODADA);
+  console.log(`${pendentes.length} guia(s) na fila; escrevendo ${lote.length} nesta rodada.\n`);
+
+  const novos = [];
+  for (const tema of lote) {
+    try {
+      const paginas = await pesquisar(tema);
+      if (!paginas.length) throw new Error('nenhuma página da Wiki encontrada');
+      console.log(`• ${tema.tema}: ${paginas.length} página(s) da Wiki`);
+      if (TESTE) { paginas.forEach((p) => console.log(`   ${p.url} (${p.texto.length} chars)`)); continue; }
+      const g = await escrever(tema, paginas);
+      if (g.pular) {
+        estado.feitos[tema.id] = `pulado: ${g.motivo || 'sem fatos suficientes'}`;
+        console.log(`   – pulado: ${g.motivo}`);
+        continue;
+      }
+      await salvar(tema, g, paginas);
+      estado.feitos[tema.id] = new Date().toISOString();
+      delete estado.falhas[tema.id];
+      novos.push(`/guias/${tema.id}/`);
+      console.log(`   ✓ ${g.titulo}`);
+    } catch (e) {
+      const n = (estado.falhas[tema.id] || 0) + 1;
+      estado.falhas[tema.id] = n;
+      console.error(`✗ ${tema.tema} (tentativa ${n}): ${e.message}`);
+      if (n >= MAX_TENTATIVAS) { estado.feitos[tema.id] = `desistiu: ${e.message}`; delete estado.falhas[tema.id]; }
+    }
+  }
+  if (!TESTE) {
+    await fs.writeFile(ARQ_ESTADO, JSON.stringify(estado, null, 2) + '\n');
+    await fs.writeFile(ARQ_NOVAS, JSON.stringify(novos, null, 2) + '\n');
+  }
+  console.log(`\nFim: ${novos.length} guia(s) novo(s).`);
+  return saida(novos.length);
+}
+
+async function saida(n) {
+  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `guias=${n}\n`);
+}
+
+// ---------- Wiki ----------
+
+async function baixar(url) {
+  const r = await fetch(url, { headers: { 'user-agent': UA } });
+  if (!r.ok) return null;
+  return r.text();
+}
+
+function paginaValida(html) {
+  if (!html) return false;
+  const $ = cheerio.load(html);
+  const txt = $('#page-content').text();
+  return txt.trim().length > 80 && !/does not \(yet\) exist|page does not exist/i.test(txt);
+}
+
+function textoDaPagina(html) {
+  const $ = cheerio.load(html);
+  const c = $('#page-content');
+  c.find('script, style, .page-tags, .footnotes-footer').remove();
+  c.find('br').replaceWith('\n');
+  c.find('tr').each((_, tr) => { $(tr).append('\n'); });
+  c.find('td, th').each((_, td) => { $(td).append(' | '); });
+  c.find('p, li, h1, h2, h3, h4, div').each((_, el) => { $(el).append('\n'); });
+  const titulo = $('#page-title').text().trim();
+  const texto = c.text().replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  return { titulo, texto };
+}
+
+async function buscarNaWiki(consulta) {
+  const html = await baixar(`${WIKI}/search:site/q/${encodeURIComponent(consulta)}`);
+  if (!html) return [];
+  const $ = cheerio.load(html);
+  return $('.search-results .item .title a, .search-results .title a').map((_, a) => $(a).attr('href')).get()
+    .filter((h) => h && h.startsWith(WIKI)).slice(0, 2);
+}
+
+async function pesquisar(tema) {
+  const urls = [];
+  for (const s of tema.slugs || []) {
+    const u = `${WIKI}/${s}`;
+    if (urls.some((x) => x.u === u)) continue;
+    const html = await baixar(u);
+    if (paginaValida(html)) urls.push({ u, html });
+    if (urls.length >= (tema.tipo === 'badges' || tema.tipo === 'geral' ? 5 : 1)) break;
+  }
+  if (!urls.length) {
+    for (const q of (tema.consultas || []).slice(0, 2)) {
+      for (const u of await buscarNaWiki(q)) {
+        if (urls.some((x) => x.u === u)) continue;
+        const html = await baixar(u);
+        if (paginaValida(html)) urls.push({ u, html });
+      }
+      if (urls.length) break;
+    }
+  }
+  // Classes: segue também a página de quests/loja ligada à classe.
+  const extras = [];
+  if (tema.tipo === 'classe' && urls[0]) {
+    const $ = cheerio.load(urls[0].html);
+    $('#page-content a[href]').each((_, a) => {
+      const h = $(a).attr('href') || '';
+      const t = $(a).text();
+      const abs = h.startsWith('/') ? WIKI + h : h;
+      if (abs.startsWith(WIKI) && (/-s-quests|quests$/i.test(abs) || /quests/i.test(t)) && !extras.includes(abs)) extras.push(abs);
+    });
+  }
+  for (const u of extras.slice(0, 2)) {
+    const html = await baixar(u);
+    if (paginaValida(html)) urls.push({ u, html });
+  }
+  return urls.map(({ u, html }) => ({ url: u, ...textoDaPagina(html) }));
+}
+
+// ---------- IA ----------
+
+const INSTRUCOES = `
+Você é ${AUTOR.nome}, editor-chefe do ${SITE.nome}, escrevendo um GUIA ATEMPORAL de AdventureQuest Worlds
+para o acervo do portal. O público é o jogador brasileiro.
+
+REGRAS DE CONTEÚDO (obrigatórias)
+- Use SOMENTE os fatos do material da AQW Wiki fornecido. Não invente itens, quantidades, mapas, drops,
+  preços, requisitos nem datas. Se o material não diz algo, não diga (ou diga que a Wiki não informa).
+- NÃO traduza frase por frase: organize e explique com suas palavras, como um guia didático.
+- Nomes de itens, classes, mapas, monstros, quests e badges ficam em INGLÊS, exatamente como no jogo.
+  Quando citar um mapa, pode indicar o comando: /join nome-do-mapa (só se o nome do mapa estiver no material).
+- Se o material não tiver fatos suficientes para um guia útil (ex.: página vazia ou só uma linha),
+  responda {"pular": true, "motivo": "explicação curta"}.
+
+ESTRUTURA
+- Primeiro parágrafo: o que é, para quem serve e o que o leitor vai conseguir com o guia.
+- Seções com "## " e subtítulos descritivos. Use listas para requisitos, passos, itens e quantidades.
+- Classes: como conseguir (requisitos, quests/loja, itens), como joga (tabela de skills se houver dados),
+  enhancement recomendado se o material disser.
+- Sagas/missões: onde começa, ordem das partes, recompensas importantes.
+- Badges: como funciona cada badge do grupo que aparecer no material; agrupe por tipo; diga quando é
+  promocional/de compra ou de evento passado se o material indicar.
+- Termine com "## Dica do Ldonator": conselho prático baseado no material (sem inventar fatos).
+- Tom: claro, de jogador pra jogador, português do Brasil.
+
+SEO
+- titulo: até 70 caracteres, com o nome principal no começo. Ex.: "Void Highlord: como conseguir a classe no AQW".
+- descricao: 140 a 160 caracteres.
+- faq: 2 a 4 perguntas que um jogador faria no Google ou no ChatGPT, respostas curtas e completas.
+- tags: 3 a 6, minúsculas.
+- nivel: "Iniciante", "Intermediário" ou "Avançado".
+
+SAÍDA: apenas um JSON válido, sem texto fora dele:
+{"titulo":"...","descricao":"...","nivel":"...","tags":["..."],"faq":[{"p":"...","r":"..."}],"corpo":"markdown"}
+`.trim();
+
+async function escrever(tema, paginas) {
+  let material = '';
+  for (const p of paginas) {
+    const bloco = `\n=== Página da Wiki: ${p.titulo} (${p.url}) ===\n${p.texto}\n`;
+    if (material.length + bloco.length > 45000) { material += bloco.slice(0, Math.max(0, 45000 - material.length)); break; }
+    material += bloco;
+  }
+  const pedido = `Tema do guia: ${tema.tema}\nTipo: ${tema.tipo}\n${tema.badges ? `Badges do grupo: ${tema.badges.join(', ')}\n` : ''}\nMaterial da AQW Wiki (CC BY-SA 3.0):\n${material}`;
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: MODELO, max_tokens: 7000, system: INSTRUCOES, messages: [{ role: 'user', content: pedido }] }),
+  });
+  if (!r.ok) throw new Error(`API ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const d = await r.json();
+  const txt = d.content.map((b) => b.text || '').join('');
+  const obj = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+  if (!obj.pular) for (const k of ['titulo', 'descricao', 'corpo']) if (!obj[k]) throw new Error(`IA sem "${k}"`);
+  return obj;
+}
+
+async function salvar(tema, g, paginas) {
+  const agora = new Date().toISOString();
+  const arte = (SOMBRIO.test(tema.tema) ? ARTES.sombrio : ARTES.luz)[tema.id.length % 3];
+  const nivel = ['Iniciante', 'Intermediário', 'Avançado'].includes(g.nivel) ? g.nivel : undefined;
+  const fm = {
+    titulo: g.titulo,
+    descricao: g.descricao,
+    categoria: tema.categoria,
+    jogo: 'aqw',
+    publicado: agora,
+    atualizado: agora,
+    ...(nivel && { nivel }),
+    arte,
+    tags: (g.tags || []).slice(0, 6),
+    faq: (g.faq || []).slice(0, 4),
+    fontes: paginas.map((p) => ({ nome: `AQW Wiki: ${p.titulo || p.url.split('/').pop()}`, url: p.url, licenca: 'CC BY-SA 3.0' })),
+  };
+  const yaml = Object.entries(fm).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
+  await fs.mkdir(PASTA, { recursive: true });
+  await fs.writeFile(path.join(PASTA, `${tema.id}.md`), `---\n${yaml}\n---\n\n${g.corpo.replace(/\n{3,}/g, '\n\n').trim()}\n`);
+}
+
+async function lerJson(arq, padrao) {
+  try { return JSON.parse(await fs.readFile(arq, 'utf8')); } catch { return padrao; }
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,3573 @@
+[
+ {
+  "id": "como-criar-conta-aqw",
+  "tema": "Como criar uma conta no AQWorlds",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "account",
+   "adventurequest-worlds"
+  ],
+  "consultas": [
+   "create account"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "como-upar-rapido-gold-xp",
+  "tema": "Como conseguir Gold e XP rápido no AQW",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "gold",
+   "experience"
+  ],
+  "consultas": [
+   "gold farming",
+   "experience"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "gold-adventurecoins-upgrade",
+  "tema": "Gold, AdventureCoins e Upgrade (Membership): para que serve cada um",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "adventure-coins",
+   "membership",
+   "gold"
+  ],
+  "consultas": [
+   "adventurecoins",
+   "membership"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "como-conseguir-acs-gratis",
+  "tema": "Como conseguir ACs grátis no AQW",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "free-adventure-coins",
+   "adventure-coins"
+  ],
+  "consultas": [
+   "free adventurecoins",
+   "free ac"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "enhancements-stats-atributos",
+  "tema": "Enhancements, stats e atributos: como funcionam",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "enhancements",
+   "stats"
+  ],
+  "consultas": [
+   "enhancements",
+   "stats"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "comandos-do-chat-e-emotes",
+  "tema": "Comandos do chat e emotes do AQW",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "chat-commands",
+   "emotes"
+  ],
+  "consultas": [
+   "chat commands",
+   "emotes"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "raridade-dos-itens",
+  "tema": "Raridade dos itens no AQW: Common, Rare, Legendary e mais",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "rarity",
+   "rare-items"
+  ],
+  "consultas": [
+   "rarity"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "badges-e-achievements",
+  "tema": "Badges e achievements do AQW: como funcionam",
+  "categoria": "conquistas",
+  "tipo": "geral",
+  "slugs": [
+   "badges",
+   "character-page-badges"
+  ],
+  "consultas": [
+   "badges",
+   "character page"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "undead-legion-dage",
+  "tema": "Undead Legion: como entrar na Legion do Dage the Evil",
+  "categoria": "missoes",
+  "tipo": "geral",
+  "slugs": [
+   "undead-legion",
+   "legion"
+  ],
+  "consultas": [
+   "undead legion",
+   "dage the evil"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "nation-tercessuinotlim",
+  "tema": "Nation e Tercessuinotlim: guia da facção do Nulgath",
+  "categoria": "missoes",
+  "tipo": "geral",
+  "slugs": [
+   "tercessuinotlim",
+   "nation"
+  ],
+  "consultas": [
+   "tercessuinotlim",
+   "nulgath nation"
+  ],
+  "prioridade": 1
+ },
+ {
+  "id": "combate-no-aqw",
+  "tema": "Combate no AQW: como funcionam ataques, skills e status",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "combat",
+   "skills"
+  ],
+  "consultas": [
+   "combat"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "explorando-o-mundo-de-lore",
+  "tema": "Explorando o mundo de Lore: mapas e como viajar",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "lore",
+   "locations",
+   "world-map"
+  ],
+  "consultas": [
+   "world map",
+   "locations"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "como-jogar-aqw-no-celular",
+  "tema": "Como jogar AQWorlds no celular ou tablet",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "aqw-mobile",
+   "mobile"
+  ],
+  "consultas": [
+   "mobile",
+   "launcher"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "como-reduzir-o-lag",
+  "tema": "Como reduzir o lag no AQW",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "game-options",
+   "lag"
+  ],
+  "consultas": [
+   "lag",
+   "quality settings"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "reputacao-com-collector",
+  "tema": "Como subir reputação mais rápido (Collector e outras dicas)",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "reputation",
+   "factions"
+  ],
+  "consultas": [
+   "reputation",
+   "faction"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "guia-de-pvp",
+  "tema": "Guia de PvP do AQW: arenas, regras e recompensas",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "pvp",
+   "bludrut-brawl"
+  ],
+  "consultas": [
+   "pvp"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-healer",
+  "tema": "Healer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "healer-class",
+   "healer"
+  ],
+  "consultas": [
+   "Healer class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-mage",
+  "tema": "Mage",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "mage-class",
+   "mage"
+  ],
+  "consultas": [
+   "Mage class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-rogue",
+  "tema": "Rogue",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "rogue-class",
+   "rogue"
+  ],
+  "consultas": [
+   "Rogue class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-warrior",
+  "tema": "Warrior",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "warrior-class",
+   "warrior"
+  ],
+  "consultas": [
+   "Warrior class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-archpaladin",
+  "tema": "ArchPaladin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "archpaladin-class",
+   "archpaladin"
+  ],
+  "consultas": [
+   "ArchPaladin class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-blaze-binder",
+  "tema": "Blaze Binder",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "blaze-binder-class",
+   "blaze-binder"
+  ],
+  "consultas": [
+   "Blaze Binder class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-chrono-assassin",
+  "tema": "Chrono Assassin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chrono-assassin-class",
+   "chrono-assassin"
+  ],
+  "consultas": [
+   "Chrono Assassin class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-doomknight",
+  "tema": "DoomKnight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "doomknight-class",
+   "doomknight"
+  ],
+  "consultas": [
+   "DoomKnight class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-dragonslayer-general",
+  "tema": "Dragonslayer General",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragonslayer-general-class",
+   "dragonslayer-general"
+  ],
+  "consultas": [
+   "Dragonslayer General class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-dragon-of-time",
+  "tema": "Dragon of Time",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragon-of-time-class",
+   "dragon-of-time"
+  ],
+  "consultas": [
+   "Dragon of Time class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-frost-spiritreaver",
+  "tema": "Frost SpiritReaver",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "frost-spiritreaver-class",
+   "frost-spiritreaver"
+  ],
+  "consultas": [
+   "Frost SpiritReaver class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-lightcaster",
+  "tema": "LightCaster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "lightcaster-class",
+   "lightcaster"
+  ],
+  "consultas": [
+   "LightCaster class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-lord-of-order",
+  "tema": "Lord of Order",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "lord-of-order-class",
+   "lord-of-order"
+  ],
+  "consultas": [
+   "Lord of Order class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-paladin",
+  "tema": "Paladin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "paladin-class",
+   "paladin"
+  ],
+  "consultas": [
+   "Paladin class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-stonecrusher",
+  "tema": "StoneCrusher",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "stonecrusher-class",
+   "stonecrusher"
+  ],
+  "consultas": [
+   "StoneCrusher class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-void-highlord",
+  "tema": "Void Highlord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "void-highlord-class",
+   "void-highlord"
+  ],
+  "consultas": [
+   "Void Highlord class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "classe-yami-no-ronin",
+  "tema": "Yami no Ronin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "yami-no-ronin-class",
+   "yami-no-ronin"
+  ],
+  "consultas": [
+   "Yami no Ronin class"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "icones-da-interface",
+  "tema": "Ícones da interface do AQW explicados",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "interface",
+   "user-interface"
+  ],
+  "consultas": [
+   "interface"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "moglins",
+  "tema": "Moglins: quem são e onde aparecem no AQW",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "moglin"
+  ],
+  "consultas": [
+   "moglin"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "como-linkar-contas-artix",
+  "tema": "Como linkar suas contas da Artix Entertainment",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "artix-entertainment-account",
+   "account-linking"
+  ],
+  "consultas": [
+   "account link",
+   "artix account"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "mapa-travado-em-100",
+  "tema": "Mapa travado em 100%: como resolver",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "frequently-asked-questions",
+   "faq"
+  ],
+  "consultas": [
+   "loading 100",
+   "map loading"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "como-pegar-friend-gem",
+  "tema": "Como conseguir Friend Gem",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "friend-gem"
+  ],
+  "consultas": [
+   "friend gem"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "como-pegar-power-gem",
+  "tema": "Como conseguir Power Gem",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "power-gem"
+  ],
+  "consultas": [
+   "power gem"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "mercenary-gnome-pet-gratis",
+  "tema": "Como pegar o Mercenary Gnome (pet grátis)",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "mercenary-gnome"
+  ],
+  "consultas": [
+   "mercenary gnome"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "servidores-com-chat",
+  "tema": "Servidores do AQW: chat livre, Safe Chat e Legend",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "servers"
+  ],
+  "consultas": [
+   "servers",
+   "safe chat"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "dano-das-armas",
+  "tema": "Dano das armas no AQW: tipos, ranges e como calcular",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "weapons",
+   "damage"
+  ],
+  "consultas": [
+   "weapon damage"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "como-comprar-acs-e-upgrade",
+  "tema": "Como comprar ACs e Upgrade (Legend) com segurança",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "adventure-coins",
+   "membership"
+  ],
+  "consultas": [
+   "buy adventurecoins",
+   "upgrade"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-acolyte",
+  "tema": "Acolyte",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "acolyte-class",
+   "acolyte"
+  ],
+  "consultas": [
+   "Acolyte class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-alpha-doommega",
+  "tema": "Alpha DOOMmega / Alpha Omega",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "alpha-doommega-class",
+   "alpha-doommega",
+   "alpha-omega-class",
+   "alpha-omega"
+  ],
+  "consultas": [
+   "Alpha DOOMmega class",
+   "Alpha Omega class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-archfiend",
+  "tema": "ArchFiend",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "archfiend-class",
+   "archfiend"
+  ],
+  "consultas": [
+   "ArchFiend class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-assassin",
+  "tema": "Assassin / Ninja / Ninja Warrior",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "assassin-class",
+   "assassin",
+   "ninja-class",
+   "ninja",
+   "ninja-warrior-class",
+   "ninja-warrior"
+  ],
+  "consultas": [
+   "Assassin class",
+   "Ninja class",
+   "Ninja Warrior class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-barber",
+  "tema": "Barber",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "barber-class",
+   "barber"
+  ],
+  "consultas": [
+   "Barber class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-beast-warrior",
+  "tema": "Beast Warrior",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "beast-warrior-class",
+   "beast-warrior"
+  ],
+  "consultas": [
+   "Beast Warrior class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-berserker",
+  "tema": "Berserker",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "berserker-class",
+   "berserker"
+  ],
+  "consultas": [
+   "Berserker class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-blood-ancient",
+  "tema": "Blood Ancient",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "blood-ancient-class",
+   "blood-ancient"
+  ],
+  "consultas": [
+   "Blood Ancient class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-blood-sorceress",
+  "tema": "Blood Sorceress",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "blood-sorceress-class",
+   "blood-sorceress"
+  ],
+  "consultas": [
+   "Blood Sorceress class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-blood-titan",
+  "tema": "Blood Titan",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "blood-titan-class",
+   "blood-titan"
+  ],
+  "consultas": [
+   "Blood Titan class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-classic-pirate",
+  "tema": "Classic Pirate",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "classic-pirate-class",
+   "classic-pirate"
+  ],
+  "consultas": [
+   "Classic Pirate class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-cryomancer",
+  "tema": "Cryomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "cryomancer-class",
+   "cryomancer"
+  ],
+  "consultas": [
+   "Cryomancer class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-daimon",
+  "tema": "Daimon",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "daimon-class",
+   "daimon"
+  ],
+  "consultas": [
+   "Daimon class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-dragonslayer",
+  "tema": "Dragonslayer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragonslayer-class",
+   "dragonslayer"
+  ],
+  "consultas": [
+   "Dragonslayer class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-dragonsoul-shinobi",
+  "tema": "DragonSoul Shinobi",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragonsoul-shinobi-class",
+   "dragonsoul-shinobi"
+  ],
+  "consultas": [
+   "DragonSoul Shinobi class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-drakel-warlord",
+  "tema": "Drakel Warlord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "drakel-warlord-class",
+   "drakel-warlord"
+  ],
+  "consultas": [
+   "Drakel Warlord class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-deathknight-lord",
+  "tema": "DeathKnight Lord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "deathknight-lord-class",
+   "deathknight-lord"
+  ],
+  "consultas": [
+   "DeathKnight Lord class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-enforcer",
+  "tema": "Enforcer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "enforcer-class",
+   "enforcer"
+  ],
+  "consultas": [
+   "Enforcer class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-exalted-soul-cleaver",
+  "tema": "Exalted Soul Cleaver / Soul Cleaver",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "exalted-soul-cleaver-class",
+   "exalted-soul-cleaver",
+   "soul-cleaver-class",
+   "soul-cleaver"
+  ],
+  "consultas": [
+   "Exalted Soul Cleaver class",
+   "Soul Cleaver class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-dark-harbinger",
+  "tema": "Dark Harbinger / Harbinger",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dark-harbinger-class",
+   "dark-harbinger",
+   "harbinger-class",
+   "harbinger"
+  ],
+  "consultas": [
+   "Dark Harbinger class",
+   "Harbinger class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-elemental-warrior",
+  "tema": "Elemental Warrior",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "elemental-warrior-class",
+   "elemental-warrior"
+  ],
+  "consultas": [
+   "Elemental Warrior class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-highseas-commander",
+  "tema": "Highseas Commander",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "highseas-commander-class",
+   "highseas-commander"
+  ],
+  "consultas": [
+   "Highseas Commander class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-infinite-legion-dark-caster",
+  "tema": "Infinite Legion Dark Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "infinite-legion-dark-caster-class",
+   "infinite-legion-dark-caster"
+  ],
+  "consultas": [
+   "Infinite Legion Dark Caster class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-lightmage",
+  "tema": "LightMage",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "lightmage-class",
+   "lightmage"
+  ],
+  "consultas": [
+   "LightMage class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-mecha-jouster",
+  "tema": "Mecha Jouster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "mecha-jouster-class",
+   "mecha-jouster"
+  ],
+  "consultas": [
+   "Mecha Jouster class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-oracle",
+  "tema": "Oracle",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "oracle-class",
+   "oracle"
+  ],
+  "consultas": [
+   "Oracle class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-protosartorium",
+  "tema": "ProtoSartorium",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "protosartorium-class",
+   "protosartorium"
+  ],
+  "consultas": [
+   "ProtoSartorium class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-pyromancer",
+  "tema": "Pyromancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "pyromancer-class",
+   "pyromancer"
+  ],
+  "consultas": [
+   "Pyromancer class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-renegade",
+  "tema": "Renegade",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "renegade-class",
+   "renegade"
+  ],
+  "consultas": [
+   "Renegade class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-rustbucket",
+  "tema": "Rustbucket",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "rustbucket-class",
+   "rustbucket"
+  ],
+  "consultas": [
+   "Rustbucket class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-scarlet-sorceress",
+  "tema": "Scarlet Sorceress",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "scarlet-sorceress-class",
+   "scarlet-sorceress"
+  ],
+  "consultas": [
+   "Scarlet Sorceress class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-shadowscythe-general",
+  "tema": "ShadowScythe General",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "shadowscythe-general-class",
+   "shadowscythe-general"
+  ],
+  "consultas": [
+   "ShadowScythe General class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-sorcerer",
+  "tema": "Sorcerer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "sorcerer-class",
+   "sorcerer"
+  ],
+  "consultas": [
+   "Sorcerer class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-swordmaster",
+  "tema": "Swordmaster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "swordmaster-class",
+   "swordmaster"
+  ],
+  "consultas": [
+   "Swordmaster class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-the-collector",
+  "tema": "The Collector",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "the-collector-class",
+   "the-collector"
+  ],
+  "consultas": [
+   "The Collector class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-warlord",
+  "tema": "Warlord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "warlord-class",
+   "warlord"
+  ],
+  "consultas": [
+   "Warlord class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-arachnomancer",
+  "tema": "Arachnomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "arachnomancer-class",
+   "arachnomancer"
+  ],
+  "consultas": [
+   "Arachnomancer class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-bard",
+  "tema": "Bard",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "bard-class",
+   "bard"
+  ],
+  "consultas": [
+   "Bard class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-battlemage",
+  "tema": "BattleMage",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "battlemage-class",
+   "battlemage"
+  ],
+  "consultas": [
+   "BattleMage class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-beastmaster",
+  "tema": "BeastMaster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "beastmaster-class",
+   "beastmaster"
+  ],
+  "consultas": [
+   "BeastMaster class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-chaos-slayer-berserker",
+  "tema": "Chaos Slayer Berserker / Chaos Slayer Thief / Chaos Slayer Cleric / Chaos Slayer Mystic",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chaos-slayer-berserker-class",
+   "chaos-slayer-berserker",
+   "chaos-slayer-thief-class",
+   "chaos-slayer-thief",
+   "chaos-slayer-cleric-class",
+   "chaos-slayer-cleric",
+   "chaos-slayer-mystic-class",
+   "chaos-slayer-mystic"
+  ],
+  "consultas": [
+   "Chaos Slayer Berserker class",
+   "Chaos Slayer Thief class",
+   "Chaos Slayer Cleric class",
+   "Chaos Slayer Mystic class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-darkblood-stormking",
+  "tema": "DarkBlood StormKing",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "darkblood-stormking-class",
+   "darkblood-stormking"
+  ],
+  "consultas": [
+   "DarkBlood StormKing class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "classe-deathknight",
+  "tema": "DeathKnight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "deathknight-class",
+   "deathknight"
+  ],
+  "consultas": [
+   "DeathKnight class"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-prologue",
+  "tema": "Chaos Saga: Prologue",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "prologue",
+   "prologue-location",
+   "prologue-saga"
+  ],
+  "consultas": [
+   "Prologue"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-swordhaven",
+  "tema": "Chaos Saga: SwordHaven",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "swordhaven",
+   "swordhaven-location",
+   "swordhaven-saga"
+  ],
+  "consultas": [
+   "SwordHaven"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-shadowfall-e-skullhome",
+  "tema": "Chaos Saga: ShadowFall e SkullHome",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "shadowfall",
+   "shadowfall-location",
+   "shadowfall-saga"
+  ],
+  "consultas": [
+   "ShadowFall e SkullHome"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-chiral-valley",
+  "tema": "Chaos Saga: Chiral Valley",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "chiral-valley",
+   "chiral-valley-location",
+   "chiral-valley-saga"
+  ],
+  "consultas": [
+   "Chiral Valley"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-dwarfhold",
+  "tema": "Chaos Saga: DwarfHold",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "dwarfhold",
+   "dwarfhold-location",
+   "dwarfhold-saga"
+  ],
+  "consultas": [
+   "DwarfHold"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-akiba",
+  "tema": "Chaos Saga: Akiba",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "akiba",
+   "akiba-location",
+   "akiba-saga"
+  ],
+  "consultas": [
+   "Akiba"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-darkovia",
+  "tema": "Chaos Saga: Darkovia",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "darkovia",
+   "darkovia-location",
+   "darkovia-saga"
+  ],
+  "consultas": [
+   "Darkovia"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-mythsong",
+  "tema": "Chaos Saga: Mythsong",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "mythsong",
+   "mythsong-location",
+   "mythsong-saga"
+  ],
+  "consultas": [
+   "Mythsong"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-arcangrove",
+  "tema": "Chaos Saga: Arcangrove",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "arcangrove",
+   "arcangrove-location",
+   "arcangrove-saga"
+  ],
+  "consultas": [
+   "Arcangrove"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-sandsea",
+  "tema": "Chaos Saga: Sandsea",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "sandsea",
+   "sandsea-location",
+   "sandsea-saga"
+  ],
+  "consultas": [
+   "Sandsea"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-bloodtusk-ravine-horc",
+  "tema": "Chaos Saga: Bloodtusk Ravine (Horc)",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "bloodtusk-ravine",
+   "bloodtusk-ravine-location",
+   "bloodtusk-ravine-saga"
+  ],
+  "consultas": [
+   "Bloodtusk Ravine (Horc)"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-bloodtusk-ravine-troll",
+  "tema": "Chaos Saga: Bloodtusk Ravine (Troll)",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "bloodtusk-ravine",
+   "bloodtusk-ravine-location",
+   "bloodtusk-ravine-saga"
+  ],
+  "consultas": [
+   "Bloodtusk Ravine (Troll)"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-the-span",
+  "tema": "Chaos Saga: The Span",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "the-span",
+   "the-span-location",
+   "the-span-saga"
+  ],
+  "consultas": [
+   "The Span"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-thunderforge",
+  "tema": "Chaos Saga: ThunderForge",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "thunderforge",
+   "thunderforge-location",
+   "thunderforge-saga"
+  ],
+  "consultas": [
+   "ThunderForge"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-mirror-realm",
+  "tema": "Chaos Saga: Mirror Realm",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "mirror-realm",
+   "mirror-realm-location",
+   "mirror-realm-saga"
+  ],
+  "consultas": [
+   "Mirror Realm"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-swordhaven-chaos",
+  "tema": "Chaos Saga: SwordHaven Chaos",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "swordhaven-chaos",
+   "swordhaven-chaos-location",
+   "swordhaven-chaos-saga"
+  ],
+  "consultas": [
+   "SwordHaven Chaos"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-mount-doomskull",
+  "tema": "Chaos Saga: Mount DoomSkull",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "mount-doomskull",
+   "mount-doomskull-location",
+   "mount-doomskull-saga"
+  ],
+  "consultas": [
+   "Mount DoomSkull"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-summon-drakath",
+  "tema": "Chaos Saga: Summon (Drakath)",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "summon",
+   "summon-location",
+   "summon-saga"
+  ],
+  "consultas": [
+   "Summon (Drakath)"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-embersea-isle",
+  "tema": "Queen of Monsters: Embersea Isle",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "embersea-isle",
+   "embersea-isle-location",
+   "embersea-isle-saga"
+  ],
+  "consultas": [
+   "Embersea Isle"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-brightoak",
+  "tema": "Queen of Monsters: Brightoak",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "brightoak",
+   "brightoak-location",
+   "brightoak-saga"
+  ],
+  "consultas": [
+   "Brightoak"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-northlands",
+  "tema": "Saga de Northlands",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "northlands",
+   "northlands-location",
+   "northlands-saga"
+  ],
+  "consultas": [
+   "Saga de Northlands"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-doomwood",
+  "tema": "Saga de Doomwood",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "doomwood",
+   "doomwood-location",
+   "doomwood-saga"
+  ],
+  "consultas": [
+   "Saga de Doomwood"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-skyguard",
+  "tema": "Saga de Skyguard",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "skyguard",
+   "skyguard-location",
+   "skyguard-saga"
+  ],
+  "consultas": [
+   "Saga de Skyguard"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-skullpunch",
+  "tema": "Saga de Skullpunch",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "skullpunch",
+   "skullpunch-location",
+   "skullpunch-saga"
+  ],
+  "consultas": [
+   "Saga de Skullpunch"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-dage-fotia",
+  "tema": "Saga do Dage (Fotia)",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "fotia",
+   "fotia-location",
+   "fotia-saga"
+  ],
+  "consultas": [
+   "Saga do Dage (Fotia)"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-ravenloss",
+  "tema": "Saga de Ravenloss",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "ravenloss",
+   "ravenloss-location",
+   "ravenloss-saga"
+  ],
+  "consultas": [
+   "Saga de Ravenloss"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-j6",
+  "tema": "Saga do J6",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "j6",
+   "j6-location",
+   "j6-saga"
+  ],
+  "consultas": [
+   "Saga do J6"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-etherstorm",
+  "tema": "Saga de Etherstorm",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "etherstorm",
+   "etherstorm-location",
+   "etherstorm-saga"
+  ],
+  "consultas": [
+   "Saga de Etherstorm"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-battleunder",
+  "tema": "Saga de Battleunder",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "battleunder",
+   "battleunder-location",
+   "battleunder-saga"
+  ],
+  "consultas": [
+   "Saga de Battleunder"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-karoks-invasion",
+  "tema": "Karok's Invasion",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "karok",
+   "karok-location",
+   "karok-saga"
+  ],
+  "consultas": [
+   "Karok's Invasion"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-bacon-cat-lair",
+  "tema": "Bacon Cat Lair",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "bacon-cat",
+   "bacon-cat-location",
+   "bacon-cat-saga"
+  ],
+  "consultas": [
+   "Bacon Cat Lair"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-arias-pet-shop",
+  "tema": "Aria's Pet Shop",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "arias-pet-shop",
+   "arias-pet-shop-location",
+   "arias-pet-shop-saga"
+  ],
+  "consultas": [
+   "Aria's Pet Shop"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-willow-creek",
+  "tema": "Willow Creek",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "willow-creek",
+   "willow-creek-location",
+   "willow-creek-saga"
+  ],
+  "consultas": [
+   "Willow Creek"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-noobshire",
+  "tema": "Noobshire",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "noobshire",
+   "noobshire-location",
+   "noobshire-saga"
+  ],
+  "consultas": [
+   "Noobshire"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-greenguard",
+  "tema": "Greenguard",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "greenguard",
+   "greenguard-location",
+   "greenguard-saga"
+  ],
+  "consultas": [
+   "Greenguard"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "saga-neverglades",
+  "tema": "Neverglades",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "neverglades",
+   "neverglades-location",
+   "neverglades-saga"
+  ],
+  "consultas": [
+   "Neverglades"
+  ],
+  "prioridade": 3
+ },
+ {
+  "id": "badges-fundador-e-beta",
+  "tema": "Badges de fundador e beta",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "founder-badge",
+   "beta-character-badge",
+   "beta-tester-badge"
+  ],
+  "consultas": [
+   "Founder badge",
+   "Beta Character badge",
+   "Beta-Tester badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "Founder",
+   "Beta Character",
+   "Beta-Tester"
+  ]
+ },
+ {
+  "id": "badges-upholder-member-e-vip",
+  "tema": "Badges de Upholder, Member e VIP",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "1st-upholder-badge",
+   "2nd-upholder-badge",
+   "3rd-upholder-badge",
+   "4th-upholder-badge",
+   "5th-upholder-badge",
+   "6th-upholder-badge"
+  ],
+  "consultas": [
+   "1st Upholder badge",
+   "2nd Upholder badge",
+   "3rd Upholder badge",
+   "4th Upholder badge",
+   "5th Upholder badge",
+   "6th Upholder badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "1st Upholder",
+   "2nd Upholder",
+   "3rd Upholder",
+   "4th Upholder",
+   "5th Upholder",
+   "6th Upholder",
+   "7th Upholder",
+   "8th Upholder",
+   "Member",
+   "VIP"
+  ]
+ },
+ {
+  "id": "badges-classes-chronomancer",
+  "tema": "Badges das classes Chronomancer",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "chaos-shaper-badge",
+   "chronomancer-badge",
+   "chronocorruptor-badge",
+   "timekiller-badge",
+   "chrono-commander-badge",
+   "timedragon-warrior-badge"
+  ],
+  "consultas": [
+   "Chaos Shaper badge",
+   "Chronomancer badge",
+   "ChronoCorruptor badge",
+   "TimeKiller badge",
+   "Chrono Commander badge",
+   "TimeDragon Warrior badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "Chaos Shaper",
+   "Chronomancer",
+   "ChronoCorruptor",
+   "TimeKiller",
+   "Chrono Commander",
+   "TimeDragon Warrior",
+   "TimeDragon Plus"
+  ]
+ },
+ {
+  "id": "badges-camisetas-e-canecas-heromart",
+  "tema": "Badges de camisetas e canecas (HeroMart)",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "ebilcorp-mug-badge",
+   "star-captain-t-shirt-badge",
+   "not-a-mod-shirt-badge",
+   "legion-t-shirt-badge",
+   "paladin-t-shirt-badge",
+   "artix-logo-t-shirt-badge"
+  ],
+  "consultas": [
+   "EbilCorp Mug badge",
+   "Star Captain T-Shirt badge",
+   "Not A Mod Shirt badge",
+   "Legion T-Shirt badge",
+   "Paladin T-Shirt badge",
+   "Artix Logo T-shirt badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "EbilCorp Mug",
+   "Star Captain T-Shirt",
+   "Not A Mod Shirt",
+   "Legion T-Shirt",
+   "Paladin T-Shirt",
+   "Artix Logo T-shirt",
+   "AE Mug",
+   "Double Coffee Mugs",
+   "Panda Hoodie",
+   "Spiderman Shirt",
+   "Marvel IronMan",
+   "Caffeinated",
+   "Li'l Urkor",
+   "Dragons are Awesome"
+  ]
+ },
+ {
+  "id": "badges-pacotes-calendarios-e-cartas",
+  "tema": "Badges de pacotes, calendários e cartas",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "2016-calendar-badge",
+   "chaos-pack-badge",
+   "doom-pack-badge",
+   "critical-hits-vol-1-badge",
+   "battlegems-artist-badge",
+   "battle-gems-badge"
+  ],
+  "consultas": [
+   "2016 Calendar badge",
+   "Chaos Pack badge",
+   "Doom Pack badge",
+   "Critical Hits Vol. 1 badge",
+   "BattleGems Artist badge",
+   "Battle Gems badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "2016 Calendar",
+   "Chaos Pack",
+   "Doom Pack",
+   "Critical Hits Vol. 1",
+   "BattleGems Artist",
+   "Battle Gems",
+   "CardClasher",
+   "Golden Gladiator",
+   "Silver Duelist"
+  ]
+ },
+ {
+  "id": "badges-classes-e-sets-especiais",
+  "tema": "Badges de classes e sets especiais",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "doomknight-overlord-badge",
+   "paladin-highlord-badge",
+   "legion-paladin-badge",
+   "light-caster-badge",
+   "glacial-warlord-badge",
+   "shadowspawn-warrior-badge"
+  ],
+  "consultas": [
+   "DoomKnight Overlord badge",
+   "Paladin HighLord badge",
+   "Legion Paladin badge",
+   "Light Caster badge",
+   "Glacial Warlord badge",
+   "ShadowSpawn Warrior badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "DoomKnight Overlord",
+   "Paladin HighLord",
+   "Legion Paladin",
+   "Light Caster",
+   "Glacial Warlord",
+   "ShadowSpawn Warrior",
+   "Shadow Wraith",
+   "Sepulchure's Shadow",
+   "Dark Empress",
+   "Shadowfire Emperor",
+   "Shadowfire Emissary",
+   "Shadow Sorcerer",
+   "Blood Shadowcaster",
+   "Shadow Commander",
+   "Bitterfrost Dragon"
+  ]
+ },
+ {
+  "id": "badges-secretos-e-de-exploracao",
+  "tema": "Badges secretos e de exploração",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "confused-badge",
+   "are-you-yeti-badge",
+   "mehehehe-badge",
+   "haunted-badge",
+   "holy-chickencow-badge",
+   "something-about-a-dragon-badge"
+  ],
+  "consultas": [
+   "Confused! badge",
+   "Are You YETI? badge",
+   "Mehehehe! badge",
+   "Haunted badge",
+   "Holy ChickenCow badge",
+   "Something About a Dragon? badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "Confused!",
+   "Are You YETI?",
+   "Mehehehe!",
+   "Haunted",
+   "Holy ChickenCow",
+   "Something About a Dragon?",
+   "Dragon's Secret",
+   "Big in Japan",
+   "Magic Bacon Ride",
+   "The Big Ten"
+  ]
+ },
+ {
+  "id": "badges-herois-e-eventos-classicos",
+  "tema": "Badges de heróis e eventos clássicos",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "dragon-hero-badge",
+   "axe-master-badge",
+   "ultimate-dragon-slayer-badge",
+   "chaos-twins-badge",
+   "chaos-sentry-badge",
+   "chaos-escherion-badge"
+  ],
+  "consultas": [
+   "Dragon Hero badge",
+   "Axe Master badge",
+   "Ultimate Dragon Slayer badge",
+   "Chaos Twins badge",
+   "Chaos Sentry badge",
+   "Chaos Escherion badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "Dragon Hero",
+   "Axe Master",
+   "Ultimate Dragon Slayer",
+   "Chaos Twins",
+   "Chaos Sentry",
+   "Chaos Escherion",
+   "Drakath Supporter",
+   "Shadowscythe Supporter",
+   "Cyber Hunter",
+   "Bounty Hunter",
+   "Heroic",
+   "Kanataka",
+   "Golden Fury",
+   "Solid Gold",
+   "Solid Jade"
+  ]
+ },
+ {
+  "id": "badges-artistas-e-escritores-de-lore",
+  "tema": "Badges de artistas e escritores de Lore",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "dedicated-artist-badge",
+   "scribe-of-lore-badge",
+   "artist-of-lore-badge"
+  ],
+  "consultas": [
+   "Dedicated Artist badge",
+   "Scribe of Lore badge",
+   "Artist of Lore badge"
+  ],
+  "prioridade": 3,
+  "badges": [
+   "Dedicated Artist",
+   "Scribe of Lore",
+   "Artist of Lore"
+  ]
+ },
+ {
+  "id": "janela-de-quests-sempre-aberta",
+  "tema": "Como deixar a janela de quests sempre aberta",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "quest-log",
+   "game-options"
+  ],
+  "consultas": [
+   "quest log",
+   "options"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "heromart-o-que-e",
+  "tema": "HeroMart: o que é e como os itens chegam ao jogo",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "heromart"
+  ],
+  "consultas": [
+   "heromart"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-elemental-dracomancer",
+  "tema": "Elemental Dracomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "elemental-dracomancer-class",
+   "elemental-dracomancer"
+  ],
+  "consultas": [
+   "Elemental Dracomancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-evolved-shaman",
+  "tema": "Evolved Shaman",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "evolved-shaman-class",
+   "evolved-shaman"
+  ],
+  "consultas": [
+   "Evolved Shaman class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-eternal-inversionist",
+  "tema": "Eternal Inversionist",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "eternal-inversionist-class",
+   "eternal-inversionist"
+  ],
+  "consultas": [
+   "Eternal Inversionist class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-horc-evader",
+  "tema": "Horc Evader",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "horc-evader-class",
+   "horc-evader"
+  ],
+  "consultas": [
+   "Horc Evader class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-imperial-chunin",
+  "tema": "Imperial Chunin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "imperial-chunin-class",
+   "imperial-chunin"
+  ],
+  "consultas": [
+   "Imperial Chunin class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-lycan",
+  "tema": "Lycan",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "lycan-class",
+   "lycan"
+  ],
+  "consultas": [
+   "Lycan class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-master-ranger",
+  "tema": "Master Ranger / Ranger",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "master-ranger-class",
+   "master-ranger",
+   "ranger-class",
+   "ranger"
+  ],
+  "consultas": [
+   "Master Ranger class",
+   "Ranger class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-necromancer",
+  "tema": "Necromancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "necromancer-class",
+   "necromancer"
+  ],
+  "consultas": [
+   "Necromancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-shaman",
+  "tema": "Shaman",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "shaman-class",
+   "shaman"
+  ],
+  "consultas": [
+   "Shaman class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-skyguard-grenadier",
+  "tema": "SkyGuard Grenadier",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "skyguard-grenadier-class",
+   "skyguard-grenadier"
+  ],
+  "consultas": [
+   "SkyGuard Grenadier class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-thief-of-hours",
+  "tema": "Thief of Hours",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "thief-of-hours-class",
+   "thief-of-hours"
+  ],
+  "consultas": [
+   "Thief of Hours class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-troll-spellsmith",
+  "tema": "Troll Spellsmith",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "troll-spellsmith-class",
+   "troll-spellsmith"
+  ],
+  "consultas": [
+   "Troll Spellsmith class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-undeadslayer",
+  "tema": "UndeadSlayer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "undeadslayer-class",
+   "undeadslayer"
+  ],
+  "consultas": [
+   "UndeadSlayer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-ultra-omniknight",
+  "tema": "Ultra OmniKnight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "ultra-omniknight-class",
+   "ultra-omniknight"
+  ],
+  "consultas": [
+   "Ultra OmniKnight class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chaos-shaper",
+  "tema": "Chaos Shaper",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chaos-shaper-class",
+   "chaos-shaper"
+  ],
+  "consultas": [
+   "Chaos Shaper class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chronomancer-prime",
+  "tema": "Chronomancer Prime",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chronomancer-prime-class",
+   "chronomancer-prime"
+  ],
+  "consultas": [
+   "Chronomancer Prime class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chrono-chaorruptor",
+  "tema": "Chrono Chaorruptor",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chrono-chaorruptor-class",
+   "chrono-chaorruptor"
+  ],
+  "consultas": [
+   "Chrono Chaorruptor class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-classic-defender",
+  "tema": "Classic Defender",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "classic-defender-class",
+   "classic-defender"
+  ],
+  "consultas": [
+   "Classic Defender class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-classic-dragonlord",
+  "tema": "Classic DragonLord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "classic-dragonlord-class",
+   "classic-dragonlord"
+  ],
+  "consultas": [
+   "Classic DragonLord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-classic-guardian",
+  "tema": "Classic Guardian",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "classic-guardian-class",
+   "classic-guardian"
+  ],
+  "consultas": [
+   "Classic Guardian class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-corrupted-chronomancer",
+  "tema": "Corrupted Chronomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "corrupted-chronomancer-class",
+   "corrupted-chronomancer"
+  ],
+  "consultas": [
+   "Corrupted Chronomancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-legendary-hero",
+  "tema": "Legendary Hero / Dark Legendary Hero",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "legendary-hero-class",
+   "legendary-hero",
+   "dark-legendary-hero-class",
+   "dark-legendary-hero"
+  ],
+  "consultas": [
+   "Legendary Hero class",
+   "Dark Legendary Hero class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-dragonlord",
+  "tema": "DragonLord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragonlord-class",
+   "dragonlord"
+  ],
+  "consultas": [
+   "DragonLord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-eternal-chronomancer",
+  "tema": "Eternal Chronomancer / Immortal Chronomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "eternal-chronomancer-class",
+   "eternal-chronomancer",
+   "immortal-chronomancer-class",
+   "immortal-chronomancer"
+  ],
+  "consultas": [
+   "Eternal Chronomancer class",
+   "Immortal Chronomancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-flame-dragon-warrior",
+  "tema": "Flame Dragon Warrior",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "flame-dragon-warrior-class",
+   "flame-dragon-warrior"
+  ],
+  "consultas": [
+   "Flame Dragon Warrior class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-mindbreaker",
+  "tema": "MindBreaker",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "mindbreaker-class",
+   "mindbreaker"
+  ],
+  "consultas": [
+   "MindBreaker class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-nechronomancer",
+  "tema": "Nechronomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "nechronomancer-class",
+   "nechronomancer"
+  ],
+  "consultas": [
+   "Nechronomancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-shadowwalker-of-time",
+  "tema": "ShadowWalker of Time / ShadowStalker of Time",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "shadowwalker-of-time-class",
+   "shadowwalker-of-time",
+   "shadowstalker-of-time-class",
+   "shadowstalker-of-time"
+  ],
+  "consultas": [
+   "ShadowWalker of Time class",
+   "ShadowStalker of Time class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-starlord",
+  "tema": "StarLord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "starlord-class",
+   "starlord"
+  ],
+  "consultas": [
+   "StarLord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-timekeeper",
+  "tema": "TimeKeeper",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "timekeeper-class",
+   "timekeeper"
+  ],
+  "consultas": [
+   "TimeKeeper class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-underworld-chronomancer",
+  "tema": "Underworld Chronomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "underworld-chronomancer-class",
+   "underworld-chronomancer"
+  ],
+  "consultas": [
+   "Underworld Chronomancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-abyssal-angels-shadow",
+  "tema": "Abyssal Angel's Shadow",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "abyssal-angels-shadow-class",
+   "abyssal-angels-shadow"
+  ],
+  "consultas": [
+   "Abyssal Angel's Shadow class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-dark-battlemage",
+  "tema": "Dark BattleMage",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dark-battlemage-class",
+   "dark-battlemage"
+  ],
+  "consultas": [
+   "Dark BattleMage class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-darklord",
+  "tema": "Darklord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "darklord-class",
+   "darklord"
+  ],
+  "consultas": [
+   "Darklord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-evolved-leprechaun",
+  "tema": "Evolved Leprechaun",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "evolved-leprechaun-class",
+   "evolved-leprechaun"
+  ],
+  "consultas": [
+   "Evolved Leprechaun class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-frostval-barbarian",
+  "tema": "Frostval Barbarian",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "frostval-barbarian-class",
+   "frostval-barbarian"
+  ],
+  "consultas": [
+   "Frostval Barbarian class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-glacial-berserker",
+  "tema": "Glacial Berserker",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "glacial-berserker-class",
+   "glacial-berserker"
+  ],
+  "consultas": [
+   "Glacial Berserker class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-immortal-dark-caster",
+  "tema": "Immortal Dark Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "immortal-dark-caster-class",
+   "immortal-dark-caster"
+  ],
+  "consultas": [
+   "Immortal Dark Caster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-infinite-dark-caster",
+  "tema": "Infinite Dark Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "infinite-dark-caster-class",
+   "infinite-dark-caster"
+  ],
+  "consultas": [
+   "Infinite Dark Caster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-legion-doomknight",
+  "tema": "Legion DoomKnight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "legion-doomknight-class",
+   "legion-doomknight"
+  ],
+  "consultas": [
+   "Legion DoomKnight class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-naval-commander",
+  "tema": "Naval Commander / Heroic Naval Commander",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "naval-commander-class",
+   "naval-commander",
+   "heroic-naval-commander-class",
+   "heroic-naval-commander"
+  ],
+  "consultas": [
+   "Naval Commander class",
+   "Heroic Naval Commander class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-northlands-monk",
+  "tema": "Northlands Monk",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "northlands-monk-class",
+   "northlands-monk"
+  ],
+  "consultas": [
+   "Northlands Monk class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-no-class",
+  "tema": "No Class",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "no-class-class",
+   "no-class"
+  ],
+  "consultas": [
+   "No Class class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-pirate",
+  "tema": "Pirate",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "pirate-class",
+   "pirate"
+  ],
+  "consultas": [
+   "Pirate class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-prismatic-clawsuit",
+  "tema": "Prismatic ClawSuit",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "prismatic-clawsuit-class",
+   "prismatic-clawsuit"
+  ],
+  "consultas": [
+   "Prismatic ClawSuit class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-pumpkin-lord",
+  "tema": "Pumpkin Lord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "pumpkin-lord-class",
+   "pumpkin-lord"
+  ],
+  "consultas": [
+   "Pumpkin Lord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-sentinel",
+  "tema": "Sentinel",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "sentinel-class",
+   "sentinel"
+  ],
+  "consultas": [
+   "Sentinel class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-swordmaster-assassin",
+  "tema": "SwordMaster Assassin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "swordmaster-assassin-class",
+   "swordmaster-assassin"
+  ],
+  "consultas": [
+   "SwordMaster Assassin class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-legion-swordmaster-assassin",
+  "tema": "Legion SwordMaster Assassin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "legion-swordmaster-assassin-class",
+   "legion-swordmaster-assassin"
+  ],
+  "consultas": [
+   "Legion SwordMaster Assassin class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-leperchaun",
+  "tema": "Leperchaun",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "leperchaun-class",
+   "leperchaun"
+  ],
+  "consultas": [
+   "Leperchaun class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-vampire-lord",
+  "tema": "Vampire Lord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "vampire-lord-class",
+   "vampire-lord"
+  ],
+  "consultas": [
+   "Vampire Lord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-shadow-dragon-shinobi",
+  "tema": "Shadow Dragon Shinobi",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "shadow-dragon-shinobi-class",
+   "shadow-dragon-shinobi"
+  ],
+  "consultas": [
+   "Shadow Dragon Shinobi class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-timeless-dark-caster",
+  "tema": "Timeless Dark Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "timeless-dark-caster-class",
+   "timeless-dark-caster"
+  ],
+  "consultas": [
+   "Timeless Dark Caster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-abyssal-angel",
+  "tema": "Abyssal Angel",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "abyssal-angel-class",
+   "abyssal-angel"
+  ],
+  "consultas": [
+   "Abyssal Angel class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-alpha-pirate",
+  "tema": "Alpha Pirate",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "alpha-pirate-class",
+   "alpha-pirate"
+  ],
+  "consultas": [
+   "Alpha Pirate class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-arcane-dark-caster",
+  "tema": "Arcane Dark Caster / Mystical Dark Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "arcane-dark-caster-class",
+   "arcane-dark-caster",
+   "mystical-dark-caster-class",
+   "mystical-dark-caster"
+  ],
+  "consultas": [
+   "Arcane Dark Caster class",
+   "Mystical Dark Caster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-artifact-hunter",
+  "tema": "Artifact Hunter",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "artifact-hunter-class",
+   "artifact-hunter"
+  ],
+  "consultas": [
+   "Artifact Hunter class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-beta-berserker",
+  "tema": "Beta Berserker",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "beta-berserker-class",
+   "beta-berserker"
+  ],
+  "consultas": [
+   "Beta Berserker class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-blademaster",
+  "tema": "BladeMaster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "blademaster-class",
+   "blademaster"
+  ],
+  "consultas": [
+   "BladeMaster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-blademaster-assassin",
+  "tema": "BladeMaster Assassin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "blademaster-assassin-class",
+   "blademaster-assassin"
+  ],
+  "consultas": [
+   "BladeMaster Assassin class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-cardclasher",
+  "tema": "CardClasher",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "cardclasher-class",
+   "cardclasher"
+  ],
+  "consultas": [
+   "CardClasher class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chaos-champion-prime",
+  "tema": "Chaos Champion Prime",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chaos-champion-prime-class",
+   "chaos-champion-prime"
+  ],
+  "consultas": [
+   "Chaos Champion Prime class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chronocorruptor",
+  "tema": "ChronoCorruptor",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chronocorruptor-class",
+   "chronocorruptor"
+  ],
+  "consultas": [
+   "ChronoCorruptor class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chronomancer",
+  "tema": "Chronomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chronomancer-class",
+   "chronomancer"
+  ],
+  "consultas": [
+   "Chronomancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chrono-dragonknight",
+  "tema": "Chrono DragonKnight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chrono-dragonknight-class",
+   "chrono-dragonknight"
+  ],
+  "consultas": [
+   "Chrono DragonKnight class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-chunin",
+  "tema": "Chunin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chunin-class",
+   "chunin"
+  ],
+  "consultas": [
+   "Chunin class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-classic-alpha-pirate",
+  "tema": "Classic Alpha Pirate",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "classic-alpha-pirate-class",
+   "classic-alpha-pirate"
+  ],
+  "consultas": [
+   "Classic Alpha Pirate class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-classic-legion-doomknight",
+  "tema": "Classic Legion DoomKnight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "classic-legion-doomknight-class",
+   "classic-legion-doomknight"
+  ],
+  "consultas": [
+   "Classic Legion DoomKnight class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-clawsuit",
+  "tema": "ClawSuit",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "clawsuit-class",
+   "clawsuit"
+  ],
+  "consultas": [
+   "ClawSuit class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-dark-caster",
+  "tema": "Dark Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dark-caster-class",
+   "dark-caster"
+  ],
+  "consultas": [
+   "Dark Caster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-dark-metal-necro",
+  "tema": "Dark Metal Necro / Heavy Metal Necro",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dark-metal-necro-class",
+   "dark-metal-necro",
+   "heavy-metal-necro-class",
+   "heavy-metal-necro"
+  ],
+  "consultas": [
+   "Dark Metal Necro class",
+   "Heavy Metal Necro class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-darkside",
+  "tema": "Darkside",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "darkside-class",
+   "darkside"
+  ],
+  "consultas": [
+   "Darkside class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-doomknight-overlord",
+  "tema": "DoomKnight OverLord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "doomknight-overlord-class",
+   "doomknight-overlord"
+  ],
+  "consultas": [
+   "DoomKnight OverLord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-dragon-knight",
+  "tema": "Dragon Knight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragon-knight-class",
+   "dragon-knight"
+  ],
+  "consultas": [
+   "Dragon Knight class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-dragon-shinobi",
+  "tema": "Dragon Shinobi",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragon-shinobi-class",
+   "dragon-shinobi"
+  ],
+  "consultas": [
+   "Dragon Shinobi class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-evolved-clawsuit",
+  "tema": "Evolved ClawSuit",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "evolved-clawsuit-class",
+   "evolved-clawsuit"
+  ],
+  "consultas": [
+   "Evolved ClawSuit class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-glacial-warlord",
+  "tema": "Glacial Warlord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "glacial-warlord-class",
+   "glacial-warlord"
+  ],
+  "consultas": [
+   "Glacial Warlord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-great-thief",
+  "tema": "Great Thief",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "great-thief-class",
+   "great-thief"
+  ],
+  "consultas": [
+   "Great Thief class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-grunge-rocker",
+  "tema": "Grunge Rocker",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "grunge-rocker-class",
+   "grunge-rocker"
+  ],
+  "consultas": [
+   "Grunge Rocker class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-infinity-knight",
+  "tema": "Infinity Knight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "infinity-knight-class",
+   "infinity-knight"
+  ],
+  "consultas": [
+   "Infinity Knight class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-legion-evolved-dark-caster",
+  "tema": "Legion Evolved Dark Caster / Evolved Dark Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "legion-evolved-dark-caster-class",
+   "legion-evolved-dark-caster",
+   "evolved-dark-caster-class",
+   "evolved-dark-caster"
+  ],
+  "consultas": [
+   "Legion Evolved Dark Caster class",
+   "Evolved Dark Caster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-legion-blademaster-assassin",
+  "tema": "Legion BladeMaster Assassin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "legion-blademaster-assassin-class",
+   "legion-blademaster-assassin"
+  ],
+  "consultas": [
+   "Legion BladeMaster Assassin class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-legion-paladin",
+  "tema": "Legion Paladin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "legion-paladin-class",
+   "legion-paladin"
+  ],
+  "consultas": [
+   "Legion Paladin class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-leprechaun",
+  "tema": "Leprechaun",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "leprechaun-class",
+   "leprechaun"
+  ],
+  "consultas": [
+   "Leprechaun class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-love-caster",
+  "tema": "Love Caster",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "love-caster-class",
+   "love-caster"
+  ],
+  "consultas": [
+   "Love Caster class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-not-a-mod",
+  "tema": "Not a Mod",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "not-a-mod-class",
+   "not-a-mod"
+  ],
+  "consultas": [
+   "Not a Mod class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-nu-metal-necro",
+  "tema": "Nu Metal Necro",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "nu-metal-necro-class",
+   "nu-metal-necro"
+  ],
+  "consultas": [
+   "Nu Metal Necro class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-paladin-high-lord",
+  "tema": "Paladin High Lord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "paladin-high-lord-class",
+   "paladin-high-lord"
+  ],
+  "consultas": [
+   "Paladin High Lord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-paladinslayer",
+  "tema": "PaladinSlayer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "paladinslayer-class",
+   "paladinslayer"
+  ],
+  "consultas": [
+   "PaladinSlayer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-pinkomancer",
+  "tema": "Pinkomancer",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "pinkomancer-class",
+   "pinkomancer"
+  ],
+  "consultas": [
+   "Pinkomancer class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-royal-vampire-lord",
+  "tema": "Royal Vampire Lord / Enchanted Vampire Lord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "royal-vampire-lord-class",
+   "royal-vampire-lord",
+   "enchanted-vampire-lord-class",
+   "enchanted-vampire-lord"
+  ],
+  "consultas": [
+   "Royal Vampire Lord class",
+   "Enchanted Vampire Lord class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-timekiller",
+  "tema": "TimeKiller",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "timekiller-class",
+   "timekiller"
+  ],
+  "consultas": [
+   "TimeKiller class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-troubador-of-love",
+  "tema": "Troubador of Love",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "troubador-of-love-class",
+   "troubador-of-love"
+  ],
+  "consultas": [
+   "Troubador of Love class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-unchained-rocker",
+  "tema": "Unchained Rocker / Unchained Rockstar",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "unchained-rocker-class",
+   "unchained-rocker",
+   "unchained-rockstar-class",
+   "unchained-rockstar"
+  ],
+  "consultas": [
+   "Unchained Rocker class",
+   "Unchained Rockstar class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-undead-goat",
+  "tema": "Undead Goat",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "undead-goat-class",
+   "undead-goat"
+  ],
+  "consultas": [
+   "Undead Goat class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-undead-leperchaun",
+  "tema": "Undead Leperchaun",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "undead-leperchaun-class",
+   "undead-leperchaun"
+  ],
+  "consultas": [
+   "Undead Leperchaun class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-unlucky-leperchaun",
+  "tema": "Unlucky Leperchaun",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "unlucky-leperchaun-class",
+   "unlucky-leperchaun"
+  ],
+  "consultas": [
+   "Unlucky Leperchaun class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-vampire",
+  "tema": "Vampire",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "vampire-class",
+   "vampire"
+  ],
+  "consultas": [
+   "Vampire class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-vindicator-of-they",
+  "tema": "Vindicator of They",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "vindicator-of-they-class",
+   "vindicator-of-they"
+  ],
+  "consultas": [
+   "Vindicator of They class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "classe-witch",
+  "tema": "Witch",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "witch-class",
+   "witch"
+  ],
+  "consultas": [
+   "Witch class"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "mid-weeks-mapas-antigos",
+  "tema": "Mid-weeks: os mapas de Membros antigos (Akiba, Bludrut, Cornelis e mais)",
+  "categoria": "missoes",
+  "tipo": "geral",
+  "slugs": [
+   "akiba",
+   "bludrut",
+   "cornelis",
+   "dwarfhold",
+   "lair",
+   "lightguard",
+   "marsh2",
+   "noobshire",
+   "pirates",
+   "safiria",
+   "tower"
+  ],
+  "consultas": [
+   "Akiba",
+   "Bludrut",
+   "Cornelis",
+   "Dwarfhold",
+   "Lair",
+   "Lightguard",
+   "Marsh2",
+   "Noobshire",
+   "Pirates",
+   "Safiria",
+   "Tower"
+  ],
+  "prioridade": 4
+ }
+]
