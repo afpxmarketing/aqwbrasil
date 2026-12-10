@@ -1,0 +1,22 @@
+# Sonda manual: confere quais páginas de fonte respondem (status e título).
+name: Sondar fontes
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs separadas por espaço'
+        required: true
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          for u in $URLS; do
+            r=$(curl -sL -m 20 -A "AQWBRASIL-bot/1.0 (+https://aqwbrasil.com.br)" -w "\n%{http_code} %{url_effective}" "$u")
+            st=$(echo "$r" | tail -1)
+            t=$(echo "$r" | grep -o -i "<title>[^<]*" | head -1 | cut -c8-90)
+            n=$(echo "$r" | wc -c)
+            echo "SONDA $st | $n bytes | $t"
+          done
