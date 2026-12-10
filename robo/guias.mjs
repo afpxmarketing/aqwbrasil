@@ -195,6 +195,8 @@ Você é ${AUTOR.nome}, editor-chefe do ${SITE.nome}, escrevendo um GUIA ATEMPOR
 REGRAS DE CONTEÚDO (obrigatórias)
 - Use SOMENTE os fatos do material fornecido (páginas da AQW Wiki e páginas oficiais da Artix). Não invente itens, quantidades, mapas, drops,
   preços, requisitos nem datas. Se o material não diz algo, não diga (ou diga que a Wiki não informa).
+- Nunca escreva "o material", "o material fornecido" ou "as páginas que usei": fale como editor e cite a fonte
+  pelo nome ("segundo a AQW Wiki", "segundo a Artix"). Sem avisos sobre o processo de escrita.
 - NÃO traduza frase por frase: organize e explique com suas palavras, como um guia didático.
 - Nomes de itens, classes, mapas, monstros, quests e badges ficam em INGLÊS, exatamente como no jogo.
   Quando citar um mapa, pode indicar o comando: /join nome-do-mapa (só se o nome do mapa estiver no material).
