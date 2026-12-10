@@ -3,13 +3,16 @@ import Base from '../layouts/Base.astro';
 import Cartao from '../components/Cartao.astro';
 import Lateral from '../components/Lateral.astro';
 import Brasas from '../components/Brasas.astro';
+import VideoCard from '../components/VideoCard.astro';
 import { SITE, JOGOS, AUTOR } from '../../site.config.mjs';
-import { todasNoticias, urlNoticia, dataLonga, hora } from '../lib/util.js';
+import { todasNoticias, todosVideos, todosGuias, urlNoticia, urlGuia, dataLonga, hora } from '../lib/util.js';
 
 const lista = await todasNoticias();
 const [manchete, ...resto] = lista;
 const jm = manchete ? JOGOS[manchete.data.jogo] : JOGOS.aqw;
 const contagem = (slug) => lista.filter((n) => n.data.jogo === slug).length;
+const videos = (await todosVideos()).slice(0, 3);
+const guias = (await todosGuias()).slice(0, 4);
 ---
 <Base descricao={SITE.slogan} capa>
   <section class="capa cena cena-topo" style="--cena:url(/assets/cenarios/capa.webp);--cena-sm:url(/assets/cenarios/capa-960.webp)" aria-labelledby="titulo-manchete">
@@ -62,6 +65,26 @@ const contagem = (slug) => lista.filter((n) => n.data.jogo === slug).length;
       </section>
       <Lateral excluir={manchete?.id} />
     </div>
+
+    {videos.length > 0 && (
+      <section class="secao" aria-labelledby="t-videos">
+        <div class="secao-topo"><h2 id="t-videos">Vídeos da comunidade</h2><a href="/videos/">Ver todos ›</a></div>
+        <div class="grade-cards grade-3">{videos.map((v) => <VideoCard v={v} />)}</div>
+      </section>
+    )}
+
+    <section class="secao" aria-labelledby="t-acervo">
+      <div class="acervo cena" style="--cena:url(/assets/cenarios/holy.webp);--cena-sm:url(/assets/cenarios/holy-960.webp)">
+        <div class="vidro acervo-texto">
+          <p class="rotulo">Acervo do Ldonator</p>
+          <h2 id="t-acervo">Guias de AQW que não vencem</h2>
+          <p>Classes, missões, achievements, badges e farm, explicados em português.</p>
+          {guias.length > 0 && <ul class="acervo-lista">{guias.map((g) => <li><a href={urlGuia(g)}>{g.data.titulo}</a></li>)}</ul>}
+          <div class="actions"><a class="btn primary" href="/guias/">Abrir o acervo</a></div>
+        </div>
+        <img class="acervo-arte" src="/assets/artix-guard.webp" alt="" loading="lazy" decoding="async" />
+      </div>
+    </section>
 
     <section class="secao" aria-labelledby="t-jogos">
       <div class="secao-topo"><h2 id="t-jogos">Explore por jogo</h2></div>

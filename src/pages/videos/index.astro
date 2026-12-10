@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import TopoCena from '../../components/TopoCena.astro';
+import { CANAIS } from '../../../site.config.mjs';
+import { todosVideos } from '../../lib/util.js';
+const lista = await todosVideos();
+const porCanal = CANAIS.map((c) => ({ ...c, total: lista.filter((v) => v.data.canalHandle === c.handle).length }));
+---
+<Base titulo="Vídeos de AQW dos youtubers brasileiros" descricao="Os vídeos mais recentes de AQWorlds, AQ3D e AQWorlds: Infinity dos criadores brasileiros, reunidos no AQWBRASIL." jogoAtivo="videos" capa>
+  <TopoCena cena="/assets/cenarios/arcane" arte="/assets/artix-strike.webp" cor="#39D8FF">
+    <p class="capa-tags"><span class="pill pill-jogo">Comunidade</span></p>
+    <h1>Vídeos da comunidade</h1>
+    <p>Guias, gameplays e novidades dos youtubers brasileiros de AQW, AQ3D e Infinity, em um só lugar.</p>
+    <p class="canais-lista">
+      {porCanal.map((c) => <a class="pill" href={`https://www.youtube.com/@${c.handle}`} rel="noopener" target="_blank">{c.nome}</a>)}
+    </p>
+  </TopoCena>
+  <div class="wrap">
+    <section class="secao">
+      {lista.length ? (
+        <div class="grade-cards grade-3">{lista.map((v) => <VideoCard v={v} />)}</div>
+      ) : <div class="vidro painel"><p>Os vídeos aparecem aqui assim que os canais publicarem algo de AQ. O robô confere os canais a cada 15 minutos.</p></div>}
+    </section>
+  </div>
+</Base>

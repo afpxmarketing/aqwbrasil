@@ -21,6 +21,8 @@ const inicio = Astro.url.pathname === '/';
 const nav = [
   { href: '/', nome: 'Início', ativo: inicio },
   ...Object.values(JOGOS).map((j) => ({ href: `/jogo/${j.slug}/`, nome: j.nome, ativo: jogoAtivo === j.slug })),
+  { href: '/guias/', nome: 'Guias', ativo: jogoAtivo === 'guias' },
+  { href: '/videos/', nome: 'Vídeos', ativo: jogoAtivo === 'videos' },
 ];
 ---
 <!doctype html>
@@ -73,6 +75,8 @@ const nav = [
         <nav aria-label="Rodapé" class="rodape-links">
           {Object.values(JOGOS).map((j) => <a href={`/jogo/${j.slug}/`}>{j.nomeLongo}</a>)}
           <a href="/noticias/">Todas as notícias</a>
+          <a href="/guias/">Guias de AQW</a>
+          <a href="/videos/">Vídeos da comunidade</a>
           <a href="/autor/ldonator/">Sobre o Ldonator</a>
           <a href="/rss.xml">Feed RSS</a>
         </nav>

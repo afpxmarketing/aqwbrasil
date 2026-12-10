@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import YouTube from '../../components/YouTube.astro';
+import { SITE, JOGOS } from '../../../site.config.mjs';
+import { todosVideos, dataLonga, miniatura } from '../../lib/util.js';
+
+export async function getStaticPaths() {
+  const lista = await todosVideos();
+  return lista.map((v) => ({ params: { id: v.data.videoId }, props: { v, lista } }));
+}
+const { v, lista } = Astro.props;
+const d = v.data;
+const j = JOGOS[d.jogo];
+const url = `${SITE.url}/videos/${d.videoId}/`;
+const maisDoCanal = lista.filter((x) => x.data.canalHandle === d.canalHandle && x.data.videoId !== d.videoId).slice(0, 3);
+const descricao = d.resumo || `Vídeo de ${d.canal} sobre ${j.nomeLongo}: ${d.titulo}.`;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: d.titulo,
+  description: descricao,
+  thumbnailUrl: [miniatura(d.videoId, 'maxresdefault'), miniatura(d.videoId)],
+  uploadDate: d.data.toISOString(),
+  embedUrl: `https://www.youtube.com/embed/${d.videoId}`,
+  contentUrl: `https://www.youtube.com/watch?v=${d.videoId}`,
+  inLanguage: 'pt-BR',
+  about: { '@type': 'VideoGame', name: j.nomeLongo },
+  author: { '@type': 'Person', name: d.canal, url: `https://www.youtube.com/@${d.canalHandle}` },
+  publisher: { '@type': 'Organization', name: SITE.nome, url: SITE.url + '/' },
+  mainEntityOfPage: url,
+}];
+---
+<Base titulo={`${d.titulo} (${d.canal})`} descricao={descricao.slice(0, 160)} imagem={miniatura(d.videoId)} jogoAtivo="videos" jsonLd={jsonLd}>
+  <div class="wrap pagina-video">
+    <p class="capa-tags trilha-video"><a class="pill" href="/videos/">‹ Vídeos</a><span class="pill pill-jogo" style={`--cor:${j.cor}`}>{j.nomeLongo}</span></p>
+    <h1>{d.titulo}</h1>
+    <p class="muted video-info">
+      <a href={`https://www.youtube.com/@${d.canalHandle}`} rel="noopener" target="_blank">{d.canal}</a>
+      <span>publicado em <time datetime={d.data.toISOString()}>{dataLonga(d.data)}</time></span>
+    </p>
+    <div class="vidro video-moldura"><YouTube id={d.videoId} titulo={d.titulo} /></div>
+    {d.resumo && <p class="video-resumo">{d.resumo}</p>}
+    <p class="muted video-credito">Vídeo de <a href={`https://www.youtube.com/@${d.canalHandle}`} rel="noopener" target="_blank">{d.canal}</a>, exibido pelo player oficial do YouTube. Curtiu? Inscreva-se no canal.</p>
+
+    {maisDoCanal.length > 0 && (
+      <section class="secao">
+        <div class="secao-topo"><h2>Mais de {d.canal}</h2><a href="/videos/">Todos os vídeos ›</a></div>
+        <div class="grade-cards grade-3">{maisDoCanal.map((x) => <VideoCard v={x} />)}</div>
+      </section>
+    )}
+  </div>
+</Base>

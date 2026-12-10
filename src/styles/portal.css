@@ -227,6 +227,62 @@ img{max-width:100%}
 .tags{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .divider{margin:28px 0}
 
+/* ---------- vídeos ---------- */
+.video-midia{position:relative;aspect-ratio:16/9;margin:6px 6px 0;border-radius:calc(var(--r-g) - 6px);overflow:hidden;background:#000}
+.video-midia img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.video-card:hover .video-midia img{transform:scale(1.04)}
+.video-midia .pill-jogo{position:absolute;left:12px;top:12px;z-index:3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.video-play{position:absolute;left:50%;top:50%;width:58px;height:40px;transform:translate(-50%,-50%);border-radius:12px;background:rgba(175,28,23,.92);box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:2}
+.video-play::after{content:'';position:absolute;left:23px;top:11px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.video-play.grande{width:84px;height:58px;border-radius:16px}
+.video-play.grande::after{left:33px;top:16px;border-width:13px 0 13px 21px}
+.video-canal span{color:var(--parchment);font-weight:700}
+.pagina-video{padding-top:28px;max-width:1000px}
+.pagina-video h1{font-size:clamp(26px,3vw,38px);line-height:1.12;margin:12px 0 8px}
+.trilha-video{justify-content:flex-start}
+.video-info{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.video-info a{font-weight:700}
+.video-moldura{padding:8px;border-radius:var(--r-g)}
+.yt{position:relative;aspect-ratio:16/9;border-radius:calc(var(--r-g) - 8px);overflow:hidden;background:#000}
+.yt iframe,.yt-botao{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-botao{padding:0;cursor:pointer;background:#000}
+.yt-botao img{width:100%;height:100%;object-fit:cover}
+.yt-botao:hover .video-play{background:#dc3628}
+.video-resumo{font-size:17px;line-height:1.7;margin:22px 0 8px;max-width:70ch}
+.video-credito{font-size:14px}
+.canais-lista{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- guias ---------- */
+.acervo{border-radius:var(--r-g);border:1px solid var(--vidro-borda);min-height:380px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;padding:28px;box-shadow:var(--sombra-suave)}
+.acervo::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 70%)}
+.acervo-texto{padding:28px 30px;border-radius:var(--r-g)}
+.acervo-texto h2{font-size:clamp(26px,3vw,38px);margin:0 0 10px}
+.acervo-texto .actions{justify-content:flex-start}
+.acervo-lista{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
+.acervo-lista a{display:block;padding:8px 12px;border-radius:var(--r-p);background:rgba(255,255,255,.05);color:var(--text);text-decoration:none}
+.acervo-lista a:hover{background:rgba(255,255,255,.1);color:var(--gold-light)}
+.acervo-arte{justify-self:center;max-height:340px;width:auto;max-width:100%;filter:drop-shadow(0 20px 24px rgba(0,0,0,.7))}
+.busca-guias{display:block;margin-top:16px}
+.busca-guias input{width:100%;min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid var(--vidro-borda);background:rgba(0,0,0,.45);color:var(--text);font:16px var(--body)}
+.busca-guias input:focus{outline:2px solid var(--gold-light);outline-offset:2px}
+.categorias{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:8px}
+.categoria{display:grid;gap:4px;padding:16px;border-radius:var(--r-m);text-decoration:none;transition:transform .2s,border-color .2s}
+.categoria:hover{transform:translateY(-3px);border-color:rgba(255,227,151,.4)}
+.categoria strong{color:var(--gold-light);font:700 16px/1.25 var(--display)}
+.categoria span{font-size:13px;color:var(--silver)}
+.guia-card-topo{aspect-ratio:16/8;margin:6px 6px 0;border-radius:calc(var(--r-g) - 6px)}
+.guia-card-topo .pill-jogo{position:absolute;left:12px;top:12px;z-index:3}
+.guia-card-topo::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.5))}
+.guia-nivel::before{content:'·';margin-right:8px}
+.sumario ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.sumario a{color:var(--text);text-decoration:none}
+.sumario a:hover{color:var(--gold-light)}
+.corpo table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+.corpo th,.corpo td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+.corpo th{color:var(--gold-light);background:rgba(255,255,255,.04)}
+.corpo code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.92em}
+.licenca{margin-top:8px !important;font-size:13px}
+
 /* ---------- rodapé ---------- */
 .footer{margin-top:56px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.5));border-top:1px solid var(--vidro-borda)}
 .rodape{display:grid;grid-template-columns:1.2fr 1fr;gap:16px 32px;align-items:start;padding-block:12px}
@@ -245,6 +301,9 @@ img{max-width:100%}
 }
 @media(max-width:900px){
   :root{--topo-h:96px}
+  .categorias{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .acervo{grid-template-columns:1fr}
+  .acervo-arte{max-height:240px}
   .grade-cards.grade-3,.jogos-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card-destaque{grid-template-columns:1fr}
   .card-destaque .card-midia{margin:6px 6px 0;aspect-ratio:16/9;min-height:0}
@@ -269,6 +328,9 @@ img{max-width:100%}
   .recentes{border-radius:var(--r-m);margin-top:-12px}
   .recentes-rotulo{display:none}
   .grade-cards,.grade-cards.grade-3,.jogos-grade,.lateral{grid-template-columns:1fr}
+  .categorias{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acervo{padding:14px}
+  .acervo-texto{padding:20px}
   .jogo-card{min-height:240px}
   .topo-cena{min-height:0}
   .topo-cena-grade{grid-template-columns:1fr;width:calc(100% - 32px)}

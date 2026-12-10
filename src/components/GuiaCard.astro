@@ -1,0 +1,19 @@
+---
+import { JOGOS, CATEGORIAS_GUIA } from '../../site.config.mjs';
+import { urlGuia } from '../lib/util.js';
+const { g } = Astro.props;
+const d = g.data;
+const j = JOGOS[d.jogo];
+const cat = CATEGORIAS_GUIA[d.categoria];
+---
+<article class="card vidro guia-card" style={`--cor:${j.cor}`} data-busca={`${d.titulo} ${d.descricao} ${d.tags.join(' ')} ${cat.nome}`.toLowerCase()}>
+  <div class="guia-card-topo cena" style={`--cena:url(${j.cena}.webp);--cena-sm:url(${j.cena}-960.webp)`}>
+    <img class="card-arte" src={d.arte || j.arteCard} alt="" loading="lazy" decoding="async" />
+    <span class="pill pill-jogo">{cat.nome}</span>
+  </div>
+  <div class="card-corpo">
+    <h3><a class="card-link" href={urlGuia(g)}>{d.titulo}</a></h3>
+    <p class="card-resumo">{d.descricao}</p>
+    <p class="card-meta"><span>{j.nome}</span>{d.nivel && <span class="guia-nivel">{d.nivel}</span>}</p>
+  </div>
+</article>

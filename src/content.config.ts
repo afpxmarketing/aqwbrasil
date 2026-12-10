@@ -20,4 +20,36 @@ const noticias = defineCollection({
   }),
 });
 
-export const collections = { noticias };
+const guias = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guias' }),
+  schema: z.object({
+    titulo: z.string(),
+    descricao: z.string(),
+    categoria: z.enum(['classes', 'missoes', 'conquistas', 'farm', 'iniciantes', 'dicas']),
+    jogo: z.enum(['aqw', 'aq3d', 'infinity']).default('aqw'),
+    publicado: z.coerce.date(),
+    atualizado: z.coerce.date(),
+    nivel: z.enum(['Iniciante', 'Intermediário', 'Avançado']).optional(),
+    arte: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    faq: z.array(z.object({ p: z.string(), r: z.string() })).default([]),
+    fontes: z.array(z.object({ nome: z.string(), url: z.string().url(), licenca: z.string().optional() })).default([]),
+  }),
+});
+
+const videos = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/videos' }),
+  schema: z.object({
+    videoId: z.string(),
+    titulo: z.string(),
+    canal: z.string(),
+    canalHandle: z.string(),
+    canalId: z.string(),
+    data: z.coerce.date(),
+    jogo: z.enum(['aqw', 'aq3d', 'infinity']).default('aqw'),
+    resumo: z.string().default(''),
+    curto: z.boolean().default(false),
+  }),
+});
+
+export const collections = { noticias, guias, videos };

@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GuiaCard from '../../../components/GuiaCard.astro';
+import TopoCena from '../../../components/TopoCena.astro';
+import { CATEGORIAS_GUIA } from '../../../../site.config.mjs';
+import { todosGuias } from '../../../lib/util.js';
+export function getStaticPaths() {
+  return Object.keys(CATEGORIAS_GUIA).map((cat) => ({ params: { cat } }));
+}
+const c = CATEGORIAS_GUIA[Astro.params.cat];
+const lista = (await todosGuias()).filter((g) => g.data.categoria === Astro.params.cat);
+---
+<Base titulo={`Guias de AQW: ${c.nome}`} descricao={c.descricao} jogoAtivo="guias" capa>
+  <TopoCena cena="/assets/cenarios/holy" arte="/assets/artix-guard.webp" cor="#FFCF57">
+    <p class="capa-tags"><a class="pill" href="/guias/">‹ Todos os guias</a></p>
+    <h1>{c.nome}</h1>
+    <p>{c.descricao}</p>
+  </TopoCena>
+  <div class="wrap">
+    <section class="secao">
+      {lista.length ? <div class="grade-cards grade-3">{lista.map((g) => <GuiaCard g={g} />)}</div>
+        : <div class="vidro painel"><p>Os primeiros guias desta categoria estão a caminho.</p></div>}
+    </section>
+  </div>
+</Base>

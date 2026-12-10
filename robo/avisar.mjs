@@ -6,7 +6,8 @@
 import fs from 'node:fs/promises';
 import { SITE, PROVISORIO } from '../site.config.mjs';
 
-const novas = JSON.parse(await fs.readFile(new URL('./novas.json', import.meta.url), 'utf8').catch(() => '[]'));
+const ler = async (f) => JSON.parse(await fs.readFile(new URL(f, import.meta.url), 'utf8').catch(() => '[]'));
+const novas = [...(await ler('./novas.json')), ...(await ler('./novas-videos.json'))];
 if (PROVISORIO) {
   console.log('Endereço provisório: buscadores não são avisados.');
   process.exit(0);

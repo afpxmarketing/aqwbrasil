@@ -39,18 +39,26 @@ jobs:
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
         run: node robo/coletar.mjs
 
+      - name: Procurar vídeos novos dos youtubers
+        id: videos
+        if: github.event_name != 'push'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: node robo/videos.mjs
+
       - name: Salvar matérias no repositório
         if: github.event_name != 'push'
         run: |
           git config user.name "robo-aqwbrasil"
           git config user.email "robo@users.noreply.github.com"
-          git add src/content/noticias robo/estado.json robo/novas.json
-          git diff --cached --quiet || (git commit -m "Notícias: ${{ steps.coleta.outputs.novas }} nova(s)" && git push)
+          git add src/content/noticias src/content/videos robo/estado.json robo/novas.json robo/estado-videos.json robo/novas-videos.json
+          git diff --cached --quiet || (git commit -m "Notícias: ${{ steps.coleta.outputs.novas }} | Vídeos: ${{ steps.videos.outputs.videos }}" && git push)
 
       # Só reconstrói o site quando há novidade (ou em edição manual).
       - name: Gerar o site
         id: build
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.coleta.outputs.novas != '0'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.coleta.outputs.novas != '0' || steps.videos.outputs.videos != '0'
         run: npm run build
 
       - name: Entregar no ramo "site" (a Hostinger publica dele)
@@ -67,7 +75,7 @@ jobs:
           commit_message: Site atualizado
 
       - name: Avisar Bing, IAs e Google
-        if: steps.coleta.outputs.novas != '0' && steps.coleta.outputs.novas != ''
+        if: (steps.coleta.outputs.novas != '0' && steps.coleta.outputs.novas != '') || (steps.videos.outputs.videos != '0' && steps.videos.outputs.videos != '')
         run: |
           sleep 60   # dá tempo da Hostinger publicar
           npm run avisar

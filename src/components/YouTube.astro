@@ -1,0 +1,29 @@
+---
+// Player leve: mostra a miniatura e só carrega o player do YouTube ao clicar.
+import { miniatura } from '../lib/util.js';
+const { id, titulo } = Astro.props;
+---
+<div class="yt" data-id={id}>
+  <button type="button" class="yt-botao" aria-label={`Assistir: ${titulo}`}>
+    <img src={miniatura(id, 'maxresdefault')} alt="" decoding="async" referrerpolicy="no-referrer"
+      onerror={`this.onerror=null;this.src='${miniatura(id)}'`} />
+    <span class="video-play grande" aria-hidden="true"></span>
+  </button>
+  <noscript><a href={`https://www.youtube.com/watch?v=${id}`}>Assistir no YouTube</a></noscript>
+</div>
+<script is:inline>
+  document.querySelectorAll('.yt').forEach(function (el) {
+    var b = el.querySelector('.yt-botao');
+    if (!b || b.dataset.ligado) return;
+    b.dataset.ligado = '1';
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('aria-label');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>

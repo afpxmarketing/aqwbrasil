@@ -1,0 +1,18 @@
+---
+import { JOGOS } from '../../site.config.mjs';
+import { dataCurta, urlVideo, miniatura } from '../lib/util.js';
+const { v } = Astro.props;
+const d = v.data;
+const j = JOGOS[d.jogo];
+---
+<article class="card vidro video-card" style={`--cor:${j.cor}`}>
+  <div class="video-midia">
+    <img src={miniatura(d.videoId)} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="pill pill-jogo">{j.nome}</span>
+  </div>
+  <div class="card-corpo">
+    <h3><a class="card-link" href={urlVideo(v)}>{d.titulo}</a></h3>
+    <p class="card-meta video-canal"><span>{d.canal}</span><time datetime={d.data.toISOString()}>{dataCurta(d.data)}</time></p>
+  </div>
+</article>

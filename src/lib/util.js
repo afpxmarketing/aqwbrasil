@@ -18,3 +18,17 @@ export const urlNoticia = (n) => `/noticias/${n.id}/`;
 export function minutosLeitura(texto = '') {
   return Math.max(1, Math.round(texto.split(/\s+/).length / 220));
 }
+
+export async function todosVideos() {
+  const lista = await getCollection('videos');
+  return lista.sort((a, b) => b.data.data - a.data.data);
+}
+
+export async function todosGuias() {
+  const lista = await getCollection('guias');
+  return lista.sort((a, b) => b.data.atualizado - a.data.atualizado);
+}
+
+export const urlVideo = (v) => `/videos/${v.data.videoId}/`;
+export const urlGuia = (g) => `/guias/${g.id}/`;
+export const miniatura = (id, q = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${q}.jpg`;

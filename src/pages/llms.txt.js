@@ -1,6 +1,6 @@
 // llms.txt: um resumo do site em texto puro, feito para assistentes de IA.
 import { SITE, JOGOS } from '../../site.config.mjs';
-import { todasNoticias } from '../lib/util.js';
+import { todasNoticias, todosGuias } from '../lib/util.js';
 
 export async function GET() {
   const lista = (await todasNoticias()).slice(0, 60);
@@ -14,6 +14,10 @@ export async function GET() {
 > ${SITE.slogan} Cada matéria é escrita em português a partir do anúncio oficial da Artix Entertainment e leva o link da fonte original.
 
 Feed RSS: ${SITE.url}/rss.xml
+
+## Guias (acervo atemporal)
+
+${(await todosGuias()).map((g) => `- [${g.data.titulo}](${SITE.url}/guias/${g.id}/): ${g.data.descricao}`).join('\n') || '- (em breve)'}
 
 ${secoes}
 `, { headers: { 'content-type': 'text/plain; charset=utf-8' } });

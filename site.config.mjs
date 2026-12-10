@@ -74,3 +74,23 @@ export const JOGOS = {
     heroLargo: false,
   },
 };
+
+// Canais brasileiros de AQ acompanhados pelo robô de vídeos.
+// "id" é o ID do canal (UC...); se estiver errado, o robô descobre pelo @handle.
+export const CANAIS = [
+  { handle: 'Camarguets', nome: 'Camarguets', id: 'UCnCpu-qTQHqFTm5XzEa7fnw' },
+  { handle: 'farofagameplay', nome: 'Farofa Gameplay', id: 'UCBQ0MZrvw8zpGE7SPsWI42g' },
+  { handle: 'Guiisz10', nome: 'Gs ツ', id: 'UCorgx0kX_LLYdVFV1nb80bQ' },
+  { handle: 'Dshark_', nome: 'Dshark', id: 'UCIr3ptWAFpaw5PGXoumoBVA' },
+  { handle: 'AhizAE', nome: 'Ahiz', id: 'UCru9xGf8zfqRntMgKKuxk2w' },
+];
+
+// Categorias do acervo de guias (/guias/<slug>/).
+export const CATEGORIAS_GUIA = {
+  classes: { nome: 'Classes', descricao: 'Como conseguir, como jogar e quais enhancements usar em cada classe.' },
+  missoes: { nome: 'Missões e sagas', descricao: 'Passo a passo de quests, sagas e cadeias de missões.' },
+  conquistas: { nome: 'Achievements e badges', descricao: 'Como desbloquear badges da página do personagem e conquistas.' },
+  farm: { nome: 'Farm e recursos', descricao: 'Onde farmar ouro, XP, reputação, itens e moedas.' },
+  iniciantes: { nome: 'Para iniciantes', descricao: 'O básico para quem está começando em Lore.' },
+  dicas: { nome: 'Dicas rápidas', descricao: 'Truques, configurações e soluções para problemas comuns.' },
+};

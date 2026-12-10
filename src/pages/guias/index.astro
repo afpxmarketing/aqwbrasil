@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuiaCard from '../../components/GuiaCard.astro';
+import TopoCena from '../../components/TopoCena.astro';
+import { SITE, CATEGORIAS_GUIA } from '../../../site.config.mjs';
+import { todosGuias } from '../../lib/util.js';
+const lista = await todosGuias();
+const cats = Object.entries(CATEGORIAS_GUIA).map(([slug, c]) => ({ slug, ...c, total: lista.filter((g) => g.data.categoria === slug).length }));
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Guias de AQW em português', url: `${SITE.url}/guias/`, inLanguage: 'pt-BR', description: 'Acervo de guias de classes, missões, achievements, badges e farm de AdventureQuest Worlds.' }];
+---
+<Base titulo="Guias de AQW em português: classes, missões, badges e farm" descricao="Acervo de guias de AdventureQuest Worlds em português: como conseguir classes, passo a passo de missões, achievements, badges e onde farmar." jogoAtivo="guias" jsonLd={jsonLd} capa>
+  <TopoCena cena="/assets/cenarios/holy" arte="/assets/artix-guard.webp" cor="#FFCF57">
+    <p class="capa-tags"><span class="pill pill-jogo">Acervo</span></p>
+    <h1>Guias de AQW</h1>
+    <p>Classes, missões, achievements, badges e farm, explicados em português pelo Ldonator. Conteúdo que não vence: volte sempre que precisar.</p>
+    <label class="busca-guias">
+      <span class="sr">Buscar guia</span>
+      <input type="search" id="busca" placeholder="Buscar guia: Legion Revenant, farm de ouro, badge…" autocomplete="off" />
+    </label>
+  </TopoCena>
+  <div class="wrap">
+    <nav class="categorias" aria-label="Categorias de guias">
+      {cats.map((c) => (
+        <a class="vidro categoria" href={`/guias/categoria/${c.slug}/`}>
+          <strong>{c.nome}</strong>
+          <span>{c.total} {c.total === 1 ? 'guia' : 'guias'}</span>
+        </a>
+      ))}
+    </nav>
+    <section class="secao" aria-labelledby="t-guias">
+      <div class="secao-topo"><h2 id="t-guias">Todos os guias</h2><span class="muted" id="contagem">{lista.length} {lista.length === 1 ? 'guia' : 'guias'}</span></div>
+      <div class="grade-cards grade-3" id="lista-guias">{lista.map((g) => <GuiaCard g={g} />)}</div>
+      <p class="vidro painel" id="nada" hidden>Nenhum guia com esse termo ainda. Peça esse guia ao Ldonator nas redes do AQWBRASIL.</p>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var i = document.getElementById('busca'), cards = document.querySelectorAll('#lista-guias .guia-card');
+      var nada = document.getElementById('nada'), cont = document.getElementById('contagem');
+      i.addEventListener('input', function () {
+        var t = i.value.trim().toLowerCase(), n = 0;
+        cards.forEach(function (c) { var ok = !t || c.dataset.busca.indexOf(t) > -1; c.hidden = !ok; if (ok) n++; });
+        nada.hidden = n > 0; cont.textContent = n + (n === 1 ? ' guia' : ' guias');
+      });
+    })();
+  </script>
+</Base>
