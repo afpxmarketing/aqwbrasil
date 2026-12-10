@@ -97,7 +97,7 @@ async function seguirDesambiguacao(u, html) {
   if (txt.length > 1800 || /rank\s*1|auto attack/i.test(txt)) return { u, html };
   const alvo = $('#page-content a[href]').map((_, a) => $(a).attr('href')).get()
     .map((h) => (h.startsWith('/') ? WIKI + h : h))
-    .find((h) => h.startsWith(WIKI) && /class/i.test(h) && h !== u);
+    .find((h) => h.startsWith(WIKI) && /class/i.test(h) && !/\/classes$/i.test(h) && h !== u);
   if (!alvo) return { u, html };
   const h2 = await baixar(alvo);
   return paginaValida(h2) ? { u: alvo, html: h2 } : { u, html };
