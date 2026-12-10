@@ -10,6 +10,8 @@
   "cape": "14 Years Played",
   "pet": "Epic Doom Dragon (Founder)",
   "misc": "Eternal Chaos Ground Rune",
+  "swf": "https://game.aq.com/game/gamefiles/etc/chardetail/characterB.swf?v=2",
+  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=51&intColorTrim=6710886&intColorBase=3355443&intColorAccessory=16777215&level=83&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=83 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Warrior&strClassFile=ULK.swf&strClassLink=ULK&strArmorName=Ultimate Lich King&strWeaponFile=items/swords/starswordbrilliantorig.swf&strWeaponLink=starswordbrilliantorig&strWeaponType=Sword&strWeaponName=Classic Brilliant Star Sword&strCapeFile=items/capes/far0AQW14BanCapeCCr1.swf&strCapeLink=far0AQW14BanCapeCC&strCapeName=14 Years Played&strHelmFile=items/helms/ULKHelm.swf&strHelmLink=ULKHelm&strHelmName=Ultimate Lich King Helm&strPetFile=items/pets/InfinityDragonFounderEvil.swf&strPetLink=InfinityDragonFounderEvil&strPetName=Epic Doom Dragon (Founder)&strMiscFile=items/grounds/EternalChaosGroundRune.swf&strMiscLink=EternalChaosGroundRune&strMiscName=Eternal Chaos Ground Rune&WeaponID=31278&CapeID=70304&HelmID=28836&ArmorID=28835&HairID=502&CustArmorID=28835&strCustArmorFile=ULK.swf&strCustArmorLink=ULK&strCustArmorName=Ultimate Lich King&CustHelmID=28836&strCustHelmFile=items/helms/ULKHelm.swf&strCustHelmLink=ULKHelm&strCustHelmName=Ultimate Lich King Helm&CustWeaponID=31278&strCustWeaponFile=items/swords/starswordbrilliantorig.swf&strCustWeaponLink=starswordbrilliantorig&strCustWeaponType=Sword&strCustWeaponName=Classic Brilliant Star Sword&CustCapeID=70304&strCustCapeFile=items/capes/far0AQW14BanCapeCCr1.swf&strCustCapeLink=far0AQW14BanCapeCC&strCustCapeName=14 Years Played&bgindex=0",
   "links": {
     "Warrior": "http://aqwwiki.wikidot.com/Warrior",
     "Classic Brilliant Star Sword": "http://aqwwiki.wikidot.com/Classic Brilliant Star Sword",
@@ -23,264 +25,316 @@
     {
       "titulo": "Guild City PTR",
       "categoria": "Battle",
-      "descricao": "Awarded to active AQW members who helped the team test Guilds Phase 2."
+      "descricao": "Awarded to active AQW members who helped the team test Guilds Phase 2.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/guild-city-ptr.jpg"
     },
     {
       "titulo": "Server Tester",
       "categoria": "Battle",
-      "descricao": "You were awarded this badge for helping test in the Server PTR, Phase 2 or found Bugs in the ServerTest server."
+      "descricao": "You were awarded this badge for helping test in the Server PTR, Phase 2 or found Bugs in the ServerTest server.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/ptr-server-tester.jpg"
     },
     {
       "titulo": "Friday the 13th",
       "categoria": "Battle",
-      "descricao": "Awarded to those who have participated in the Friday 13th Events."
+      "descricao": "Awarded to those who have participated in the Friday 13th Events.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/friday13.jpg"
     },
     {
       "titulo": "Stubborn",
       "categoria": "Battle",
-      "descricao": "You stubbornly denied the possibility your path could possibly be the WRONG path."
+      "descricao": "You stubbornly denied the possibility your path could possibly be the WRONG path.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/stubborn.jpg"
     },
     {
       "titulo": "Derp Moosefish",
       "categoria": "Battle",
-      "descricao": "Does this badge really prove that you, who have claimed to have found the amazingly rare Derp Moosefish, are not crazy?"
+      "descricao": "Does this badge really prove that you, who have claimed to have found the amazingly rare Derp Moosefish, are not crazy?",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/derp-moosefish.jpg"
     },
     {
       "titulo": "Stone Cold",
       "categoria": "Battle",
-      "descricao": "This person has freed the Stone Paladin Guardian from his imprisonment!"
+      "descricao": "This person has freed the Stone Paladin Guardian from his imprisonment!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/stone-cold.jpg"
     },
     {
       "titulo": "They Might Be Doppelgangers!",
       "categoria": "Battle",
-      "descricao": "You've completed Part 1 of the super-sized AQWorlds 3rd birthday event starring They Might Be Giants!"
+      "descricao": "You've completed Part 1 of the super-sized AQWorlds 3rd birthday event starring They Might Be Giants!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/tmbg.jpg"
     },
     {
       "titulo": "You Are A Giant",
       "categoria": "Battle",
-      "descricao": "YOU saved They Might Be Giants and kid Drakath! Welcome home, Hero!"
+      "descricao": "YOU saved They Might Be Giants and kid Drakath! Welcome home, Hero!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/tmbg2.jpg"
     },
     {
       "titulo": "Thief of Chaos",
       "categoria": "Battle",
-      "descricao": "You have stopped Pettivox and Drakath from tainting all of Lore's magic with Chaos in The Magic Thief event!"
+      "descricao": "You have stopped Pettivox and Drakath from tainting all of Lore's magic with Chaos in The Magic Thief event!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/chaos-thief.jpg"
     },
     {
       "titulo": "Avast!",
       "categoria": "Battle",
-      "descricao": "You unlocked this badge by completing all of Quibble's Talk Like a Pirate Day quests! ARRR!"
+      "descricao": "You unlocked this badge by completing all of Quibble's Talk Like a Pirate Day quests! ARRR!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/avast.jpg"
     },
     {
       "titulo": "Committed",
       "categoria": "Battle",
-      "descricao": "You helped One-Eyed Doll and Cysero escape the clutches of Dr. De'Sawed!"
+      "descricao": "You helped One-Eyed Doll and Cysero escape the clutches of Dr. De'Sawed!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/committed.jpg"
     },
     {
       "titulo": "Story ARC",
       "categoria": "Battle",
-      "descricao": "Awarded to those who helped the band ArcAttack test their shocking musical experiments on Vordred."
+      "descricao": "Awarded to those who helped the band ArcAttack test their shocking musical experiments on Vordred.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/storyarc.jpg"
     },
     {
       "titulo": "Vanguard",
       "categoria": "Battle",
-      "descricao": "You have completed the AQW tutorial, guided Twilly safely to Battleon and inspired Serval to follow your example. You are a true hero!"
+      "descricao": "You have completed the AQW tutorial, guided Twilly safely to Battleon and inspired Serval to follow your example. You are a true hero!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/vanguard.jpg"
     },
     {
       "titulo": "ConZombie Slayer",
       "categoria": "Battle",
-      "descricao": "You were awarded this badge for slaying 100 ConZombies at BattleCon: an In-Game Convention!"
+      "descricao": "You were awarded this badge for slaying 100 ConZombies at BattleCon: an In-Game Convention!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/ConZombie-Slayer.jpg"
     },
     {
       "titulo": "Lord of the Wedding Ring",
       "categoria": "Battle",
-      "descricao": "You unlocked this achievement for battling through Artix's Battle Wedding event!"
+      "descricao": "You unlocked this achievement for battling through Artix's Battle Wedding event!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/wedding-ring.jpg"
     },
     {
       "titulo": "Conquest Victor",
       "categoria": "Battle",
-      "descricao": "Your humiliation of Conquest is complete!"
+      "descricao": "Your humiliation of Conquest is complete!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/victor-conquest.jpg"
     },
     {
       "titulo": "War Victor",
       "categoria": "Battle",
-      "descricao": "Your slaughter of War is complete!"
+      "descricao": "Your slaughter of War is complete!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/victor-war.jpg"
     },
     {
       "titulo": "Famine Victor",
       "categoria": "Battle",
-      "descricao": "Your feast over Famine is complete!"
+      "descricao": "Your feast over Famine is complete!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/victor-famine.jpg"
     },
     {
       "titulo": "Death Victor",
       "categoria": "Battle",
-      "descricao": "Your mastery of Death is complete!"
+      "descricao": "Your mastery of Death is complete!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/victor-death.jpg"
     },
     {
       "titulo": "Guild Launch",
       "categoria": "Battle",
-      "descricao": "You unlocked this badge by creating a Guild Hub with Guild Launch!"
+      "descricao": "You unlocked this badge by creating a Guild Hub with Guild Launch!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/guild-launch.jpg"
     },
     {
       "titulo": "Mummy Slayer",
       "categoria": "Battle",
-      "descricao": "You unlocked this badge by slaying 100 mummies in The CruxShadows 2015 Halloween event!"
+      "descricao": "You unlocked this badge by slaying 100 mummies in The CruxShadows 2015 Halloween event!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/mummy-slayer.jpg"
     },
     {
       "titulo": "CruxShadows Defender",
       "categoria": "Battle",
-      "descricao": "You unlocked this badge by completing The CruxShadows Halloween 2015 event!"
+      "descricao": "You unlocked this badge by completing The CruxShadows Halloween 2015 event!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/cruxshadows-defender.jpg"
     },
     {
       "titulo": "Celestial Champion",
       "categoria": "Battle",
-      "descricao": "You defeated all 30 opponents in the Celestial Realm Arena. Aranx salutes you!"
+      "descricao": "You defeated all 30 opponents in the Celestial Realm Arena. Aranx salutes you!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/celestialchampiobadge.jpg"
     },
     {
       "titulo": "Dread Leopard Gryphon",
       "categoria": "Exclusive",
-      "descricao": "You unlocked this badge by purchasing one of 15,000 Dread Leopard GryphonRider sets!"
+      "descricao": "You unlocked this badge by purchasing one of 15,000 Dread Leopard GryphonRider sets!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/gryphon-dread-leopard.jpg"
     },
     {
       "titulo": "Dread Leopard Flying Gryphon",
       "categoria": "Exclusive",
-      "descricao": "You unlocked this badge by purchasing one of 5,000 flying Dread Leopard Gryphon sets!"
+      "descricao": "You unlocked this badge by purchasing one of 5,000 flying Dread Leopard Gryphon sets!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/gryphon-dread-leopard-flying.jpg"
     },
     {
       "titulo": "Paladin Chronomancer",
       "categoria": "HeroMart",
-      "descricao": "You've unlocked this badge by claiming  the 2023 AE Calendar from HeroMart!"
+      "descricao": "You've unlocked this badge by claiming  the 2023 AE Calendar from HeroMart!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-2023Calendar.jpg"
     },
     {
       "titulo": "Axe Master",
       "categoria": "Legendary",
-      "descricao": "Awarded to those who have purchased at least 3 months worth of AQW membership."
+      "descricao": "Awarded to those who have purchased at least 3 months worth of AQW membership.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/axe-master.jpg"
     },
     {
       "titulo": "Member",
       "categoria": "Legendary",
-      "descricao": "Awarded to those who have upgraded their accounts."
+      "descricao": "Awarded to those who have upgraded their accounts.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/member.jpg"
     },
     {
       "titulo": "Justice Squad",
       "categoria": "Legendary",
-      "descricao": "Awarded heroes who agree to abide by the game rules."
+      "descricao": "Awarded heroes who agree to abide by the game rules.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/justicesquadbadge.jpg"
     },
     {
       "titulo": "Artix Games Launcher Hero",
       "categoria": "Legendary",
-      "descricao": "Your hero has traveled across the dimensional divide, and now battles through Lore on the Artix Games Launcher."
+      "descricao": "Your hero has traveled across the dimensional divide, and now battles through Lore on the Artix Games Launcher.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-ArtixGamesLauncher.jpg"
     },
     {
       "titulo": "6th Upholder",
       "categoria": "Legendary",
-      "descricao": "An honorable award presented to those who helped support AQWorlds on our 6th birthday on October 10th, 2014! Thank you for celebrating with us!"
+      "descricao": "An honorable award presented to those who helped support AQWorlds on our 6th birthday on October 10th, 2014! Thank you for celebrating with us!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/upholder6.jpg"
     },
     {
       "titulo": "Honorable Hero 2014",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2014. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2014. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/honorable-hero.jpg"
     },
     {
       "titulo": "Honorable Hero 2015",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2015. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2015. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/honorable-hero-15.jpg"
     },
     {
       "titulo": "Honorable Hero 2016",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2016. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2016. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/honorablehero2016-2.jpg"
     },
     {
       "titulo": "Honorable Hero 2017",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2017. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2017. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/honorablehero2017badge.jpg"
     },
     {
       "titulo": "Honorable Hero 2018",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2018. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2018. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-honorablehero2018.jpg"
     },
     {
       "titulo": "Honorable Hero 2019",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2019. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2019. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-honorablehero2019.jpg"
     },
     {
       "titulo": "Honorable Hero 2020",
       "categoria": "Legendary",
-      "descricao": "You unlocked this badge by not getting a mute or ban in 2020. It pays to play nice in AQWorlds!"
+      "descricao": "You unlocked this badge by not getting a mute or ban in 2020. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-honorablehero2020.jpg"
     },
     {
       "titulo": "Honorable Hero 2021",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2021. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2021. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-honorablehero2021.jpg"
     },
     {
       "titulo": "Honorable Hero 2022",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2022. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2022. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-honorablehero2022r1.jpg"
     },
     {
       "titulo": "Honorable Hero 2023",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2023. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2023. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-honorablehero2023.jpg"
     },
     {
       "titulo": "Honorable Hero 2024",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2024. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2024. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-honorablehero2024.jpg"
     },
     {
       "titulo": "Honorable Hero 2025",
       "categoria": "Legendary",
-      "descricao": "You've unlocked this badge by not getting a mute or ban in 2025. It pays to play nice in AQWorlds!"
+      "descricao": "You've unlocked this badge by not getting a mute or ban in 2025. It pays to play nice in AQWorlds!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-2025honorablehero.jpg"
     },
     {
       "titulo": "Infinity: Funded it Myself!",
       "categoria": "Legendary",
-      "descricao": "Real World Accomplishment Unlocked! How many other people can say they fully funded an entire Kickstarter?"
+      "descricao": "Real World Accomplishment Unlocked! How many other people can say they fully funded an entire Kickstarter?",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-InfinityKS1Dollarr1.jpg"
     },
     {
       "titulo": "Infinity Founder",
       "categoria": "Legendary",
-      "descricao": "Kickstarter Exclusive Backer badge! You became an AQWorlds: Infinity Founder."
+      "descricao": "Kickstarter Exclusive Backer badge! You became an AQWorlds: Infinity Founder.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-InfinityKS25.jpg"
     },
     {
       "titulo": "Infinity Epic Founder",
       "categoria": "Legendary",
-      "descricao": "Kickstarter Exclusive Backer badge! You became an AQWorlds: Infinity Epic Founder."
+      "descricao": "Kickstarter Exclusive Backer badge! You became an AQWorlds: Infinity Epic Founder.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-InfinityKS50.jpg"
     },
     {
       "titulo": "Infinity Underworld Founder",
       "categoria": "Legendary",
-      "descricao": "Kickstarter Exclusive Backer badge! You became an AQWorlds: Infinity Underworld Founder."
+      "descricao": "Kickstarter Exclusive Backer badge! You became an AQWorlds: Infinity Underworld Founder.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-InfinityKS60.jpg"
     },
     {
       "titulo": "Infinity Epic Hero of Destiny",
       "categoria": "Legendary",
-      "descricao": "Kickstarter Exclusive Backer badge! You chose to become an Epic Hero of Destiny. The fate of Lore is in your hands."
+      "descricao": "Kickstarter Exclusive Backer badge! You chose to become an Epic Hero of Destiny. The fate of Lore is in your hands.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-InfinityKSGood.jpg"
     },
     {
       "titulo": "Infinity World Record Breaker",
       "categoria": "Legendary",
-      "descricao": "Kickstarter Exclusive Badge! Unlocked by all backers for being a part of breaking the highest % funded on Kickstarter."
+      "descricao": "Kickstarter Exclusive Badge! Unlocked by all backers for being a part of breaking the highest % funded on Kickstarter.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-InfinityKSrecordbreaker.jpg"
     },
     {
       "titulo": "Infinity Eternal Thanks",
       "categoria": "Legendary",
-      "descricao": "Kickstarter Exclusive Badge! You exceeded everyone's wildest expectations... You achieved a World Record...You unlocked Every Stretch Goal. You have our eternal gratitude!"
+      "descricao": "Kickstarter Exclusive Badge! You exceeded everyone's wildest expectations... You achieved a World Record...You unlocked Every Stretch Goal. You have our eternal gratitude!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-InfinityKSEternal.jpg"
     },
     {
       "titulo": "Infinity FireStarter",
       "categoria": "Legendary",
-      "descricao": "Kickstarter Exclusive Backer badge! You joined forces with all the other backers to light the servers on fire!"
+      "descricao": "Kickstarter Exclusive Backer badge! You joined forces with all the other backers to light the servers on fire!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-infinitykickstarter-firestarter.jpg"
     },
     {
       "titulo": "Forsaken Warlock",
       "categoria": "Support",
-      "descricao": "You are a Forsaken Warlock! Even the Dragon Emperors must tread carefully when you are near!"
+      "descricao": "You are a Forsaken Warlock! Even the Dragon Emperors must tread carefully when you are near!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/forsaken-warlock.jpg"
     }
   ],
   "url": "https://account.aq.com/CharPage?id=ldonator",
-  "atualizado": "2026-12-10T12:38:38.241Z"
+  "atualizado": "2026-12-10T12:45:30.339Z"
 }
