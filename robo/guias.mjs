@@ -242,15 +242,40 @@ async function escrever(tema, paginas) {
     + (tema.relacionadas ? `Buscas relacionadas para cobrir: ${tema.relacionadas.join('; ')}\n` : '')
     + (tema.angulo ? `ÂNGULO: ${tema.angulo}\n` : '')
     + `${tema.badges ? `Badges do grupo: ${tema.badges.join(', ')}\n` : ''}\nMaterial:\n${material}`;
+  // Saída por ferramenta: a API devolve JSON já validado (evita aspas quebradas no markdown).
+  const ferramenta = {
+    name: 'entregar_guia',
+    description: 'Entrega o guia pronto, ou pede para pular o tema quando o material não basta.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        pular: { type: 'boolean', description: 'true só se o material não sustentar um guia útil' },
+        motivo: { type: 'string' },
+        titulo: { type: 'string' },
+        descricao: { type: 'string' },
+        nivel: { type: 'string', enum: ['Iniciante', 'Intermediário', 'Avançado'] },
+        tags: { type: 'array', items: { type: 'string' } },
+        faq: { type: 'array', items: { type: 'object', properties: { p: { type: 'string' }, r: { type: 'string' } }, required: ['p', 'r'] } },
+        corpo: { type: 'string', description: 'Markdown do guia' },
+      },
+      required: ['pular'],
+    },
+  };
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODELO, max_tokens: 7000, system: INSTRUCOES, messages: [{ role: 'user', content: pedido }] }),
+    body: JSON.stringify({
+      model: MODELO, max_tokens: 8000,
+      system: INSTRUCOES.replace(/SAÍDA:[\s\S]*$/, 'SAÍDA: chame a ferramenta entregar_guia com os campos titulo, descricao, nivel, tags, faq e corpo (markdown), ou com pular=true e o motivo.'),
+      tools: [ferramenta], tool_choice: { type: 'tool', name: 'entregar_guia' },
+      messages: [{ role: 'user', content: pedido }],
+    }),
   });
   if (!r.ok) throw new Error(`API ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const d = await r.json();
-  const txt = d.content.map((b) => b.text || '').join('');
-  const obj = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+  const bloco = d.content.find((b) => b.type === 'tool_use');
+  if (!bloco) throw new Error('IA não entregou o guia');
+  const obj = bloco.input;
   if (!obj.pular) for (const k of ['titulo', 'descricao', 'corpo']) if (!obj[k]) throw new Error(`IA sem "${k}"`);
   return obj;
 }
