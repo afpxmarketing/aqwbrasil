@@ -6,7 +6,7 @@ name: Robô de notícias
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 0,12,18 * * *'
   workflow_dispatch:        # botão "Run workflow" para rodar na hora
   push:
     branches: [main]        # qualquer edição manual também publica

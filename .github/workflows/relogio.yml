@@ -1,7 +1,7 @@
 # Relógio dos robôs.
 # Os agendamentos (schedule) do GitHub não estão disparando neste repositório,
 # então este relógio faz o papel deles: fica ligado por quase 6 horas,
-# dispara o robô de notícias a cada 15 min (nos minutos :00, :15, :30, :45)
+# dispara o robô de notícias 3 vezes por dia (9h, 15h e 21h de Brasília)
 # e o robô de guias uma vez por dia, às 9h de Brasília (12h UTC).
 # No fim, religa a si mesmo. Se ele parar, basta rodá-lo de novo em
 # Actions → Relógio dos robôs → Run workflow.
@@ -31,9 +31,13 @@ jobs:
           fim=$(( $(date +%s) + 340*60 ))
           while [ "$(date +%s)" -lt "$fim" ]; do
             agora=$(date -u +%H:%M)
-            echo "$agora notícias"
-            gh workflow run robo.yml -R "$REPO" --ref main || echo "falhou ao disparar notícias"
-            if [ "$(date -u +%H)" = "12" ] && [ "$(date -u +%M)" -lt 15 ]; then
+            hora=$(date -u +%H); minuto=$(date -u +%M)
+            # Notícias às 12h, 18h e 00h UTC (9h, 15h e 21h de Brasília).
+            if [ "$minuto" -lt 15 ] && { [ "$hora" = "12" ] || [ "$hora" = "18" ] || [ "$hora" = "00" ]; }; then
+              echo "$agora notícias"
+              gh workflow run robo.yml -R "$REPO" --ref main || echo "falhou ao disparar notícias"
+            fi
+            if [ "$hora" = "12" ] && [ "$minuto" -lt 15 ]; then
               echo "$agora guias do dia"
               gh workflow run guias.yml -R "$REPO" --ref main || echo "falhou ao disparar guias"
             fi
