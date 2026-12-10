@@ -5,11 +5,13 @@ import TopoCena from '../../components/TopoCena.astro';
 import { SITE, AUTOR } from '../../../site.config.mjs';
 import { todasNoticias, dataLonga } from '../../lib/util.js';
 import ficha from '../../data/charpage.json';
+import Personagem from '../../components/Personagem.astro';
 const lista = await todasNoticias();
 const EQUIP = [['helm', 'Helm'], ['armor', 'Armor'], ['cape', 'Cape'], ['weapon', 'Weapon'], ['pet', 'Pet'], ['misc', 'Misc']];
 const wiki = (v) => ficha.links?.[v] || `http://aqwwiki.wikidot.com/search:site/q/${encodeURIComponent(v)}`;
+const ORDEM = ['Legendary', 'Battle', 'Support', 'Exclusive', 'HeroMart'];
 const porCategoria = Object.entries((ficha.badges || []).reduce((acc, b) => ((acc[b.categoria] = acc[b.categoria] || []).push(b), acc), {}))
-  .sort((a, b) => b[1].length - a[1].length);
+  .sort((a, b) => (ORDEM.indexOf(a[0]) + 1 || 99) - (ORDEM.indexOf(b[0]) + 1 || 99));
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'ProfilePage',
   mainEntity: { '@type': 'Person', name: AUTOR.nome, jobTitle: AUTOR.cargo, description: AUTOR.bio, image: SITE.url + AUTOR.retrato, url: `${SITE.url}/autor/${AUTOR.slug}/`, worksFor: { '@type': 'Organization', name: SITE.nome } },
@@ -26,6 +28,7 @@ const jsonLd = [{
     <section class="secao" aria-labelledby="t-ficha">
       <div class="secao-topo"><h2 id="t-ficha">Ficha do personagem</h2><a href={ficha.url} rel="noopener" target="_blank">Character page oficial ›</a></div>
       <div class="ficha">
+        <div class="ficha-personagem"><Personagem swf={ficha.swf} flashvars={ficha.flashvars} nome={ficha.nome} poster={AUTOR.retrato} /></div>
         <div class="vidro painel ficha-resumo">
           <p class="ficha-nome">{ficha.nome}</p>
           <p class="ficha-nivel"><span>Nível</span><strong>{ficha.nivel}</strong></p>
@@ -46,13 +49,29 @@ const jsonLd = [{
         </div>
       </div>
       {porCategoria.length > 0 && (
-        <div class="vidro painel ficha-badges">
-          <h3>Badges ({ficha.badges.length})</h3>
+        <div class="vidro painel conquistas" aria-labelledby="t-conquistas">
+          <h3 id="t-conquistas">Achievements ({ficha.badges.length})</h3>
           {porCategoria.map(([cat, bs]) => (
-            <details>
-              <summary>{cat} <span class="muted">({bs.length})</span></summary>
-              <ul class="tags">{bs.map((b) => <li class="pill" title={b.descricao}>{b.titulo}</li>)}</ul>
-            </details>
+            <section class="conquistas-grupo">
+              <h4>{cat} <span class="muted">({bs.length})</span></h4>
+              <ul class="conquistas-grade">
+                {bs.map((b, i) => {
+                  const id = `badge-${cat}-${i}`.toLowerCase().replace(/[^a-z0-9-]/g, '');
+                  return (
+                    <li>
+                      <button type="button" class="badge-tile" popovertarget={id} aria-label={b.titulo}>
+                        {b.imagem ? <img src={b.imagem} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="150" height="130" /> : <span class="badge-sem">{b.titulo}</span>}
+                      </button>
+                      <div id={id} popover class="vidro badge-pop">
+                        <p class="rotulo">{cat}</p>
+                        <p class="badge-pop-titulo">{b.titulo}</p>
+                        {b.descricao && <p>{b.descricao}</p>}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
         </div>
       )}
