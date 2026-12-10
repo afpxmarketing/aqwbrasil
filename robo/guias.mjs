@@ -49,7 +49,7 @@ async function main() {
     try {
       const paginas = await pesquisar(tema);
       if (!paginas.length) throw new Error('nenhuma fonte encontrada');
-      console.log(`• ${tema.tema}: ${paginas.length} página(s) da Wiki`);
+      console.log(`• ${tema.tema}: ${paginas.length} fonte(s)`);
       if (TESTE) { paginas.forEach((p) => console.log(`   ${p.url} (${p.texto.length} chars)`)); continue; }
       const g = await escrever(tema, paginas);
       if (g.pular) {
@@ -87,6 +87,20 @@ async function baixar(url) {
   const r = await fetch(url, { headers: { 'user-agent': UA } });
   if (!r.ok) return null;
   return r.text();
+}
+
+// Páginas de desambiguação da Wiki (ex.: "ArchPaladin" lista as versões da classe):
+// segue o primeiro link que aponta para a página da classe em si.
+async function seguirDesambiguacao(u, html) {
+  const $ = cheerio.load(html);
+  const txt = $('#page-content').text();
+  if (txt.length > 1800 || /rank\s*1|auto attack/i.test(txt)) return { u, html };
+  const alvo = $('#page-content a[href]').map((_, a) => $(a).attr('href')).get()
+    .map((h) => (h.startsWith('/') ? WIKI + h : h))
+    .find((h) => h.startsWith(WIKI) && /class/i.test(h) && h !== u);
+  if (!alvo) return { u, html };
+  const h2 = await baixar(alvo);
+  return paginaValida(h2) ? { u: alvo, html: h2 } : { u, html };
 }
 
 function paginaValida(html) {
@@ -134,14 +148,14 @@ async function pesquisar(tema) {
   for (const u of tema.urls || []) {
     const html = await baixar(u);
     if (!html) { console.log(`   (fonte fora do ar: ${u})`); continue; }
-    if (u.includes('wikidot.com')) { if (paginaValida(html)) urls.push({ u, html }); }
+    if (u.includes('wikidot.com')) { if (paginaValida(html)) urls.push(await seguirDesambiguacao(u, html)); }
     else { const t = textoGenerico(html, u); if (t.texto.length > 300) lidas.push({ url: u, ...t }); }
   }
   for (const s of tema.slugs || []) {
     const u = `${WIKI}/${s}`;
     if (urls.some((x) => x.u === u)) continue;
     const html = await baixar(u);
-    if (paginaValida(html)) urls.push({ u, html });
+    if (paginaValida(html)) urls.push(await seguirDesambiguacao(u, html));
     if (urls.length >= (tema.tipo === 'badges' || tema.tipo === 'geral' || tema.tipo === 'pauta' ? 5 : 1)) break;
   }
   if (!urls.length || (tema.tipo === 'pauta' && urls.length + lidas.length < 2)) {

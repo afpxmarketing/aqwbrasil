@@ -58,39 +58,14 @@
   ],
   "angulo": "Apresente as classes mais fortes e conhecidas, separando por função (farm em área, solo/boss, suporte) e explicando como conseguir cada uma. Quando ranquear, diga que é a opinião do Ldonator baseada no que cada classe faz segundo o material.",
   "urls": [
-   "http://aqwwiki.wikidot.com/legion-revenant",
-   "http://aqwwiki.wikidot.com/void-highlord-class",
+   "http://aqwwiki.wikidot.com/legion-revenant-class",
+   "http://aqwwiki.wikidot.com/verus-doomknight-class",
    "http://aqwwiki.wikidot.com/archpaladin",
    "http://aqwwiki.wikidot.com/arcana-invoker",
-   "http://aqwwiki.wikidot.com/verus-doomknight"
+   "http://aqwwiki.wikidot.com/lord-of-order",
+   "http://aqwwiki.wikidot.com/void-highlord-class"
   ],
-  "consultas": [
-   "Lord Of Order class"
-  ],
-  "prioridade": 0
- },
- {
-  "id": "ac-gratis-aqw",
-  "jogo": "aqw",
-  "categoria": "dicas",
-  "tema": "Como conseguir AC grátis no AQW",
-  "tipo": "pauta",
-  "palavraChave": "aqw free acs",
-  "relacionadas": [
-   "aqw como conseguir ac",
-   "aqw 500 ac quest",
-   "500 ac free aqw",
-   "o que fazer com acs aqw"
-  ],
-  "angulo": "Explique o que são Adventure Coins e todas as formas legítimas de ganhar AC sem pagar que o material cita (bônus, eventos, códigos). Alerte contra golpes de geradores de AC.",
-  "urls": [
-   "https://www.aq.com/Lore/Guides/ChooseYourBonus",
-   "https://www.aq.com/Lore/Guides/prizeredemption"
-  ],
-  "consultas": [
-   "Adventure Coins",
-   "Free AC"
-  ],
+  "consultas": [],
   "prioridade": 0
  },
  {
@@ -148,11 +123,11 @@
    "ravenous quest aqw"
   ],
   "angulo": "Mostre o que o Ravenous faz e o passo a passo para conseguir, com requisitos e quests do material.",
-  "urls": [],
-  "consultas": [
-   "Ravenous",
-   "Forge Ravenous"
+  "urls": [
+   "http://aqwwiki.wikidot.com/forge",
+   "http://aqwwiki.wikidot.com/enhancements"
   ],
+  "consultas": [],
   "prioridade": 0
  },
  {
@@ -167,11 +142,11 @@
    "forge praxis aqw"
   ],
   "angulo": "O que o Praxis faz e como desbloquear, passo a passo.",
-  "urls": [],
-  "consultas": [
-   "Praxis",
-   "Forge Praxis"
+  "urls": [
+   "http://aqwwiki.wikidot.com/forge",
+   "http://aqwwiki.wikidot.com/enhancements"
   ],
+  "consultas": [],
   "prioridade": 0
  },
  {
@@ -186,11 +161,11 @@
    "ravenous vs valiance aqw"
   ],
   "angulo": "Compare Dauntless e Valiance e explique como desbloquear cada um.",
-  "urls": [],
-  "consultas": [
-   "Dauntless",
-   "Valiance"
+  "urls": [
+   "http://aqwwiki.wikidot.com/forge",
+   "http://aqwwiki.wikidot.com/enhancements"
   ],
+  "consultas": [],
   "prioridade": 0
  },
  {
@@ -208,13 +183,11 @@
   ],
   "angulo": "Dê o caminho mais rápido para subir de nível e para ranquear classes, usando boosts e o que o material indica.",
   "urls": [
+   "http://aqwwiki.wikidot.com/exp-class-points-rep",
    "https://www.aq.com/Lore/Guides/AQWBoosts",
    "https://www.aq.com/Lore/Guides/BeginnersGuide"
   ],
-  "consultas": [
-   "Experience",
-   "Class Points"
-  ],
+  "consultas": [],
   "prioridade": 0
  },
  {
@@ -341,12 +314,11 @@
   ],
   "angulo": "Quem é Nulgath, como chegar nos mapas dele e os farms mais procurados (Totem, Gem of Nulgath).",
   "urls": [
-   "http://aqwwiki.wikidot.com/nulgath"
+   "http://aqwwiki.wikidot.com/nulgath",
+   "http://aqwwiki.wikidot.com/totem-of-nulgath",
+   "http://aqwwiki.wikidot.com/gem-of-nulgath"
   ],
-  "consultas": [
-   "Totem of Nulgath",
-   "Gem of Nulgath"
-  ],
+  "consultas": [],
   "prioridade": 0
  },
  {
@@ -361,11 +333,11 @@
    "undead legion aqw"
   ],
   "angulo": "Passo a passo para entrar na Legion e farmar Legion Tokens.",
-  "urls": [],
-  "consultas": [
-   "Undead Legion",
-   "Legion Token"
+  "urls": [
+   "http://aqwwiki.wikidot.com/undead-legion",
+   "http://aqwwiki.wikidot.com/legion-token"
   ],
+  "consultas": [],
   "prioridade": 0
  },
  {
@@ -382,64 +354,10 @@
   "angulo": "Explique facções, ranks de reputação e como farmar rep mais rápido.",
   "urls": [
    "http://aqwwiki.wikidot.com/factions",
+   "http://aqwwiki.wikidot.com/exp-class-points-rep",
    "https://www.aq.com/Lore/Guides/AQWBoosts"
   ],
   "consultas": [],
-  "prioridade": 0
- },
- {
-  "id": "guild-aqw",
-  "jogo": "aqw",
-  "categoria": "iniciantes",
-  "tema": "Guild no AQW: como criar e participar",
-  "tipo": "pauta",
-  "palavraChave": "aqw como criar guild",
-  "relacionadas": [
-   "guild aqw"
-  ],
-  "angulo": "Como criar guild, custos e vantagens, como entrar em uma.",
-  "urls": [],
-  "consultas": [
-   "Guild",
-   "Guild Hall"
-  ],
-  "prioridade": 0
- },
- {
-  "id": "quests-diarias-aqw",
-  "jogo": "aqw",
-  "categoria": "farm",
-  "tema": "Quests diárias do AQW que valem a pena",
-  "tipo": "pauta",
-  "palavraChave": "quests diarias aqw",
-  "relacionadas": [
-   "diarias aqw",
-   "daily quests aqw"
-  ],
-  "angulo": "Liste as dailies mais úteis e o que cada uma dá.",
-  "urls": [],
-  "consultas": [
-   "Daily Quests",
-   "Daily Quest"
-  ],
-  "prioridade": 0
- },
- {
-  "id": "membership-aqw",
-  "jogo": "aqw",
-  "categoria": "iniciantes",
-  "tema": "Membership no AQW: o que ganha e se vale a pena",
-  "tipo": "pauta",
-  "palavraChave": "membership aqw",
-  "relacionadas": [
-   "aqw membro vale a pena"
-  ],
-  "angulo": "Explique o que a Membership dá e para quem compensa (opinião do Ldonator, baseada nos fatos).",
-  "urls": [],
-  "consultas": [
-   "Membership",
-   "Member"
-  ],
   "prioridade": 0
  },
  {
