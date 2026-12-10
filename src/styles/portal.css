@@ -439,6 +439,17 @@ img{max-width:100%}
 }
 @media (min-width:1500px){.capa-heroi{width:165%}}
 
+/* Vila diurna: preservar o céu e integrar a praça ao restante do portal. */
+.capa-fantasia::after{
+  background:linear-gradient(180deg,rgba(8,8,12,.48),transparent 24%,transparent 62%,rgba(11,11,13,.72) 88%,var(--obsidian));
+}
+.capa-fantasia .capa-heroi{filter:drop-shadow(0 18px 20px rgba(12,20,35,.38))}
+@media (min-width:861px){
+  .capa-fantasia .capa-heroi{width:140%}
+  .capa-fantasia .capa-esq{transform:translateX(12%)}
+  .capa-fantasia .capa-dir{transform:translateX(-12%)}
+}
+
 /* ===== Navegação com mais itens ===== */
 @media (max-width:1360px){.brand-bar nav a{padding:0 11px;letter-spacing:.03em}}
 @media (max-width:1240px) and (min-width:861px){.brand-bar .wrap>.btn.primary{display:none}}
