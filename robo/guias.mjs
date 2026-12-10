@@ -267,15 +267,19 @@ async function escrever(tema, paginas) {
     body: JSON.stringify({
       model: MODELO, max_tokens: 8000,
       system: INSTRUCOES.replace(/SAÍDA:[\s\S]*$/, 'SAÍDA: chame a ferramenta entregar_guia com os campos titulo, descricao, nivel, tags, faq e corpo (markdown), ou com pular=true e o motivo.'),
-      tools: [ferramenta], tool_choice: { type: 'tool', name: 'entregar_guia' },
-      messages: [{ role: 'user', content: pedido }],
+      tools: [ferramenta],
+      messages: [{ role: 'user', content: pedido + '\n\nEntregue chamando a ferramenta entregar_guia.' }],
     }),
   });
   if (!r.ok) throw new Error(`API ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const d = await r.json();
   const bloco = d.content.find((b) => b.type === 'tool_use');
-  if (!bloco) throw new Error('IA não entregou o guia');
-  const obj = bloco.input;
+  let obj;
+  if (bloco) obj = bloco.input;
+  else {
+    const txt = d.content.map((b) => b.text || '').join('');
+    obj = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+  }
   if (!obj.pular) for (const k of ['titulo', 'descricao', 'corpo']) if (!obj[k]) throw new Error(`IA sem "${k}"`);
   return obj;
 }
