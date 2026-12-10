@@ -2,6 +2,7 @@
 // Sidebar: autor, "saiu agora" e os jogos, em painéis de vidro.
 import { JOGOS, AUTOR } from '../../site.config.mjs';
 import { todasNoticias, urlNoticia, dataCurta } from '../lib/util.js';
+import ficha from '../data/charpage.json';
 const { excluir, titulo = 'Saiu agora' } = Astro.props;
 const lista = (await todasNoticias()).filter((n) => n.id !== excluir).slice(0, 6);
 ---
@@ -12,6 +13,7 @@ const lista = (await todasNoticias()).filter((n) => n.id !== excluir).slice(0, 6
       <p class="rotulo">Quem escreve</p>
       <p class="autor-nome"><a href={`/autor/${AUTOR.slug}/`}>{AUTOR.nome}</a></p>
       <p class="muted">{AUTOR.cargo}</p>
+      <p class="autor-ficha">Nível {ficha.nivel} · {ficha.class}</p>
     </div>
   </section>
 

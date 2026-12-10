@@ -3,8 +3,13 @@ import Base from '../../layouts/Base.astro';
 import Cartao from '../../components/Cartao.astro';
 import TopoCena from '../../components/TopoCena.astro';
 import { SITE, AUTOR } from '../../../site.config.mjs';
-import { todasNoticias } from '../../lib/util.js';
+import { todasNoticias, dataLonga } from '../../lib/util.js';
+import ficha from '../../data/charpage.json';
 const lista = await todasNoticias();
+const EQUIP = [['helm', 'Helm'], ['armor', 'Armor'], ['cape', 'Cape'], ['weapon', 'Weapon'], ['pet', 'Pet'], ['misc', 'Misc']];
+const wiki = (v) => ficha.links?.[v] || `http://aqwwiki.wikidot.com/search:site/q/${encodeURIComponent(v)}`;
+const porCategoria = Object.entries((ficha.badges || []).reduce((acc, b) => ((acc[b.categoria] = acc[b.categoria] || []).push(b), acc), {}))
+  .sort((a, b) => b[1].length - a[1].length);
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'ProfilePage',
   mainEntity: { '@type': 'Person', name: AUTOR.nome, jobTitle: AUTOR.cargo, description: AUTOR.bio, image: SITE.url + AUTOR.retrato, url: `${SITE.url}/autor/${AUTOR.slug}/`, worksFor: { '@type': 'Organization', name: SITE.nome } },
@@ -18,6 +23,42 @@ const jsonLd = [{
     <p class="muted">Cada matéria parte de um anúncio oficial da Artix Entertainment (aq.com, aq3d.com e aq2d.com) e é escrita em português, com o que mudou, o que vale a pena e como aproveitar. O AQWBRASIL é um portal de fãs, sem vínculo com a Artix.</p>
   </TopoCena>
   <div class="wrap">
+    <section class="secao" aria-labelledby="t-ficha">
+      <div class="secao-topo"><h2 id="t-ficha">Ficha do personagem</h2><a href={ficha.url} rel="noopener" target="_blank">Character page oficial ›</a></div>
+      <div class="ficha">
+        <div class="vidro painel ficha-resumo">
+          <p class="ficha-nome">{ficha.nome}</p>
+          <p class="ficha-nivel"><span>Nível</span><strong>{ficha.nivel}</strong></p>
+          <dl class="ficha-dados">
+            <div><dt>Classe</dt><dd><a href={wiki(ficha.class)} rel="noopener" target="_blank">{ficha.class}</a></dd></div>
+            {ficha.faction && <div><dt>Facção</dt><dd>{ficha.faction}</dd></div>}
+            {ficha.guild && <div><dt>Guild</dt><dd>{ficha.guild}</dd></div>}
+            <div><dt>Badges</dt><dd>{ficha.badges?.length || '—'}</dd></div>
+          </dl>
+        </div>
+        <div class="vidro painel ficha-equip">
+          <h3>Equipado agora</h3>
+          <ul>
+            {EQUIP.filter(([k]) => ficha[k]).map(([k, rotulo]) => (
+              <li><span>{rotulo}</span><a href={wiki(ficha[k])} rel="noopener" target="_blank">{ficha[k]}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {porCategoria.length > 0 && (
+        <div class="vidro painel ficha-badges">
+          <h3>Badges ({ficha.badges.length})</h3>
+          {porCategoria.map(([cat, bs]) => (
+            <details>
+              <summary>{cat} <span class="muted">({bs.length})</span></summary>
+              <ul class="tags">{bs.map((b) => <li class="pill" title={b.descricao}>{b.titulo}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      )}
+      <p class="muted ficha-atualizada">Atualizado automaticamente a partir da character page oficial em {dataLonga(new Date(ficha.atualizado))}.</p>
+    </section>
+
     <section class="secao" aria-labelledby="t-materias">
       <div class="secao-topo"><h2 id="t-materias">Matérias de {AUTOR.nome}</h2></div>
       <div class="grade-cards grade-3">{lista.map((n) => <Cartao n={n} />)}</div>

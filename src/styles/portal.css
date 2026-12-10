@@ -287,6 +287,28 @@ img{max-width:100%}
 .corpo code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.92em}
 .licenca{margin-top:8px !important;font-size:13px}
 
+/* ---------- ficha do personagem ---------- */
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.ficha-nome{margin:0 0 6px;font:400 26px/1.2 var(--display);color:var(--gold-light)}
+.ficha-nivel{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+.ficha-nivel span{color:var(--silver);font-size:14px}
+.ficha-nivel strong{font:400 64px/1 var(--display);color:var(--gold-light);text-shadow:0 3px 0 #321c0b,0 6px 20px rgba(228,185,78,.35)}
+.ficha-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.ficha-dados div{padding:10px 12px;border-radius:var(--r-p);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.ficha-dados dt{font-size:12px;color:var(--silver);margin-bottom:2px}
+.ficha-dados dd{margin:0;font-weight:700;color:var(--text)}
+.ficha-equip h3,.ficha-badges h3{font-size:20px;margin:0 0 10px}
+.ficha-equip ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ficha-equip li{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;padding:9px 12px;border-radius:var(--r-p);background:rgba(255,255,255,.04)}
+.ficha-equip li span{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+.ficha-equip a{color:var(--text);text-decoration:none}
+.ficha-equip a:hover{color:var(--gold-light);text-decoration:underline}
+.ficha-badges{margin-top:18px}
+.ficha-badges details{border-top:1px solid rgba(255,255,255,.08);padding:6px 0}
+.ficha-badges summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--parchment)}
+.ficha-atualizada{font-size:13px;margin-top:12px}
+.autor-ficha{margin:4px 0 0 !important;font-size:13px;color:var(--gold-light);font-weight:700}
+
 /* ---------- rodapé ---------- */
 .footer{margin-top:56px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.5));border-top:1px solid var(--vidro-borda)}
 .rodape{display:grid;grid-template-columns:1.2fr 1fr;gap:16px 32px;align-items:start;padding-block:12px}
@@ -331,7 +353,7 @@ img{max-width:100%}
   .capa-heroi{max-height:250px}
   .recentes{border-radius:var(--r-m);margin-top:-12px}
   .recentes-rotulo{display:none}
-  .grade-cards,.grade-cards.grade-3,.jogos-grade,.lateral{grid-template-columns:1fr}
+  .grade-cards,.grade-cards.grade-3,.jogos-grade,.lateral,.ficha{grid-template-columns:1fr}
   .categorias{grid-template-columns:repeat(2,minmax(0,1fr))}
   .acervo{padding:14px}
   .acervo-texto{padding:20px}

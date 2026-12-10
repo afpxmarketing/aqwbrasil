@@ -32,6 +32,8 @@ export const AUTOR = {
   bio: 'Jogador de AdventureQuest desde sempre e editor do AQWBRASIL. Acompanha cada Design Note, release e evento de Lore para trazer as novidades em português, com o que realmente importa para quem joga.',
   avatar: '/assets/ldonator-avatar.webp',
   retrato: '/assets/ldonator.webp',
+  // Character page oficial do AQW (account.aq.com/CharPage?id=...), lida pelo robô.
+  charpage: 'ldonator',
 };
 
 // Os jogos cobertos. "slug" vira a URL da seção (/jogo/aqw/).
