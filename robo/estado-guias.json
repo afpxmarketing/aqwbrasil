@@ -6,10 +6,12 @@
     "aqw-no-celular": "2026-12-10T22:05:35.887Z",
     "como-jogar-aqw-guia-iniciante": "2026-12-10T22:06:01.731Z",
     "forge-aqw-encantamentos": "2026-12-10T22:13:34.382Z",
-    "ravenous-aqw": "pulado: O material fornecido (páginas Forge e Enhancements da AQW Wiki) não menciona o encantamento Ravenous. Também não traz o que ele faz, a quest, os requisitos ou a comparação com Dauntless. Só há a localização do mapa forge (/join forge) e uma lista de nomes de lojas de enhancements. Escrever o guia exigiria inventar fatos, então é preciso material da página do Ravenous ou da quest correspondente."
+    "ravenous-aqw": "pulado: O material fornecido (páginas Forge e Enhancements da AQW Wiki) não menciona o encantamento Ravenous. Também não traz o que ele faz, a quest, os requisitos ou a comparação com Dauntless. Só há a localização do mapa forge (/join forge) e uma lista de nomes de lojas de enhancements. Escrever o guia exigiria inventar fatos, então é preciso material da página do Ravenous ou da quest correspondente.",
+    "melhor-classe-aqw": "desistiu: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"tool_choice: type \\\"tool\\\" and \\\"any\\\" are not supported for this model.\"},\"request_id\":\"req_011ChtpUfFrr6A4A1iFHfBcD\"}",
+    "enhancements-aqw": "desistiu: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"tool_choice: type \\\"tool\\\" and \\\"any\\\" are not supported for this model.\"},\"request_id\":\"req_011ChtpUgpcmRv5WpXYMxNF2\"}"
   },
   "falhas": {
-    "melhor-classe-aqw": 1,
-    "enhancements-aqw": 1
+    "praxis-aqw": 1,
+    "dauntless-valiance-aqw": 1
   }
 }
