@@ -11,29 +11,29 @@ const jm = manchete ? JOGOS[manchete.data.jogo] : JOGOS.aqw;
 const contagem = (slug) => lista.filter((n) => n.data.jogo === slug).length;
 ---
 <Base descricao={SITE.slogan}>
-  {manchete ? (
-    <section class={`stage hero-split ${jm.ambiente} ${jm.heroLargo ? 'hero-wide' : ''}`} aria-labelledby="titulo-manchete">
-      <div class="stage-copy">
-        <p class="eyebrow">{jm.nomeLongo} · {dataLonga(manchete.data.data)}</p>
-        <h1 id="titulo-manchete">{manchete.data.titulo}</h1>
-        <p>{manchete.data.descricao}</p>
-        <div class="actions">
-          <a class="btn primary" href={urlNoticia(manchete)}>Ler a matéria</a>
-          <a class="btn" href={`/jogo/${jm.slug}/`}>Mais de {jm.nome}</a>
-        </div>
-      </div>
-      <img class="stage-art" src={jm.arteHero} alt="" decoding="async" fetchpriority="high" />
-    </section>
-  ) : (
-    <section class="stage hero-split ember hero-wide">
-      <div class="stage-copy">
-        <p class="eyebrow">AQWBRASIL</p>
-        <h1>As notícias de Lore chegam aqui primeiro</h1>
-        <p>Assim que a Artix publicar algo novo, a matéria em português aparece nesta página.</p>
-      </div>
-      <img class="stage-art" src="/assets/necromancer-dragon.webp" alt="" decoding="async" />
-    </section>
-  )}
+  <section class="stage hero-duel capa-duelo" aria-labelledby="titulo-manchete">
+    <img class="stage-art" src={AUTOR.retrato} alt={`${AUTOR.nome}, editor do AQWBRASIL`} decoding="async" fetchpriority="high" />
+    <div class="stage-copy">
+      {manchete ? (
+        <>
+          <p class="eyebrow">{jm.nomeLongo} · {dataLonga(manchete.data.data)}</p>
+          <h1 id="titulo-manchete">{manchete.data.titulo}</h1>
+          <p>{manchete.data.descricao}</p>
+          <div class="actions">
+            <a class="btn primary" href={urlNoticia(manchete)}>Ler a matéria</a>
+            <a class="btn" href={`/jogo/${jm.slug}/`}>Mais de {jm.nome}</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <p class="eyebrow">AQWBRASIL</p>
+          <h1 id="titulo-manchete">As notícias de Lore chegam aqui primeiro</h1>
+          <p>Assim que a Artix publicar algo novo, a matéria em português aparece nesta página.</p>
+        </>
+      )}
+    </div>
+    <img class="stage-art" src="/assets/artix-strike.webp" alt="Artix" decoding="async" />
+  </section>
 
   <div class="wrap">
     <div class="layout">
@@ -62,16 +62,15 @@ const contagem = (slug) => lista.filter((n) => n.data.jogo === slug).length;
       </div>
     </section>
 
-    <section class="catalog-section" aria-labelledby="t-duelo">
-      <div class="stage hero-duel">
-        <img class="stage-art" src={AUTOR.retrato} alt="" loading="lazy" decoding="async" />
+    <section class="catalog-section" aria-labelledby="t-chamada">
+      <div class="stage hero-split ember hero-wide chamada-final">
         <div class="stage-copy">
           <p class="eyebrow">Por {AUTOR.nome}</p>
-          <h2 id="t-duelo">Toda novidade de Lore, em português, no dia em que sai</h2>
+          <h2 id="t-chamada">Toda novidade de Lore, em português, no dia em que sai</h2>
           <p>Design Notes, releases, eventos e promoções de AQWorlds, AQ3D e Infinity, explicados para quem joga.</p>
-          <div class="actions"><a class="btn primary" href="/noticias/">Ver todas as notícias</a></div>
+          <div class="actions"><a class="btn primary" href="/noticias/">Ver todas as notícias</a><a class="btn" href={`/autor/${AUTOR.slug}/`}>Conheça o {AUTOR.nome}</a></div>
         </div>
-        <img class="stage-art" src="/assets/artix-strike.webp" alt="" loading="lazy" decoding="async" />
+        <img class="stage-art" src="/assets/necromancer-dragon.webp" alt="" loading="lazy" decoding="async" />
       </div>
     </section>
   </div>
