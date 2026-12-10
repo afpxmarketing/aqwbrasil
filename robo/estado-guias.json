@@ -4,7 +4,12 @@
     "classe-mage": "2026-12-10T12:27:07.436Z",
     "classe-rogue": "2026-12-10T12:27:38.664Z",
     "aqw-no-celular": "2026-12-10T22:05:35.887Z",
-    "como-jogar-aqw-guia-iniciante": "2026-12-10T22:06:01.731Z"
+    "como-jogar-aqw-guia-iniciante": "2026-12-10T22:06:01.731Z",
+    "forge-aqw-encantamentos": "2026-12-10T22:13:34.382Z",
+    "ravenous-aqw": "pulado: O material fornecido (páginas Forge e Enhancements da AQW Wiki) não menciona o encantamento Ravenous. Também não traz o que ele faz, a quest, os requisitos ou a comparação com Dauntless. Só há a localização do mapa forge (/join forge) e uma lista de nomes de lojas de enhancements. Escrever o guia exigiria inventar fatos, então é preciso material da página do Ravenous ou da quest correspondente."
   },
-  "falhas": {}
+  "falhas": {
+    "melhor-classe-aqw": 1,
+    "enhancements-aqw": 1
+  }
 }
