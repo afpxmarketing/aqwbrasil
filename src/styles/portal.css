@@ -430,3 +430,11 @@ img{max-width:100%}
 }
 .capa-centro{margin:84px 0 32px}
 @media (max-width:860px){.capa-centro{margin:16px 0 8px}}
+/* Personagens maiores ao redor do vídeo (desktop) */
+.capa{overflow:hidden}
+@media (min-width:861px){
+  .capa-heroi{max-height:none;width:150%;max-width:none}
+  .capa-esq{justify-self:end;transform:translateX(6%)}
+  .capa-dir{justify-self:start;transform:scale(1.12) translateX(-6%)}
+}
+@media (min-width:1500px){.capa-heroi{width:165%}}
