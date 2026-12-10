@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cartao from '../../components/Cartao.astro';
+import TopoCena from '../../components/TopoCena.astro';
 import { SITE, AUTOR } from '../../../site.config.mjs';
 import { todasNoticias } from '../../lib/util.js';
 const lista = await todasNoticias();
@@ -9,22 +10,17 @@ const jsonLd = [{
   mainEntity: { '@type': 'Person', name: AUTOR.nome, jobTitle: AUTOR.cargo, description: AUTOR.bio, image: SITE.url + AUTOR.retrato, url: `${SITE.url}/autor/${AUTOR.slug}/`, worksFor: { '@type': 'Organization', name: SITE.nome } },
 }];
 ---
-<Base titulo={`${AUTOR.nome}, ${AUTOR.cargo}`} descricao={AUTOR.bio} imagem={SITE.url + AUTOR.retrato} jsonLd={jsonLd}>
+<Base titulo={`${AUTOR.nome}, ${AUTOR.cargo}`} descricao={AUTOR.bio} imagem={SITE.url + AUTOR.retrato} jsonLd={jsonLd} capa>
+  <TopoCena cena="/assets/cenarios/arcane" arte={AUTOR.retrato} arteAlt={`${AUTOR.nome}, personagem do autor`} cor="#39D8FF" classe="topo-autor">
+    <p class="capa-tags"><span class="pill pill-jogo">{AUTOR.cargo}</span></p>
+    <h1>{AUTOR.nome}</h1>
+    <p>{AUTOR.bio}</p>
+    <p class="muted">Cada matéria parte de um anúncio oficial da Artix Entertainment (aq.com, aq3d.com e aq2d.com) e é escrita em português, com o que mudou, o que vale a pena e como aproveitar. O AQWBRASIL é um portal de fãs, sem vínculo com a Artix.</p>
+  </TopoCena>
   <div class="wrap">
-    <section class="panel auth-split autor-perfil" style="padding:0">
-      <div class="stage arcane art-side"><img class="stage-art" src={AUTOR.retrato} alt={`${AUTOR.nome}, personagem do autor`} decoding="async" /></div>
-      <div class="auth-copy">
-        <p class="eyebrow">{AUTOR.cargo}</p>
-        <h1>{AUTOR.nome}</h1>
-        <p>{AUTOR.bio}</p>
-        <h2>Como as matérias são feitas</h2>
-        <p>Cada matéria parte de um anúncio oficial da Artix Entertainment (aq.com, aq3d.com e aq2d.com) e é escrita em português, com o que mudou, o que vale a pena e como aproveitar. Toda matéria termina com o link para o anúncio original.</p>
-        <p class="muted">O AQWBRASIL é um portal de fãs, sem vínculo com a Artix Entertainment.</p>
-      </div>
-    </section>
-    <section class="catalog-section" aria-labelledby="t-materias">
-      <div class="catalog-heading"><h2 id="t-materias">Matérias de {AUTOR.nome}</h2></div>
-      <div class="event-grid">{lista.map((n) => <Cartao n={n} />)}</div>
+    <section class="secao" aria-labelledby="t-materias">
+      <div class="secao-topo"><h2 id="t-materias">Matérias de {AUTOR.nome}</h2></div>
+      <div class="grade-cards grade-3">{lista.map((n) => <Cartao n={n} />)}</div>
     </section>
   </div>
 </Base>

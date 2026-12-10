@@ -1,0 +1,12 @@
+---
+// Topo de página com cenário pintado em tela cheia e painel de vidro.
+const { cena = '/assets/cenarios/capa', arte, arteAlt = '', cor = '#E4B94E', classe = '' } = Astro.props;
+---
+<section class={`topo-cena cena cena-topo ${classe}`} style={`--cor:${cor};--cena:url(${cena}.webp);--cena-sm:url(${cena}-960.webp)`}>
+  <div class="wrap topo-cena-grade">
+    <div class="vidro topo-cena-texto">
+      <slot />
+    </div>
+    {arte && <img class="topo-cena-arte" src={arte} alt={arteAlt} decoding="async" fetchpriority="high" />}
+  </div>
+</section>

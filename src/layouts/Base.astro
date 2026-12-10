@@ -4,7 +4,7 @@ import '../styles/imagery.css';
 import '../styles/portal.css';
 import { SITE, JOGOS, PROVISORIO } from '../../site.config.mjs';
 
-const { titulo, descricao = SITE.slogan, imagem, tipo = 'website', jsonLd = [], jogoAtivo } = Astro.props;
+const { titulo, descricao = SITE.slogan, imagem, tipo = 'website', jsonLd = [], jogoAtivo, capa = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: notícias de AQWorlds, AQ3D e Infinity em português`;
 const ogImagem = imagem || `${SITE.url}/og-padrao.jpg`;
@@ -48,9 +48,9 @@ const nav = [
     <link rel="preload" as="image" href="/assets/aqwbrasil-logo.webp" />
     <script type="application/ld+json" set:html={JSON.stringify([site, ...jsonLd])} />
   </head>
-  <body>
+  <body class:list={{ "com-capa": capa }}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="brand-bar">
+    <header class="brand-bar topo-vidro">
       <div class="wrap">
         <a class="brand-link" href="/" aria-label={`${SITE.nome}, página inicial`}>
           <img class="brand-mark" src="/assets/aqwbrasil-logo.webp" alt={SITE.nome} width="230" height="115" decoding="async" />
@@ -80,6 +80,12 @@ const nav = [
       </div>
     </footer>
     <script is:inline>
+      // Topo: transparente sobre a capa, vidro escuro depois de rolar.
+      (function () {
+        var t = document.querySelector('.topo-vidro');
+        function f() { t.classList.toggle('rolou', window.scrollY > 40); }
+        f(); window.addEventListener('scroll', f, { passive: true });
+      })();
       // Se uma imagem oficial não carregar, some e deixa a arte do jogo aparecer.
       document.querySelectorAll('img.capa-oficial, .corpo img').forEach(function (i) {
         function f() { i.remove(); }

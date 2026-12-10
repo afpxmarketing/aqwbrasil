@@ -1,19 +1,20 @@
 ---
-// event-card do design system: palco com a ambientação do jogo.
-// A imagem oficial fica por cima; se ela falhar, aparece a arte do jogo.
+// Card de notícia: cenário do jogo ao fundo, imagem oficial por cima.
+// Se a imagem oficial falhar, aparece o personagem do jogo no cenário.
 import { JOGOS, AUTOR } from '../../site.config.mjs';
 import { dataCurta, urlNoticia } from '../lib/util.js';
-const { n } = Astro.props;
+const { n, destaque = false } = Astro.props;
 const j = JOGOS[n.data.jogo];
 ---
-<article class="event-card noticia-card">
-  <div class={`stage ${j.ambiente}`}>
-    <img class="stage-art" src={j.arteCard} alt="" loading="lazy" decoding="async" />
+<article class:list={['card vidro', { 'card-destaque': destaque }]} style={`--cor:${j.cor}`}>
+  <div class="card-midia cena" style={`--cena:url(${j.cena}.webp);--cena-sm:url(${j.cena}-960.webp)`}>
+    <img class="card-arte" src={j.arteCard} alt="" loading="lazy" decoding="async" />
     {n.data.imagem && <img class="capa-oficial" src={n.data.imagem} alt={n.data.imagemAlt || ''} loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+    <span class="pill pill-jogo">{j.nome}</span>
   </div>
-  <div class="event-copy">
-    <p class="eyebrow" style={`color:${j.cor}`}>{j.nome}</p>
-    <h3><a href={urlNoticia(n)}>{n.data.titulo}</a></h3>
-    <p class="muted"><time datetime={n.data.data.toISOString()}>{dataCurta(n.data.data)}</time> · por {AUTOR.nome}</p>
+  <div class="card-corpo">
+    <h3><a class="card-link" href={urlNoticia(n)}>{n.data.titulo}</a></h3>
+    {destaque && <p class="card-resumo">{n.data.descricao}</p>}
+    <p class="card-meta"><img src={AUTOR.avatar} alt="" width="22" height="22" loading="lazy" /><span>{AUTOR.nome}</span><time datetime={n.data.data.toISOString()}>{dataCurta(n.data.data)}</time></p>
   </div>
 </article>

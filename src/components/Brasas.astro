@@ -1,0 +1,12 @@
+---
+// Brasas subindo devagar sobre a cena (decorativo; some com "reduzir movimento").
+const brasas = Array.from({ length: 18 }, (_, i) => ({
+  x: (i * 53) % 100,
+  d: 9 + ((i * 7) % 8),
+  a: -((i * 1.7) % 12),
+  s: 2 + ((i * 3) % 4),
+}));
+---
+<div class="brasas" aria-hidden="true">
+  {brasas.map((b) => <span style={`left:${b.x}%;--d:${b.d}s;--a:${b.a}s;--s:${b.s}px`}></span>)}
+</div>

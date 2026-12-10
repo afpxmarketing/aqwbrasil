@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Cartao from '../../components/Cartao.astro';
 import Lateral from '../../components/Lateral.astro';
+import TopoCena from '../../components/TopoCena.astro';
 import { SITE, JOGOS } from '../../../site.config.mjs';
 import { todasNoticias } from '../../lib/util.js';
 
@@ -15,21 +16,19 @@ const jsonLd = [{
   url: `${SITE.url}/jogo/${j.slug}/`, inLanguage: SITE.idioma, about: { '@type': 'VideoGame', name: j.nomeLongo, publisher: 'Artix Entertainment' },
 }];
 ---
-<Base titulo={`Notícias de ${j.nomeLongo} em português`} descricao={j.descricao} jogoAtivo={j.slug} jsonLd={jsonLd}>
-  <section class={`stage hero-split ${j.ambiente} ${j.heroLargo ? 'hero-wide' : ''} hero-secao`}>
-    <div class="stage-copy">
-      <p class="eyebrow">Notícias em português</p>
-      <h1>{j.nomeLongo}</h1>
-      <p>{j.descricao}</p>
-    </div>
-    <img class="stage-art" src={j.arteHero} alt="" decoding="async" fetchpriority="high" />
-  </section>
+<Base titulo={`Notícias de ${j.nomeLongo} em português`} descricao={j.descricao} jogoAtivo={j.slug} jsonLd={jsonLd} capa>
+  <TopoCena cena={j.cena} arte={j.arteHero} cor={j.cor} classe="topo-jogo">
+    <p class="capa-tags"><span class="pill pill-jogo">Notícias em português</span></p>
+    <h1>{j.nomeLongo}</h1>
+    <p>{j.descricao}</p>
+    <p class="muted">{itens.length} {itens.length === 1 ? 'matéria publicada' : 'matérias publicadas'}</p>
+  </TopoCena>
   <div class="wrap">
     <div class="layout">
-      <section class="catalog-section" aria-label={`Notícias de ${j.nome}`}>
+      <section class="secao" aria-label={`Notícias de ${j.nome}`}>
         {itens.length ? (
-          <div class="event-grid duas">{itens.map((n) => <Cartao n={n} />)}</div>
-        ) : <div class="panel"><p>Nenhuma notícia de {j.nome} ainda. O robô confere o site oficial a cada 15 minutos.</p></div>}
+          <div class="grade-cards">{itens.map((n, i) => <Cartao n={n} destaque={i === 0} />)}</div>
+        ) : <div class="vidro painel"><p>Nenhuma notícia de {j.nome} ainda. O robô confere o site oficial a cada 15 minutos.</p></div>}
       </section>
       <Lateral titulo="De todos os jogos" />
     </div>

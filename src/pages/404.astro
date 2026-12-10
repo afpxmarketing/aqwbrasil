@@ -1,16 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
 ---
-<Base titulo="Página não encontrada">
-  <div class="wrap">
-    <section class="stage page-banner ember topo-pagina">
-      <div class="stage-copy">
-        <p class="eyebrow">Erro 404</p>
-        <h1>O Bobby comeu essa página</h1>
-        <p>O link pode ter mudado ou a matéria saiu do ar.</p>
-        <div class="actions"><a class="btn primary" href="/">Voltar ao início</a><a class="btn" href="/noticias/">Ver todas as notícias</a></div>
-      </div>
-      <img class="stage-art" src="/assets/bobby.webp" alt="" decoding="async" />
-    </section>
-  </div>
+<Base titulo="Página não encontrada" capa>
+  <TopoCena cena="/assets/cenarios/ember" arte="/assets/bobby.webp" classe="topo-404">
+    <p class="capa-tags"><span class="pill pill-jogo">Erro 404</span></p>
+    <h1>O Bobby comeu essa página</h1>
+    <p>O link pode ter mudado ou a matéria saiu do ar.</p>
+    <div class="actions"><a class="btn primary" href="/">Voltar ao início</a><a class="btn" href="/noticias/">Ver todas as notícias</a></div>
+  </TopoCena>
 </Base>
