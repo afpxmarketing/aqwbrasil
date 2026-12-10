@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cartao from '../../components/Cartao.astro';
+import { todasNoticias } from '../../lib/util.js';
+const lista = await todasNoticias();
+---
+<Base titulo="Todas as notícias" descricao="Todas as notícias de AdventureQuest Worlds, AQ3D e AQWorlds: Infinity publicadas no AQWBRASIL, da mais recente para a mais antiga.">
+  <div class="wrap">
+    <section class="stage page-banner ember topo-pagina">
+      <div class="stage-copy">
+        <p class="eyebrow">Arquivo</p>
+        <h1>Todas as notícias</h1>
+        <p>{lista.length} {lista.length === 1 ? 'matéria' : 'matérias'}, da mais recente para a mais antiga.</p>
+      </div>
+      <img class="stage-art" src="/assets/necromancer-dragon.webp" alt="" decoding="async" />
+    </section>
+    <section class="catalog-section">
+      <div class="event-grid">{lista.map((n) => <Cartao n={n} />)}</div>
+    </section>
+  </div>
+</Base>

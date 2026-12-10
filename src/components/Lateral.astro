@@ -1,0 +1,44 @@
+---
+// Sidebar padrão: autor, "saiu agora" e os jogos.
+import { JOGOS, AUTOR } from '../../site.config.mjs';
+import { todasNoticias, urlNoticia, dataCurta } from '../lib/util.js';
+const { excluir, titulo = 'Saiu agora' } = Astro.props;
+const lista = (await todasNoticias()).filter((n) => n.id !== excluir).slice(0, 6);
+---
+<aside class="stack lateral">
+  <section class="panel autor-card">
+    <h2>Quem escreve</h2>
+    <div class="autor-linha">
+      <img src={AUTOR.avatar} alt="" width="64" height="64" loading="lazy" />
+      <div>
+        <p class="autor-nome"><a href={`/autor/${AUTOR.slug}/`}>{AUTOR.nome}</a></p>
+        <p class="muted">{AUTOR.cargo}</p>
+      </div>
+    </div>
+  </section>
+
+  {lista.length > 0 && (
+    <section class="panel">
+      <h2>{titulo}</h2>
+      <ol class="lista-rapida">
+        {lista.map((n) => (
+          <li>
+            <span class="badge" style={`color:${JOGOS[n.data.jogo].cor};border-color:${JOGOS[n.data.jogo].cor}55`}>{JOGOS[n.data.jogo].nome}</span>
+            <a href={urlNoticia(n)}>{n.data.titulo}</a>
+            <time class="muted" datetime={n.data.data.toISOString()}>{dataCurta(n.data.data)}</time>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  <section class="panel">
+    <h2>Por jogo</h2>
+    <ul class="lista-jogos">
+      {Object.values(JOGOS).map((j) => (
+        <li><a href={`/jogo/${j.slug}/`}><span class="losango" style={`background:${j.cor}`} aria-hidden="true"></span>{j.nomeLongo}</a></li>
+      ))}
+    </ul>
+    <a class="btn" href="/rss.xml">Assinar o feed RSS</a>
+  </section>
+</aside>

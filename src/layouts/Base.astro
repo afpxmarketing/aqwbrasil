@@ -1,0 +1,90 @@
+---
+import '../styles/tokens.css';
+import '../styles/imagery.css';
+import '../styles/portal.css';
+import { SITE, JOGOS, PROVISORIO } from '../../site.config.mjs';
+
+const { titulo, descricao = SITE.slogan, imagem, tipo = 'website', jsonLd = [], jogoAtivo } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: notícias de AQWorlds, AQ3D e Infinity em português`;
+const ogImagem = imagem || `${SITE.url}/og-padrao.jpg`;
+
+const site = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.nome,
+  url: SITE.url + '/',
+  inLanguage: SITE.idioma,
+  publisher: { '@type': 'Organization', name: SITE.nome, url: SITE.url + '/', logo: { '@type': 'ImageObject', url: SITE.url + '/icone-512.png' } },
+};
+const inicio = Astro.url.pathname === '/';
+const nav = [
+  { href: '/', nome: 'Início', ativo: inicio },
+  ...Object.values(JOGOS).map((j) => ({ href: `/jogo/${j.slug}/`, nome: j.nome, ativo: jogoAtivo === j.slug })),
+];
+---
+<!doctype html>
+<html lang={SITE.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={PROVISORIO ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#0B0B0D" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.nome} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo || SITE.nome} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImagem} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="/assets/aqwbrasil-logo.webp" />
+    <script type="application/ld+json" set:html={JSON.stringify([site, ...jsonLd])} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="brand-bar">
+      <div class="wrap">
+        <a class="brand-link" href="/" aria-label={`${SITE.nome}, página inicial`}>
+          <img class="brand-mark" src="/assets/aqwbrasil-logo.webp" alt={SITE.nome} width="230" height="115" decoding="async" />
+        </a>
+        <nav aria-label="Principal">
+          {nav.map((i) => <a href={i.href} aria-current={i.ativo ? 'page' : undefined}>{i.nome}</a>)}
+        </nav>
+        <a class="btn primary" href="/noticias/">Todas as notícias</a>
+      </div>
+    </header>
+    <main id="conteudo">
+      <slot />
+    </main>
+    <footer class="footer catalog-footer">
+      <div class="wrap rodape">
+        <div>
+          <img class="rodape-logo" src="/assets/aqwbrasil-logo.webp" alt={SITE.nome} width="180" height="90" loading="lazy" />
+          <p>{SITE.slogan}</p>
+        </div>
+        <nav aria-label="Rodapé" class="rodape-links">
+          {Object.values(JOGOS).map((j) => <a href={`/jogo/${j.slug}/`}>{j.nomeLongo}</a>)}
+          <a href="/noticias/">Todas as notícias</a>
+          <a href="/autor/ldonator/">Sobre o Ldonator</a>
+          <a href="/rss.xml">Feed RSS</a>
+        </nav>
+        <p class="rodape-aviso">Portal de fãs, sem vínculo com a Artix Entertainment. AdventureQuest, AQWorlds, AQ3D e marcas relacionadas pertencem à Artix Entertainment, LLC. Imagens oficiais usadas nas matérias pertencem à Artix; cada matéria leva ao anúncio original.</p>
+      </div>
+    </footer>
+    <script is:inline>
+      // Se uma imagem oficial não carregar, some e deixa a arte do jogo aparecer.
+      document.querySelectorAll('img.capa-oficial, .corpo img').forEach(function (i) {
+        function f() { i.remove(); }
+        if (i.complete && !i.naturalWidth) f(); else i.addEventListener('error', f);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+/* AQWBRASIL — extensões do portal de notícias.
+   Usa só os tokens de tokens.css e imagery.css. Decisões registradas:
+   - .event-grid.duas: grade de 2 colunas dentro da área editorial (layout 2fr/1fr).
+   - .noticia-card: event-card com imagem oficial em cobertura sobre a arte do jogo.
+   - .corpo: tipografia editorial das matérias (corpo #F3EAD6, H2 em gold-light).
+   - .jogos-grid: três page-banners clicáveis, um por jogo. */
+
+.pular{position:absolute;left:-999px;top:8px;z-index:20;background:var(--gold);color:var(--obsidian);padding:8px 16px;font-weight:700}
+.pular:focus{left:8px}
+img{max-width:100%}
+
+/* topo: logo dentro da barra (DS: 140–230 px) */
+.brand-bar .wrap{padding-block:8px}
+.brand-mark{width:clamp(140px,16vw,200px)}
+
+/* navegação: estado atual sem depender só da cor */
+.brand-bar nav a{color:var(--parchment);border-bottom:2px solid transparent}
+.brand-bar nav a[aria-current=page]{color:var(--gold-light);border-bottom-color:var(--gold)}
+
+/* heros */
+.hero-split h1{font-size:clamp(32px,4vw,56px)}
+.hero-secao{--hero-height:420px}
+.hero-secao .stage-art{max-height:400px}
+.hero-split .stage-copy .eyebrow{margin-bottom:12px}
+
+/* banners de topo (matéria, arquivo, 404) */
+.topo-pagina,.topo-materia{margin-top:24px;grid-template-columns:1fr 34%;min-height:280px;padding:32px}
+.topo-pagina h1,.topo-materia h1{font-size:clamp(30px,3.6vw,46px);line-height:1.08;color:var(--gold-light);text-shadow:0 3px 0 #321c0b,0 5px 18px #000}
+.topo-pagina .stage-art,.topo-materia .stage-art{max-height:300px}
+.topo-materia .eyebrow a{color:inherit;text-decoration:none}
+.topo-materia .stage-copy p:not(.eyebrow){max-width:60ch}
+
+/* assinatura */
+.assinatura{display:flex;gap:12px;align-items:center;margin-top:8px}
+.assinatura img{width:44px;height:44px;border:1px solid var(--gold-dark);border-radius:var(--radius);flex:none}
+.assinatura div{display:grid;line-height:1.35}
+.assinatura-nome{font:700 16px/1.3 var(--display);color:var(--gold-light);text-decoration:none}
+.assinatura span{font-size:13px;color:var(--silver);text-shadow:0 1px 3px #000}
+
+/* cards de notícia */
+.event-grid.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.noticia-card .stage{height:auto;aspect-ratio:16/9;position:relative}
+.capa-oficial{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.noticia-card h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+.noticia-card h3 a{color:var(--gold-light);text-decoration:none}
+.noticia-card h3 a:hover{color:#fff;text-decoration:underline}
+.noticia-card .event-copy .muted{margin:auto 0 0;font-size:13px}
+.catalog-heading a{font-weight:700;text-decoration:none}
+
+/* layout editorial + lateral */
+.layout{align-items:start}
+.lateral .panel h2{font-size:20px}
+.autor-linha{display:flex;gap:12px;align-items:center}
+.autor-linha img{width:64px;height:64px;border:1px solid var(--gold-dark);border-radius:var(--radius)}
+.autor-linha p{margin:0}
+.autor-nome{font:700 20px/1.2 var(--display)}
+.autor-nome a{text-decoration:none}
+.lista-rapida{list-style:none;margin:0;padding:0}
+.lista-rapida li{display:grid;gap:4px;justify-items:start;padding:12px 0;border-bottom:1px solid #65502c66}
+.lista-rapida li:last-child{border-bottom:0}
+.lista-rapida a{color:var(--text);text-decoration:none;line-height:1.35}
+.lista-rapida a:hover{color:var(--gold-light);text-decoration:underline}
+.lista-rapida time{font-size:12px}
+.lista-jogos{list-style:none;margin:0 0 16px;padding:0}
+.lista-jogos a{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--text);text-decoration:none;border-bottom:1px solid #65502c66}
+.lista-jogos a:hover{color:var(--gold-light)}
+.losango{width:10px;height:10px;transform:rotate(45deg);flex:none}
+.lateral .btn{width:100%}
+
+/* explore por jogo */
+.jogos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.banner-jogo{text-decoration:none;grid-template-columns:1fr 40%;min-height:220px;transition:filter .15s}
+.banner-jogo:hover{filter:brightness(1.15)}
+.banner-jogo h2{font-size:clamp(24px,2.4vw,32px)}
+.banner-jogo .stage-copy{max-width:100%}
+.link-banner{font-weight:700;color:var(--gold-light);text-shadow:0 2px 5px #000}
+
+/* matéria */
+.materia{min-width:0;padding-top:8px}
+.capa{margin:0 0 24px}
+.capa .stage{aspect-ratio:16/9;padding:16px 16px 0}
+.capa figcaption{margin-top:6px;font-size:12px}
+.corpo{font-size:17px;line-height:1.7;color:var(--text)}
+.corpo>*{max-width:70ch}
+.corpo h2{font-size:28px;margin:36px 0 12px;padding-bottom:10px;border-bottom:1px solid #65502c}
+.corpo h3{font-size:22px;margin:28px 0 10px}
+.corpo p{margin:0 0 18px}
+.corpo ul,.corpo ol{padding-left:22px;margin:0 0 20px}
+.corpo li{margin-bottom:8px}
+.corpo li::marker{color:var(--gold)}
+.corpo strong{color:#fff}
+.corpo a{color:var(--gold-light)}
+.corpo img{display:block;width:100%;height:auto;margin:24px 0;border:1px solid var(--frame-line);border-radius:var(--radius);background:var(--metal)}
+.corpo blockquote{margin:24px 0;padding:4px 0 4px 16px;border-left:3px solid var(--gold-dark);color:var(--parchment)}
+.faq{margin:32px 0}
+.faq h2{font-size:24px}
+.faq details{border-top:1px solid #65502c;padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--parchment);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--gold);font:700 22px/1 var(--display)}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin:8px 0 0;color:var(--silver)}
+.fonte{background:var(--metal-gradient);border:1px solid #65502c;border-left:3px solid var(--gold);padding:16px 20px;border-radius:var(--radius)}
+.fonte p{margin:0}
+.fonte a{font-weight:700}
+.tags{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+
+/* autor */
+.autor-perfil{margin-top:24px}
+.autor-perfil .stage-art{max-height:460px}
+.autor-perfil .auth-copy h1{font-size:clamp(36px,4vw,52px);margin-bottom:8px}
+.autor-perfil .auth-copy h2{font-size:22px;margin-top:24px}
+
+/* rodapé */
+.rodape{display:grid;grid-template-columns:1.2fr 1fr;gap:16px 32px;align-items:start}
+.rodape-logo{width:180px;height:auto;margin-bottom:8px}
+.rodape-links{display:flex;flex-direction:column;gap:4px}
+.rodape-links a{min-height:32px;display:flex;align-items:center}
+.rodape-aviso{grid-column:1/-1;border-top:1px solid #65502c;padding-top:16px;margin:0}
+
+@media(max-width:900px){
+  .jogos-grid{grid-template-columns:1fr}
+  .banner-jogo{min-height:180px}
+  .topo-pagina,.topo-materia{grid-template-columns:1fr 30%;padding:24px}
+}
+@media(max-width:640px){
+  .brand-bar .wrap{flex-wrap:wrap}
+  .brand-bar .btn{display:none}
+  .brand-bar nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:18px;padding-bottom:2px}
+  .brand-bar nav a{white-space:nowrap}
+  .event-grid.duas{grid-template-columns:1fr}
+  .topo-pagina,.topo-materia{grid-template-columns:1fr;padding:20px;text-align:left}
+  .topo-pagina .stage-art,.topo-materia .stage-art{display:none}
+  .rodape{grid-template-columns:1fr}
+  .corpo{font-size:16px}
+}

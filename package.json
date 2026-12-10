@@ -1,0 +1,25 @@
+{
+  "name": "cronicas-de-lore",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "robo": "node robo/coletar.mjs",
+    "avisar": "node robo/avisar.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@mozilla/readability": "^0.6.0",
+    "astro": "^7.4.14",
+    "cheerio": "^1.2.0",
+    "jsdom": "^31.0.1"
+  },
+  "type": "module",
+  "private": true
+}

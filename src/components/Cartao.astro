@@ -1,0 +1,19 @@
+---
+// event-card do design system: palco com a ambientação do jogo.
+// A imagem oficial fica por cima; se ela falhar, aparece a arte do jogo.
+import { JOGOS, AUTOR } from '../../site.config.mjs';
+import { dataCurta, urlNoticia } from '../lib/util.js';
+const { n } = Astro.props;
+const j = JOGOS[n.data.jogo];
+---
+<article class="event-card noticia-card">
+  <div class={`stage ${j.ambiente}`}>
+    <img class="stage-art" src={j.arteCard} alt="" loading="lazy" decoding="async" />
+    {n.data.imagem && <img class="capa-oficial" src={n.data.imagem} alt={n.data.imagemAlt || ''} loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+  </div>
+  <div class="event-copy">
+    <p class="eyebrow" style={`color:${j.cor}`}>{j.nome}</p>
+    <h3><a href={urlNoticia(n)}>{n.data.titulo}</a></h3>
+    <p class="muted"><time datetime={n.data.data.toISOString()}>{dataCurta(n.data.data)}</time> · por {AUTOR.nome}</p>
+  </div>
+</article>

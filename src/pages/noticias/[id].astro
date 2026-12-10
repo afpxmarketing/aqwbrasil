@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import Lateral from '../../components/Lateral.astro';
+import Cartao from '../../components/Cartao.astro';
+import { render } from 'astro:content';
+import { SITE, JOGOS, AUTOR } from '../../../site.config.mjs';
+import { todasNoticias, dataLonga, hora, minutosLeitura } from '../../lib/util.js';
+
+export async function getStaticPaths() {
+  const lista = await todasNoticias();
+  return lista.map((n) => ({ params: { id: n.id }, props: { n, lista } }));
+}
+const { n, lista } = Astro.props;
+const d = n.data;
+const j = JOGOS[d.jogo];
+const { Content } = await render(n);
+const url = `${SITE.url}/noticias/${n.id}/`;
+const relacionadas = lista.filter((x) => x.id !== n.id && x.data.jogo === d.jogo).slice(0, 3);
+const ehOriginalDiferente = d.dataOriginal.toDateString() !== d.data.toDateString();
+const autorUrl = `${SITE.url}/autor/${AUTOR.slug}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: d.titulo,
+    description: d.descricao,
+    image: d.imagem ? [d.imagem] : [`${SITE.url}/og-padrao.jpg`],
+    datePublished: d.data.toISOString(),
+    dateModified: d.data.toISOString(),
+    inLanguage: SITE.idioma,
+    mainEntityOfPage: url,
+    url,
+    keywords: d.tags.join(', '),
+    articleSection: j.nomeLongo,
+    about: { '@type': 'VideoGame', name: j.nomeLongo },
+    author: { '@type': 'Person', name: AUTOR.nome, url: autorUrl, jobTitle: AUTOR.cargo, image: SITE.url + AUTOR.avatar },
+    publisher: { '@type': 'Organization', name: SITE.nome, logo: { '@type': 'ImageObject', url: SITE.url + '/icone-512.png' } },
+    isBasedOn: { '@type': 'CreativeWork', name: d.fonteTitulo, url: d.fonteUrl, author: d.fonteAutor, publisher: 'Artix Entertainment', datePublished: d.dataOriginal.toISOString() },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.nome, item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: j.nomeLongo, item: `${SITE.url}/jogo/${j.slug}/` },
+      { '@type': 'ListItem', position: 3, name: d.titulo, item: url },
+    ],
+  },
+  ...(d.faq.length
+    ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) }]
+    : []),
+];
+---
+<Base titulo={d.titulo} descricao={d.descricao} imagem={d.imagem} tipo="article" jogoAtivo={j.slug} jsonLd={jsonLd}>
+  <div class="wrap">
+    <header class={`stage page-banner ${j.ambiente} topo-materia`}>
+      <div class="stage-copy">
+        <p class="eyebrow"><a href={`/jogo/${j.slug}/`}>{j.nomeLongo}</a></p>
+        <h1>{d.titulo}</h1>
+        <p>{d.descricao}</p>
+        <div class="assinatura">
+          <img src={AUTOR.avatar} alt="" width="44" height="44" />
+          <div>
+            <a class="assinatura-nome" href={`/autor/${AUTOR.slug}/`} rel="author">Por {AUTOR.nome}</a>
+            <span><time datetime={d.data.toISOString()}>{dataLonga(d.data)}, {hora(d.data)}</time> · {minutosLeitura(n.body)} min de leitura</span>
+          </div>
+        </div>
+      </div>
+      <img class="stage-art" src={j.arteCard} alt="" decoding="async" />
+    </header>
+
+    <div class="layout">
+      <article class="materia">
+        {d.imagem && (
+          <figure class="capa">
+            <div class={`stage ${j.ambiente}`}>
+              <img class="stage-art" src={j.arteCard} alt="" decoding="async" />
+              <img class="capa-oficial" src={d.imagem} alt={d.imagemAlt || ''} referrerpolicy="no-referrer" />
+            </div>
+            <figcaption class="muted">Imagem: Artix Entertainment</figcaption>
+          </figure>
+        )}
+
+        <div class="corpo">
+          <Content />
+        </div>
+
+        {d.faq.length > 0 && (
+          <section class="panel faq" aria-labelledby="t-faq">
+            <h2 id="t-faq">Perguntas rápidas</h2>
+            {d.faq.map((f) => (
+              <details>
+                <summary>{f.p}</summary>
+                <p>{f.r}</p>
+              </details>
+            ))}
+          </section>
+        )}
+
+        <div class="divider" aria-hidden="true">◆</div>
+
+        <aside class="fonte">
+          <p>Anúncio oficial: <a href={d.fonteUrl} rel="noopener" target="_blank">{d.fonteTitulo}</a>{d.fonteAutor && <>, por {d.fonteAutor}</>}{ehOriginalDiferente && <>, publicado em {dataLonga(d.dataOriginal)}</>}.</p>
+        </aside>
+
+        {d.tags.length > 0 && <ul class="tags" aria-label="Assuntos">{d.tags.map((t) => <li class="badge">{t}</li>)}</ul>}
+      </article>
+      <Lateral excluir={n.id} />
+    </div>
+
+    {relacionadas.length > 0 && (
+      <section class="catalog-section" aria-labelledby="t-rel">
+        <div class="catalog-heading"><h2 id="t-rel">Mais de {j.nome}</h2><a href={`/jogo/${j.slug}/`}>Ver todas ›</a></div>
+        <div class="event-grid">{relacionadas.map((r) => <Cartao n={r} />)}</div>
+      </section>
+    )}
+  </div>
+</Base>

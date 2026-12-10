@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cartao from '../../components/Cartao.astro';
+import Lateral from '../../components/Lateral.astro';
+import { SITE, JOGOS } from '../../../site.config.mjs';
+import { todasNoticias } from '../../lib/util.js';
+
+export function getStaticPaths() {
+  return Object.keys(JOGOS).map((jogo) => ({ params: { jogo } }));
+}
+const j = JOGOS[Astro.params.jogo];
+const itens = (await todasNoticias()).filter((n) => n.data.jogo === j.slug);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Notícias de ${j.nomeLongo}`, description: j.descricao,
+  url: `${SITE.url}/jogo/${j.slug}/`, inLanguage: SITE.idioma, about: { '@type': 'VideoGame', name: j.nomeLongo, publisher: 'Artix Entertainment' },
+}];
+---
+<Base titulo={`Notícias de ${j.nomeLongo} em português`} descricao={j.descricao} jogoAtivo={j.slug} jsonLd={jsonLd}>
+  <section class={`stage hero-split ${j.ambiente} ${j.heroLargo ? 'hero-wide' : ''} hero-secao`}>
+    <div class="stage-copy">
+      <p class="eyebrow">Notícias em português</p>
+      <h1>{j.nomeLongo}</h1>
+      <p>{j.descricao}</p>
+    </div>
+    <img class="stage-art" src={j.arteHero} alt="" decoding="async" fetchpriority="high" />
+  </section>
+  <div class="wrap">
+    <div class="layout">
+      <section class="catalog-section" aria-label={`Notícias de ${j.nome}`}>
+        {itens.length ? (
+          <div class="event-grid duas">{itens.map((n) => <Cartao n={n} />)}</div>
+        ) : <div class="panel"><p>Nenhuma notícia de {j.nome} ainda. O robô confere o site oficial a cada 15 minutos.</p></div>}
+      </section>
+      <Lateral titulo="De todos os jogos" />
+    </div>
+  </div>
+</Base>
