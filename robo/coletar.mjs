@@ -33,6 +33,11 @@ const MAX_TENTATIVAS = 3;
 const UA = `Mozilla/5.0 (compatible; ${SITE.nome.replace(/\W+/g, '')}Bot/1.0; +${SITE.url})`;
 
 async function main() {
+  if (!TESTE && !process.env.ANTHROPIC_API_KEY) {
+    console.log('ANTHROPIC_API_KEY não configurada: nada será publicado nem marcado como visto. Cadastre o segredo no GitHub.');
+    if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, 'novas=0\n');
+    return;
+  }
   const estado = await lerJson(ARQ_ESTADO, { fontes: {}, vistos: {}, falhas: {} });
   const fila = [];
 
