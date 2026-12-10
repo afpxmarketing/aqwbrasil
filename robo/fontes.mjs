@@ -24,4 +24,11 @@ export const FONTES = [
     // ex.: /posts/aqworlds_infinity_android_apk
     padrao: /^https?:\/\/(www\.)?aq2d\.com\/posts\/[A-Za-z0-9_-]+\/?$/i,
   },
+  {
+    id: 'infinity-quick-posts',
+    jogo: 'infinity',
+    listagem: 'https://aq2d.com/quick-posts/',
+    // ex.: /quick-posts/battleon-briefing-vol-21/
+    padrao: /^https?:\/\/(www\.)?aq2d\.com\/quick-posts\/[A-Za-z0-9_-]+\/?$/i,
+  },
 ];

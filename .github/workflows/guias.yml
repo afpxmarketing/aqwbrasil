@@ -11,9 +11,10 @@ on:
 permissions:
   contents: write
 
-# Mesmo grupo do robô de notícias: os dois nunca rodam ao mesmo tempo.
+# Grupo próprio: se dividisse o grupo com o robô de notícias (a cada 15 min),
+# a rodada de guias que ficasse na espera seria descartada.
 concurrency:
-  group: robo
+  group: guias
   cancel-in-progress: false
 
 jobs:
@@ -35,7 +36,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
-          GUIAS_POR_RODADA: ${{ vars.GUIAS_POR_RODADA || '3' }}
+          GUIAS_POR_RODADA: ${{ vars.GUIAS_POR_RODADA || '4' }}
         run: node robo/guias.mjs
 
       - name: Salvar guias no repositório

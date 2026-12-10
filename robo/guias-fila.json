@@ -1,5 +1,700 @@
 [
  {
+  "id": "aqw-no-celular",
+  "jogo": "aqw",
+  "categoria": "iniciantes",
+  "tema": "Como jogar AQW no celular",
+  "tipo": "pauta",
+  "palavraChave": "aqw no celular",
+  "relacionadas": [
+   "aqw mobile",
+   "aqw para celular",
+   "aqw android",
+   "aqw launcher",
+   "aqw infinity mobile"
+  ],
+  "angulo": "Explique quais são as formas oficiais de jogar no celular hoje (AQW clássico pelo launcher/navegador e o AQWorlds Infinity no Android), com o que o material confirma. Diga claramente o que não existe oficialmente.",
+  "urls": [
+   "https://www.aq.com/play-now/",
+   "https://aq2d.com/posts/aqworlds_infinity_android_apk",
+   "https://www.aq.com/Lore/Guides/HowToPlayAQW"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "como-jogar-aqw-guia-iniciante",
+  "jogo": "aqw",
+  "categoria": "iniciantes",
+  "tema": "Como jogar AQW: guia para iniciantes",
+  "tipo": "pauta",
+  "palavraChave": "como jogar aqw",
+  "relacionadas": [
+   "aqw como jogar",
+   "adventure quest worlds como jogar",
+   "aqw para iniciantes",
+   "aqw como ficar forte"
+  ],
+  "angulo": "Guia completo do primeiro dia: criar conta, primeiros passos, classes iniciais, como ficar forte e o que fazer em seguida.",
+  "urls": [
+   "https://www.aq.com/Lore/Guides/BeginnersGuide",
+   "https://www.aq.com/Lore/Guides/HowToPlayAQW"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "melhor-classe-aqw",
+  "jogo": "aqw",
+  "categoria": "classes",
+  "tema": "Melhores classes do AQW em 2026",
+  "tipo": "pauta",
+  "palavraChave": "melhor classe aqw 2026",
+  "relacionadas": [
+   "melhor classe de farm aqw",
+   "melhor classe solo aqw",
+   "aqw class tier list",
+   "aqw best class 2026"
+  ],
+  "angulo": "Apresente as classes mais fortes e conhecidas, separando por função (farm em área, solo/boss, suporte) e explicando como conseguir cada uma. Quando ranquear, diga que é a opinião do Ldonator baseada no que cada classe faz segundo o material.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/legion-revenant",
+   "http://aqwwiki.wikidot.com/void-highlord-class",
+   "http://aqwwiki.wikidot.com/archpaladin",
+   "http://aqwwiki.wikidot.com/arcana-invoker",
+   "http://aqwwiki.wikidot.com/verus-doomknight"
+  ],
+  "consultas": [
+   "Lord Of Order class"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "ac-gratis-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Como conseguir AC grátis no AQW",
+  "tipo": "pauta",
+  "palavraChave": "aqw free acs",
+  "relacionadas": [
+   "aqw como conseguir ac",
+   "aqw 500 ac quest",
+   "500 ac free aqw",
+   "o que fazer com acs aqw"
+  ],
+  "angulo": "Explique o que são Adventure Coins e todas as formas legítimas de ganhar AC sem pagar que o material cita (bônus, eventos, códigos). Alerte contra golpes de geradores de AC.",
+  "urls": [
+   "https://www.aq.com/Lore/Guides/ChooseYourBonus",
+   "https://www.aq.com/Lore/Guides/prizeredemption"
+  ],
+  "consultas": [
+   "Adventure Coins",
+   "Free AC"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "forge-aqw-encantamentos",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Forge do AQW: como desbloquear os encantamentos",
+  "tipo": "pauta",
+  "palavraChave": "aqw forge enhancements",
+  "relacionadas": [
+   "aqw forge",
+   "encantamento forge aqw",
+   "forge quest aqw",
+   "aqw weapon forge"
+  ],
+  "angulo": "Explique o que é a Forge, quais encantamentos existem e o caminho para desbloquear cada um, com os requisitos do material.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/forge",
+   "http://aqwwiki.wikidot.com/enhancements",
+   "https://www.aq.com/Lore/Guides/EnhancementTraits"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "enhancements-aqw",
+  "jogo": "aqw",
+  "categoria": "iniciantes",
+  "tema": "Enhancements no AQW: guia completo",
+  "tipo": "pauta",
+  "palavraChave": "enhancements aqw",
+  "relacionadas": [
+   "encantamento aqw",
+   "qual enhancement usar aqw",
+   "aqw enhancement traits"
+  ],
+  "angulo": "Explique como funcionam os enhancements, os tipos e como escolher para cada classe.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/enhancements",
+   "https://www.aq.com/Lore/Guides/EnhancementTraits"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "ravenous-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Ravenous no AQW: como pegar o encantamento",
+  "tipo": "pauta",
+  "palavraChave": "ravenous aqw",
+  "relacionadas": [
+   "como pegar ravenous aqw",
+   "ravenous vs dauntless aqw",
+   "ravenous quest aqw"
+  ],
+  "angulo": "Mostre o que o Ravenous faz e o passo a passo para conseguir, com requisitos e quests do material.",
+  "urls": [],
+  "consultas": [
+   "Ravenous",
+   "Forge Ravenous"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "praxis-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Praxis no AQW: como desbloquear",
+  "tipo": "pauta",
+  "palavraChave": "praxis aqw",
+  "relacionadas": [
+   "aqw praxis quest",
+   "forge praxis aqw"
+  ],
+  "angulo": "O que o Praxis faz e como desbloquear, passo a passo.",
+  "urls": [],
+  "consultas": [
+   "Praxis",
+   "Forge Praxis"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "dauntless-valiance-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Dauntless e Valiance no AQW: como conseguir",
+  "tipo": "pauta",
+  "palavraChave": "dauntless aqw",
+  "relacionadas": [
+   "valiance aqw",
+   "ravenous vs valiance aqw"
+  ],
+  "angulo": "Compare Dauntless e Valiance e explique como desbloquear cada um.",
+  "urls": [],
+  "consultas": [
+   "Dauntless",
+   "Valiance"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "como-upar-rapido-aqw",
+  "jogo": "aqw",
+  "categoria": "farm",
+  "tema": "Como upar rápido no AQW",
+  "tipo": "pauta",
+  "palavraChave": "aqw como upar rapido",
+  "relacionadas": [
+   "onde upar class aqw",
+   "aqw como upar classe rapido",
+   "melhor lugar para farmar xp aqw",
+   "aqw boosts"
+  ],
+  "angulo": "Dê o caminho mais rápido para subir de nível e para ranquear classes, usando boosts e o que o material indica.",
+  "urls": [
+   "https://www.aq.com/Lore/Guides/AQWBoosts",
+   "https://www.aq.com/Lore/Guides/BeginnersGuide"
+  ],
+  "consultas": [
+   "Experience",
+   "Class Points"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "character-page-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Character page do AQW: como ver seu personagem",
+  "tipo": "pauta",
+  "palavraChave": "aqw character page",
+  "relacionadas": [
+   "charpage aqw",
+   "adventure quest worlds character page",
+   "aqw char page"
+  ],
+  "angulo": "Explique o que é a character page oficial, como abrir a sua ou de outro jogador (account.aq.com/CharPage?id=NOME), o que ela mostra e cite que o ranking do AQWBRASIL usa ela.",
+  "urls": [
+   "https://account.aq.com/CharPage?id=ldonator"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "manage-account-aqw",
+  "jogo": "aqw",
+  "categoria": "iniciantes",
+  "tema": "Manage Account do AQW: como gerenciar e recuperar a conta",
+  "tipo": "pauta",
+  "palavraChave": "manage account aqw",
+  "relacionadas": [
+   "aqw recuperar conta",
+   "aqw account management",
+   "aqw conta"
+  ],
+  "angulo": "Explique para que serve o gerenciamento de conta oficial e como recuperar/proteger a conta, só com o que o material traz. Reforce: nunca passe senha para ninguém.",
+  "urls": [
+   "https://account.aq.com/",
+   "https://www.aq.com/Lore/Guides/NameChangeGuide",
+   "https://www.aq.com/Lore/Guides/AQWRules"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "design-notes-aqw",
+  "jogo": "aqw",
+  "categoria": "iniciantes",
+  "tema": "Design Notes do AQW: o que são e como acompanhar",
+  "tipo": "pauta",
+  "palavraChave": "aqw design notes",
+  "relacionadas": [
+   "aqw new releases",
+   "release aqw",
+   "aqw calendar"
+  ],
+  "angulo": "Explique o que são os Design Notes, o ritmo de releases e como acompanhar (incluindo pelo AQWBRASIL).",
+  "urls": [
+   "https://www.aq.com/gamedesignnotes/"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "wheel-of-doom-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Wheel of Doom no AQW: como funciona",
+  "tipo": "pauta",
+  "palavraChave": "wheel of doom aqw",
+  "relacionadas": [
+   "aqw wheel of doom prizes"
+  ],
+  "angulo": "Como funciona a Wheel of Doom e o que dá para ganhar.",
+  "urls": [
+   "https://www.aq.com/Lore/Guides/WheelOfDoomFAQ"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "world-boss-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "World Boss no AQW: como funciona",
+  "tipo": "pauta",
+  "palavraChave": "world boss aqw",
+  "relacionadas": [],
+  "angulo": "Explique o sistema de World Boss e como participar.",
+  "urls": [
+   "https://www.aq.com/Lore/Guides/worldboss"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "historia-aqw-ordem",
+  "jogo": "aqw",
+  "categoria": "missoes",
+  "tema": "História do AQW: a ordem das sagas",
+  "tipo": "pauta",
+  "palavraChave": "aqw storyline",
+  "relacionadas": [
+   "ordem da historia aqw",
+   "aqw sagas ordem"
+  ],
+  "angulo": "Guia da ordem da história principal, saga por saga.",
+  "urls": [
+   "https://www.aq.com/Lore/Guides/StorylineGuide",
+   "https://www.aq.com/Lore/Guides/ShadowsOfWarSaga"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "nulgath-aqw",
+  "jogo": "aqw",
+  "categoria": "missoes",
+  "tema": "Nulgath no AQW: como chegar e o que farmar",
+  "tipo": "pauta",
+  "palavraChave": "aqw como ir no nulgath",
+  "relacionadas": [
+   "aqw como chegar no nulgath",
+   "totem of nulgath aqw",
+   "gem of nulgath aqw"
+  ],
+  "angulo": "Quem é Nulgath, como chegar nos mapas dele e os farms mais procurados (Totem, Gem of Nulgath).",
+  "urls": [
+   "http://aqwwiki.wikidot.com/nulgath"
+  ],
+  "consultas": [
+   "Totem of Nulgath",
+   "Gem of Nulgath"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "como-virar-legion-aqw",
+  "jogo": "aqw",
+  "categoria": "missoes",
+  "tema": "Como entrar na Undead Legion no AQW",
+  "tipo": "pauta",
+  "palavraChave": "aqw como virar legion",
+  "relacionadas": [
+   "legion token aqw",
+   "undead legion aqw"
+  ],
+  "angulo": "Passo a passo para entrar na Legion e farmar Legion Tokens.",
+  "urls": [],
+  "consultas": [
+   "Undead Legion",
+   "Legion Token"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "faccoes-reputacao-aqw",
+  "jogo": "aqw",
+  "categoria": "farm",
+  "tema": "Facções e reputação no AQW: como farmar rep",
+  "tipo": "pauta",
+  "palavraChave": "reputação aqw",
+  "relacionadas": [
+   "onde comprar rep boost aqw",
+   "factions aqw"
+  ],
+  "angulo": "Explique facções, ranks de reputação e como farmar rep mais rápido.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/factions",
+   "https://www.aq.com/Lore/Guides/AQWBoosts"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "guild-aqw",
+  "jogo": "aqw",
+  "categoria": "iniciantes",
+  "tema": "Guild no AQW: como criar e participar",
+  "tipo": "pauta",
+  "palavraChave": "aqw como criar guild",
+  "relacionadas": [
+   "guild aqw"
+  ],
+  "angulo": "Como criar guild, custos e vantagens, como entrar em uma.",
+  "urls": [],
+  "consultas": [
+   "Guild",
+   "Guild Hall"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "quests-diarias-aqw",
+  "jogo": "aqw",
+  "categoria": "farm",
+  "tema": "Quests diárias do AQW que valem a pena",
+  "tipo": "pauta",
+  "palavraChave": "quests diarias aqw",
+  "relacionadas": [
+   "diarias aqw",
+   "daily quests aqw"
+  ],
+  "angulo": "Liste as dailies mais úteis e o que cada uma dá.",
+  "urls": [],
+  "consultas": [
+   "Daily Quests",
+   "Daily Quest"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "membership-aqw",
+  "jogo": "aqw",
+  "categoria": "iniciantes",
+  "tema": "Membership no AQW: o que ganha e se vale a pena",
+  "tipo": "pauta",
+  "palavraChave": "membership aqw",
+  "relacionadas": [
+   "aqw membro vale a pena"
+  ],
+  "angulo": "Explique o que a Membership dá e para quem compensa (opinião do Ldonator, baseada nos fatos).",
+  "urls": [],
+  "consultas": [
+   "Membership",
+   "Member"
+  ],
+  "prioridade": 0
+ },
+ {
+  "id": "codigos-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Códigos do AQW: como resgatar prêmios",
+  "tipo": "pauta",
+  "palavraChave": "códigos aqw",
+  "relacionadas": [
+   "aqw codes 2026",
+   "aqw redeem code 2026",
+   "codigo heromart aqw"
+  ],
+  "angulo": "Explique como funciona o resgate oficial de códigos/prêmios e onde surgem códigos legítimos. Não invente códigos.",
+  "urls": [
+   "https://www.aq.com/Lore/Guides/prizeredemption"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "aqw-infinity-como-jogar",
+  "jogo": "infinity",
+  "categoria": "iniciantes",
+  "tema": "AQWorlds Infinity: como baixar e jogar",
+  "tipo": "pauta",
+  "palavraChave": "aqw infinity",
+  "relacionadas": [
+   "aqw infinity como jogar",
+   "aqw infinity baixar",
+   "aqw infinity mobile",
+   "aqw infinity celular",
+   "aqw infinity release date 2026"
+  ],
+  "angulo": "Explique o que é o AQWorlds Infinity (AQ2D), em que fase está, em quais plataformas roda e como baixar (inclusive o APK de Android), só com o material.",
+  "urls": [
+   "https://aq2d.com/",
+   "https://aq2d.com/posts/aqworlds_infinity_android_apk"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "aqw-infinity-classe-pirata",
+  "jogo": "infinity",
+  "categoria": "classes",
+  "tema": "Classe Pirate no AQWorlds Infinity: guia",
+  "tipo": "pauta",
+  "palavraChave": "aqw infinity pirate class",
+  "relacionadas": [],
+  "angulo": "Guia da classe Pirate do Infinity.",
+  "urls": [
+   "https://aq2d.com/posts/ks-pirate-class-guide"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "aq3d-guia-iniciante",
+  "jogo": "aq3d",
+  "categoria": "iniciantes",
+  "tema": "AQ3D: como começar a jogar AdventureQuest 3D",
+  "tipo": "pauta",
+  "palavraChave": "aq3d",
+  "relacionadas": [
+   "aq3d como jogar",
+   "aq3d mobile",
+   "aq3d 2026"
+  ],
+  "angulo": "Explique o que é o AQ3D, plataformas, como começar e o que está acontecendo no jogo agora, só com o material oficial.",
+  "urls": [
+   "https://www.aq3d.com/",
+   "https://www.aq3d.com/news/"
+  ],
+  "consultas": [],
+  "prioridade": 0
+ },
+ {
+  "id": "classe-archpaladin",
+  "tema": "ArchPaladin",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "archpaladin-class",
+   "archpaladin"
+  ],
+  "consultas": [
+   "ArchPaladin class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "aqw como pegar archpaladin"
+ },
+ {
+  "id": "classe-blaze-binder",
+  "tema": "Blaze Binder",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "blaze-binder-class",
+   "blaze-binder"
+  ],
+  "consultas": [
+   "Blaze Binder class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "blaze binder aqw"
+ },
+ {
+  "id": "classe-dragon-of-time",
+  "tema": "Dragon of Time",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "dragon-of-time-class",
+   "dragon-of-time"
+  ],
+  "consultas": [
+   "Dragon of Time class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "dragon of time aqw"
+ },
+ {
+  "id": "classe-lord-of-order",
+  "tema": "Lord of Order",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "lord-of-order-class",
+   "lord-of-order"
+  ],
+  "consultas": [
+   "Lord of Order class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "lord of order aqw"
+ },
+ {
+  "id": "classe-stonecrusher",
+  "tema": "StoneCrusher",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "stonecrusher-class",
+   "stonecrusher"
+  ],
+  "consultas": [
+   "StoneCrusher class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "stonecrusher aqw como pegar"
+ },
+ {
+  "id": "classe-void-highlord",
+  "tema": "Void Highlord",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "void-highlord-class",
+   "void-highlord"
+  ],
+  "consultas": [
+   "Void Highlord class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "void highlord aqw como pegar"
+ },
+ {
+  "id": "classe-archfiend",
+  "tema": "ArchFiend",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "archfiend-class",
+   "archfiend"
+  ],
+  "consultas": [
+   "ArchFiend class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "archfiend aqw como pegar"
+ },
+ {
+  "id": "classe-verus-doomknight",
+  "tema": "Verus DoomKnight",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "verus-doomknight"
+  ],
+  "consultas": [
+   "Verus DoomKnight class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "verus doomknight aqw como pegar"
+ },
+ {
+  "id": "classe-arcana-invoker",
+  "tema": "Arcana Invoker",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "arcana-invoker"
+  ],
+  "consultas": [
+   "Arcana Invoker class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "arcana invoker aqw"
+ },
+ {
+  "id": "classe-archmage",
+  "tema": "ArchMage",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "archmage"
+  ],
+  "consultas": [
+   "ArchMage class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "archmage aqw como pegar"
+ },
+ {
+  "id": "classe-kings-echo",
+  "tema": "King's Echo",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "king-s-echo",
+   "kings-echo"
+  ],
+  "consultas": [
+   "King's Echo class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "kings echo aqw como pegar"
+ },
+ {
+  "id": "classe-chaos-avenger",
+  "tema": "Chaos Avenger",
+  "categoria": "classes",
+  "tipo": "classe",
+  "slugs": [
+   "chaos-avenger"
+  ],
+  "consultas": [
+   "Chaos Avenger class"
+  ],
+  "prioridade": 0.5,
+  "palavraChave": "chaos avenger aqw"
+ },
+ {
   "id": "classe-healer",
   "tema": "Healer",
   "categoria": "classes",
@@ -56,34 +751,6 @@
   "prioridade": 1
  },
  {
-  "id": "classe-archpaladin",
-  "tema": "ArchPaladin",
-  "categoria": "classes",
-  "tipo": "classe",
-  "slugs": [
-   "archpaladin-class",
-   "archpaladin"
-  ],
-  "consultas": [
-   "ArchPaladin class"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "classe-blaze-binder",
-  "tema": "Blaze Binder",
-  "categoria": "classes",
-  "tipo": "classe",
-  "slugs": [
-   "blaze-binder-class",
-   "blaze-binder"
-  ],
-  "consultas": [
-   "Blaze Binder class"
-  ],
-  "prioridade": 1
- },
- {
   "id": "classe-chrono-assassin",
   "tema": "Chrono Assassin",
   "categoria": "classes",
@@ -126,20 +793,6 @@
   "prioridade": 1
  },
  {
-  "id": "classe-dragon-of-time",
-  "tema": "Dragon of Time",
-  "categoria": "classes",
-  "tipo": "classe",
-  "slugs": [
-   "dragon-of-time-class",
-   "dragon-of-time"
-  ],
-  "consultas": [
-   "Dragon of Time class"
-  ],
-  "prioridade": 1
- },
- {
   "id": "classe-frost-spiritreaver",
   "tema": "Frost SpiritReaver",
   "categoria": "classes",
@@ -168,20 +821,6 @@
   "prioridade": 1
  },
  {
-  "id": "classe-lord-of-order",
-  "tema": "Lord of Order",
-  "categoria": "classes",
-  "tipo": "classe",
-  "slugs": [
-   "lord-of-order-class",
-   "lord-of-order"
-  ],
-  "consultas": [
-   "Lord of Order class"
-  ],
-  "prioridade": 1
- },
- {
   "id": "classe-paladin",
   "tema": "Paladin",
   "categoria": "classes",
@@ -192,34 +831,6 @@
   ],
   "consultas": [
    "Paladin class"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "classe-stonecrusher",
-  "tema": "StoneCrusher",
-  "categoria": "classes",
-  "tipo": "classe",
-  "slugs": [
-   "stonecrusher-class",
-   "stonecrusher"
-  ],
-  "consultas": [
-   "StoneCrusher class"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "classe-void-highlord",
-  "tema": "Void Highlord",
-  "categoria": "classes",
-  "tipo": "classe",
-  "slugs": [
-   "void-highlord-class",
-   "void-highlord"
-  ],
-  "consultas": [
-   "Void Highlord class"
   ],
   "prioridade": 1
  },
@@ -1104,20 +1715,6 @@
   "consultas": [
    "Alpha DOOMmega class",
    "Alpha Omega class"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "classe-archfiend",
-  "tema": "ArchFiend",
-  "categoria": "classes",
-  "tipo": "classe",
-  "slugs": [
-   "archfiend-class",
-   "archfiend"
-  ],
-  "consultas": [
-   "ArchFiend class"
   ],
   "prioridade": 3
  },

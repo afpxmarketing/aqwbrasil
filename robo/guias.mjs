@@ -48,7 +48,7 @@ async function main() {
   for (const tema of lote) {
     try {
       const paginas = await pesquisar(tema);
-      if (!paginas.length) throw new Error('nenhuma página da Wiki encontrada');
+      if (!paginas.length) throw new Error('nenhuma fonte encontrada');
       console.log(`• ${tema.tema}: ${paginas.length} página(s) da Wiki`);
       if (TESTE) { paginas.forEach((p) => console.log(`   ${p.url} (${p.texto.length} chars)`)); continue; }
       const g = await escrever(tema, paginas);
@@ -117,16 +117,34 @@ async function buscarNaWiki(consulta) {
     .filter((h) => h && h.startsWith(WIKI)).slice(0, 2);
 }
 
+function textoGenerico(html, url) {
+  const $ = cheerio.load(html);
+  const titulo = ($('h1').first().text() || $('title').text() || url).replace(/\s+/g, ' ').trim();
+  $('script, style, nav, header, footer, form, iframe, noscript, .menu, .navbar, .sidebar, #sidebar, .footer, .header').remove();
+  const raiz = $('article').first().length ? $('article').first() : $('main').first().length ? $('main').first() : $('body');
+  raiz.find('br').replaceWith('\n');
+  raiz.find('p, li, h1, h2, h3, h4, tr, div').each((_, el) => { $(el).append('\n'); });
+  const texto = raiz.text().replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  return { titulo, texto };
+}
+
 async function pesquisar(tema) {
   const urls = [];
+  const lidas = [];
+  for (const u of tema.urls || []) {
+    const html = await baixar(u);
+    if (!html) { console.log(`   (fonte fora do ar: ${u})`); continue; }
+    if (u.includes('wikidot.com')) { if (paginaValida(html)) urls.push({ u, html }); }
+    else { const t = textoGenerico(html, u); if (t.texto.length > 300) lidas.push({ url: u, ...t }); }
+  }
   for (const s of tema.slugs || []) {
     const u = `${WIKI}/${s}`;
     if (urls.some((x) => x.u === u)) continue;
     const html = await baixar(u);
     if (paginaValida(html)) urls.push({ u, html });
-    if (urls.length >= (tema.tipo === 'badges' || tema.tipo === 'geral' ? 5 : 1)) break;
+    if (urls.length >= (tema.tipo === 'badges' || tema.tipo === 'geral' || tema.tipo === 'pauta' ? 5 : 1)) break;
   }
-  if (!urls.length) {
+  if (!urls.length || (tema.tipo === 'pauta' && urls.length + lidas.length < 2)) {
     for (const q of (tema.consultas || []).slice(0, 2)) {
       for (const u of await buscarNaWiki(q)) {
         if (urls.some((x) => x.u === u)) continue;
@@ -151,17 +169,17 @@ async function pesquisar(tema) {
     const html = await baixar(u);
     if (paginaValida(html)) urls.push({ u, html });
   }
-  return urls.map(({ u, html }) => ({ url: u, ...textoDaPagina(html) }));
+  return [...lidas, ...urls.map(({ u, html }) => ({ url: u, ...textoDaPagina(html) }))];
 }
 
 // ---------- IA ----------
 
 const INSTRUCOES = `
-Você é ${AUTOR.nome}, editor-chefe do ${SITE.nome}, escrevendo um GUIA ATEMPORAL de AdventureQuest Worlds
-para o acervo do portal. O público é o jogador brasileiro.
+Você é ${AUTOR.nome}, editor-chefe do ${SITE.nome}, escrevendo um GUIA ATEMPORAL sobre os jogos da Artix
+(AdventureQuest Worlds, AdventureQuest 3D ou AQWorlds Infinity) para o acervo do portal. O público é o jogador brasileiro.
 
 REGRAS DE CONTEÚDO (obrigatórias)
-- Use SOMENTE os fatos do material da AQW Wiki fornecido. Não invente itens, quantidades, mapas, drops,
+- Use SOMENTE os fatos do material fornecido (páginas da AQW Wiki e páginas oficiais da Artix). Não invente itens, quantidades, mapas, drops,
   preços, requisitos nem datas. Se o material não diz algo, não diga (ou diga que a Wiki não informa).
 - NÃO traduza frase por frase: organize e explique com suas palavras, como um guia didático.
 - Nomes de itens, classes, mapas, monstros, quests e badges ficam em INGLÊS, exatamente como no jogo.
@@ -177,6 +195,11 @@ ESTRUTURA
 - Sagas/missões: onde começa, ordem das partes, recompensas importantes.
 - Badges: como funciona cada badge do grupo que aparecer no material; agrupe por tipo; diga quando é
   promocional/de compra ou de evento passado se o material indicar.
+- Pautas de SEO (tipo "pauta"): o pedido traz a PALAVRA-CHAVE e o ÂNGULO. Responda primeiro, de forma direta,
+  à pergunta que a pessoa digitou no Google (no primeiro parágrafo), e depois aprofunde. Use a palavra-chave
+  no título, no primeiro parágrafo e em pelo menos um subtítulo, de forma natural. Subtítulos podem ser
+  perguntas reais ("Dá para jogar AQW no celular?"). Não prometa nada que o material não sustente; quando
+  algo for opinião, deixe claro que é a opinião do Ldonator e explique o porquê com base nos fatos.
 - Termine com "## Dica do Ldonator": conselho prático baseado no material (sem inventar fatos).
 - Tom: claro, de jogador pra jogador, português do Brasil.
 
@@ -194,11 +217,17 @@ SAÍDA: apenas um JSON válido, sem texto fora dele:
 async function escrever(tema, paginas) {
   let material = '';
   for (const p of paginas) {
-    const bloco = `\n=== Página da Wiki: ${p.titulo} (${p.url}) ===\n${p.texto}\n`;
+    const origem = p.url.includes('wikidot.com') ? 'Página da AQW Wiki (CC BY-SA 3.0)' : 'Página oficial da Artix';
+    const bloco = `\n=== ${origem}: ${p.titulo} (${p.url}) ===\n${p.texto}\n`;
     if (material.length + bloco.length > 45000) { material += bloco.slice(0, Math.max(0, 45000 - material.length)); break; }
     material += bloco;
   }
-  const pedido = `Tema do guia: ${tema.tema}\nTipo: ${tema.tipo}\n${tema.badges ? `Badges do grupo: ${tema.badges.join(', ')}\n` : ''}\nMaterial da AQW Wiki (CC BY-SA 3.0):\n${material}`;
+  const jogoNome = { aqw: 'AdventureQuest Worlds (AQW)', aq3d: 'AdventureQuest 3D (AQ3D)', infinity: 'AQWorlds Infinity (AQ2D)' }[tema.jogo || 'aqw'];
+  const pedido = `Jogo: ${jogoNome}\nTema do guia: ${tema.tema}\nTipo: ${tema.tipo}\n`
+    + (tema.palavraChave ? `PALAVRA-CHAVE principal: ${tema.palavraChave}\n` : '')
+    + (tema.relacionadas ? `Buscas relacionadas para cobrir: ${tema.relacionadas.join('; ')}\n` : '')
+    + (tema.angulo ? `ÂNGULO: ${tema.angulo}\n` : '')
+    + `${tema.badges ? `Badges do grupo: ${tema.badges.join(', ')}\n` : ''}\nMaterial:\n${material}`;
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
@@ -220,14 +249,16 @@ async function salvar(tema, g, paginas) {
     titulo: g.titulo,
     descricao: g.descricao,
     categoria: tema.categoria,
-    jogo: 'aqw',
+    jogo: tema.jogo || 'aqw',
     publicado: agora,
     atualizado: agora,
     ...(nivel && { nivel }),
     arte,
     tags: (g.tags || []).slice(0, 6),
     faq: (g.faq || []).slice(0, 4),
-    fontes: paginas.map((p) => ({ nome: `AQW Wiki: ${p.titulo || p.url.split('/').pop()}`, url: p.url, licenca: 'CC BY-SA 3.0' })),
+    fontes: paginas.map((p) => (p.url.includes('wikidot.com')
+      ? { nome: `AQW Wiki: ${p.titulo || p.url.split('/').pop()}`, url: p.url, licenca: 'CC BY-SA 3.0' }
+      : { nome: `Artix: ${(p.titulo || p.url).slice(0, 80)}`, url: p.url })),
   };
   const yaml = Object.entries(fm).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
   await fs.mkdir(PASTA, { recursive: true });
