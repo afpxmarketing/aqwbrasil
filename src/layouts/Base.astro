@@ -24,11 +24,16 @@ const nav = [
   ...Object.values(JOGOS).map((j) => ({ href: `/jogo/${j.slug}/`, nome: j.nome, ativo: jogoAtivo === j.slug })),
   { href: '/guias/', nome: 'Guias', ativo: jogoAtivo === 'guias' },
   { href: '/videos/', nome: 'Vídeos', ativo: jogoAtivo === 'videos' },
+  { href: '/aqwdle/', nome: 'AQWdle', ativo: jogoAtivo === 'aqwdle' },
+  { href: '/ranking/', nome: 'Ranking', ativo: jogoAtivo === 'ranking' },
 ];
 ---
 <!doctype html>
 <html lang={SITE.idioma}>
   <head>
+    <!-- Google Tag Manager -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NBM36FJ9');</script>
+    <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
@@ -52,6 +57,7 @@ const nav = [
     <script type="application/ld+json" set:html={JSON.stringify([site, ...jsonLd])} />
   </head>
   <body class:list={{ "com-capa": capa }}>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NBM36FJ9" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="brand-bar topo-vidro">
       <div class="wrap">
@@ -78,6 +84,8 @@ const nav = [
           <a href="/noticias/">Todas as notícias</a>
           <a href="/guias/">Guias de AQW</a>
           <a href="/videos/">Vídeos da comunidade</a>
+          <a href="/aqwdle/">AQWdle, o jogo diário</a>
+          <a href="/ranking/">Ranking da comunidade</a>
           <a href="/autor/ldonator/">Sobre o Ldonator</a>
           <a href="/rss.xml">Feed RSS</a>
         </nav>

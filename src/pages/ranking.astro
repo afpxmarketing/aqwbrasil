@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
+---
+<Base titulo="Ranking da comunidade brasileira de AQW" descricao="Ranking dos jogadores brasileiros de AdventureQuest Worlds por badges e nível, atualizado sozinho pela character page oficial. Coloque o seu personagem." jogoAtivo="ranking" capa>
+  <TopoCena cena="/assets/cenarios/ember" arte="/assets/necromancer-dragon.webp" cor="#FF7135">
+    <p class="capa-tags"><span class="pill pill-jogo">Comunidade</span></p>
+    <h1>Ranking da comunidade</h1>
+    <p>Os jogadores brasileiros de AQWorlds ordenados por badges e nível. Coloque o seu personagem: os dados vêm da character page oficial e se atualizam sozinhos.</p>
+    <form class="ranking-form" data-ranking-form>
+      <label class="sr-only" for="nome-personagem">Nome do personagem</label>
+      <input id="nome-personagem" name="nome" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required />
+      <button class="btn primary" type="submit">Entrar no ranking</button>
+    </form>
+    <p class="ranking-aviso" data-ranking-aviso role="status"></p>
+  </TopoCena>
+
+  <div class="wrap">
+    <section class="secao" aria-labelledby="t-ranking">
+      <div class="secao-topo"><h2 id="t-ranking">Classificação</h2><span class="muted" data-ranking-total></span></div>
+      <div class="vidro ranking-tabela-caixa">
+        <table class="ranking-tabela">
+          <thead><tr><th scope="col">#</th><th scope="col">Personagem</th><th scope="col">Badges</th><th scope="col">Nível</th><th scope="col" class="so-largo">Classe</th><th scope="col" class="so-largo">Guild</th></tr></thead>
+          <tbody data-ranking-lista><tr><td colspan="6" class="muted">Carregando o ranking…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="muted ranking-nota">Critério: total de badges e achievements; empate é decidido pelo nível e depois por quem entrou primeiro. Cada personagem é reconferido na character page oficial a cada 12 horas mais ou menos. Personagens que deixarem de existir saem sozinhos.</p>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var corpo = document.querySelector('[data-ranking-lista]');
+      var total = document.querySelector('[data-ranking-total]');
+      var form = document.querySelector('[data-ranking-form]');
+      var aviso = document.querySelector('[data-ranking-aviso]');
+      var destaque = null;
+      try { destaque = (localStorage.getItem('aqwbr:personagem') || '').toLowerCase(); } catch (e) {}
+      function celula(tr, texto, classe) { var td = document.createElement('td'); td.textContent = texto == null || texto === '' ? '—' : texto; if (classe) td.className = classe; tr.appendChild(td); return td; }
+      function desenhar(d) {
+        total.textContent = d.total === 1 ? '1 jogador' : d.total.toLocaleString('pt-BR') + ' jogadores';
+        corpo.replaceChildren();
+        if (!d.jogadores.length) { var tr = document.createElement('tr'); celula(tr, 'Ninguém entrou ainda. Seja o primeiro!').colSpan = 6; corpo.appendChild(tr); return; }
+        d.jogadores.forEach(function (j) {
+          var tr = document.createElement('tr');
+          if (j.pos <= 3) tr.className = 'top top' + j.pos;
+          if (destaque && j.nome.toLowerCase() === destaque) tr.classList.add('meu');
+          celula(tr, j.pos, 'pos');
+          var td = document.createElement('td');
+          var a = document.createElement('a');
+          a.href = 'https://account.aq.com/CharPage?id=' + encodeURIComponent(j.nome); a.target = '_blank'; a.rel = 'noopener'; a.textContent = j.nome;
+          td.appendChild(a); tr.appendChild(td);
+          celula(tr, j.badges, 'num');
+          celula(tr, j.nivel, 'num');
+          celula(tr, j.classe, 'so-largo');
+          celula(tr, j.guild, 'so-largo');
+          corpo.appendChild(tr);
+        });
+      }
+      function carregar() {
+        return fetch('/api/ranking.php').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(desenhar)
+          .catch(function () { corpo.replaceChildren(); var tr = document.createElement('tr'); celula(tr, 'O ranking não carregou agora. Tente recarregar a página.').colSpan = 6; corpo.appendChild(tr); });
+      }
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var nome = form.nome.value.trim();
+        if (!nome) return;
+        var botao = form.querySelector('button'); botao.disabled = true;
+        aviso.textContent = 'Conferindo ' + nome + ' na character page oficial…';
+        fetch('/api/ranking.php', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nome: nome }) })
+          .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.erro || 'Erro'); return d; }); })
+          .then(function (d) {
+            var j = d.jogador;
+            try { localStorage.setItem('aqwbr:personagem', j.nome); } catch (e) {}
+            destaque = j.nome.toLowerCase();
+            aviso.textContent = j.nome + ' está em ' + j.pos + 'º lugar, com ' + j.badges + ' badges e nível ' + j.nivel + '.';
+            form.reset();
+            return carregar();
+          })
+          .catch(function (e) { aviso.textContent = e.message || 'Não deu para entrar no ranking agora.'; })
+          .finally(function () { botao.disabled = false; });
+      });
+      carregar();
+    })();
+  </script>
+</Base>

@@ -5,6 +5,7 @@ import Lateral from '../components/Lateral.astro';
 import Brasas from '../components/Brasas.astro';
 import VideoCard from '../components/VideoCard.astro';
 import YouTube from '../components/YouTube.astro';
+import Enquete from '../components/Enquete.astro';
 import { SITE, JOGOS, AUTOR } from '../../site.config.mjs';
 import { todasNoticias, todosVideos, todosGuias, urlNoticia, urlGuia, urlVideo, dataLonga, dataCurta, hora } from '../lib/util.js';
 
@@ -63,6 +64,28 @@ const guias = (await todosGuias()).slice(0, 4);
         </ul>
       </nav>
     )}
+
+    <section class="secao" aria-labelledby="t-hoje">
+      <div class="secao-topo"><h2 id="t-hoje">Hoje no AQWBRASIL</h2></div>
+      <div class="hoje-grade">
+        <a class="vidro hoje-dle cena" href="/aqwdle/" style="--cena:url(/assets/cenarios/arcane-960.webp);--cena-sm:url(/assets/cenarios/arcane-960.webp)">
+          <span class="hoje-dle-texto">
+            <span class="rotulo">Jogo diário</span>
+            <span class="hoje-dle-titulo">AQWdle</span>
+            <span>Adivinhe a classe de AQW do dia em até 6 tentativas.</span>
+            <span class="btn primary">Jogar o desafio de hoje</span>
+          </span>
+          <img src="/assets/necromancer-guard.webp" alt="" loading="lazy" decoding="async" />
+        </a>
+        <Enquete />
+        <section class="vidro hoje-ranking" aria-labelledby="t-top">
+          <p class="rotulo">Ranking da comunidade</p>
+          <h3 id="t-top">Quem tem mais badges</h3>
+          <ol class="hoje-top" data-top><li class="muted">Carregando…</li></ol>
+          <a class="btn" href="/ranking/">Colocar meu personagem</a>
+        </section>
+      </div>
+    </section>
 
     <div class="layout">
       <section class="secao" aria-labelledby="t-ultimas">
@@ -124,4 +147,16 @@ const guias = (await todosGuias()).slice(0, 4);
       </div>
     </section>
   </div>
+  <script is:inline>
+    fetch('/api/ranking.php').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var ol = document.querySelector('[data-top]'); ol.replaceChildren();
+      if (!d.jogadores.length) { var v = document.createElement('li'); v.className = 'muted'; v.textContent = 'Ninguém entrou ainda. Seja o primeiro!'; ol.appendChild(v); return; }
+      d.jogadores.slice(0, 5).forEach(function (j) {
+        var li = document.createElement('li');
+        var n = document.createElement('span'); n.textContent = j.nome;
+        var b = document.createElement('strong'); b.textContent = j.badges + ' badges';
+        li.append(n, b); ol.appendChild(li);
+      });
+    }).catch(function () { document.querySelector('[data-top]').innerHTML = '<li class="muted">O ranking não carregou agora.</li>'; });
+  </script>
 </Base>

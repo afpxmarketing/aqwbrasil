@@ -438,3 +438,96 @@ img{max-width:100%}
   .capa-dir{justify-self:start;transform:scale(1.12) translateX(-6%)}
 }
 @media (min-width:1500px){.capa-heroi{width:165%}}
+
+/* ===== Navegação com mais itens ===== */
+@media (max-width:1360px){.brand-bar nav a{padding:0 11px;letter-spacing:.03em}}
+@media (max-width:1240px) and (min-width:861px){.brand-bar .wrap>.btn.primary{display:none}}
+
+/* ===== Hoje no AQWBRASIL ===== */
+.hoje-grade{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;align-items:stretch}
+.hoje-grade>*{min-width:0}
+.hoje-dle{position:relative;display:flex;align-items:flex-end;min-height:300px;padding:22px;border-radius:var(--r-g);overflow:hidden;text-decoration:none;color:inherit}
+.hoje-dle::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(10,9,16,.88) 0%,rgba(10,9,16,.55) 55%,rgba(10,9,16,.1))}
+.hoje-dle img{position:absolute;right:-6%;bottom:-4%;height:105%;z-index:0;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6));transition:transform .3s}
+.hoje-dle:hover img{transform:translateY(-4px) scale(1.02)}
+.hoje-dle-texto{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;max-width:62%;color:#f3ead6}
+.hoje-dle-titulo{font-family:'Eagle Lake',serif;font-size:38px;line-height:1.1;color:var(--gold-light);text-shadow:0 3px 0 #321c0b,0 6px 18px #000}
+.hoje-dle .btn{align-self:flex-start;margin-top:6px}
+.hoje-ranking,.enquete{padding:22px;border-radius:var(--r-g);display:flex;flex-direction:column;gap:10px}
+.hoje-ranking h3,.enquete-pergunta{font-size:21px;line-height:1.25;margin:0;color:var(--gold-light)}
+.hoje-top{list-style:none;margin:0;padding:0;counter-reset:top;display:flex;flex-direction:column;gap:6px;flex:1}
+.hoje-top li{counter-increment:top;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.hoje-top li:not(.muted)::before{content:counter(top)'º';color:var(--gold-light);font-weight:700;min-width:26px}
+.hoje-top li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hoje-top li strong{color:var(--silver);font-weight:600;font-size:14px}
+.hoje-ranking .btn{align-self:flex-start}
+@media (max-width:1000px){.hoje-grade{grid-template-columns:1fr 1fr}.hoje-dle{grid-column:1/-1}}
+@media (max-width:640px){.hoje-grade{grid-template-columns:1fr}.hoje-dle-texto{max-width:72%}}
+
+/* ===== Enquete ===== */
+.enquete-opcoes{display:flex;flex-direction:column;gap:8px;flex:1}
+.enquete-botao{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 14px;border-radius:12px;border:1px solid var(--vidro-borda);background:rgba(255,255,255,.04);color:#f3ead6;transition:border-color .15s,background .15s}
+.enquete-botao:hover{border-color:var(--gold);background:rgba(228,185,78,.1)}
+.enquete-botao:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.enquete-botao:disabled{opacity:.6;cursor:wait}
+.enquete-barra{position:relative;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04);color:#f3ead6}
+.enquete-barra::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--pct);background:linear-gradient(90deg,rgba(228,185,78,.35),rgba(228,185,78,.15));z-index:0;transition:width .6s ease}
+.enquete-barra>*{position:relative;z-index:1}
+.enquete-barra.minha{outline:1px solid var(--gold)}
+.enquete-rodape{margin:0;font-size:13px}
+
+/* ===== Ranking ===== */
+.ranking-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ranking-form input,.dle-campo input{flex:1;min-width:200px;padding:12px 16px;border-radius:12px;border:1px solid var(--vidro-borda);background:rgba(8,7,12,.7);color:#fff;font:inherit;font-size:16px}
+.ranking-form input:focus,.dle-campo input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ranking-aviso{min-height:1.4em;margin:10px 0 0;color:var(--gold-light)}
+.ranking-tabela-caixa{border-radius:var(--r-g);overflow-x:auto;padding:6px}
+.ranking-tabela{width:100%;border-collapse:collapse;font-size:15px}
+.ranking-tabela th{text-align:left;font-size:12px;letter-spacing:.04em;color:var(--silver);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--vidro-borda)}
+.ranking-tabela td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:#f3ead6}
+.ranking-tabela td a{color:#fff}
+.ranking-tabela .pos{width:48px;font-weight:700;color:var(--silver)}
+.ranking-tabela .num{font-variant-numeric:tabular-nums}
+.ranking-tabela tr.top1 .pos{color:#FFCF57}.ranking-tabela tr.top2 .pos{color:#d9dde6}.ranking-tabela tr.top3 .pos{color:#d58a4d}
+.ranking-tabela tr.meu td{background:rgba(228,185,78,.12)}
+.ranking-nota{font-size:13px;margin-top:12px;max-width:80ch}
+@media (max-width:700px){.so-largo{display:none}}
+
+/* ===== AQWdle ===== */
+.dle-grade{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.dle-painel,.dle-stats{padding:22px;border-radius:var(--r-g)}
+.dle-imagem{display:flex;justify-content:center;margin:0 0 16px;padding:14px;border-radius:14px;background:rgba(0,0,0,.35);overflow:hidden}
+.dle-imagem img{max-height:260px;max-width:100%;object-fit:contain;transition:filter .5s}
+.dle-dicas{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:dica}
+.dle-dicas li{counter-increment:dica;padding:10px 14px 10px 44px;position:relative;border-radius:12px;background:rgba(255,255,255,.05);color:#f3ead6;line-height:1.5}
+.dle-dicas li::before{content:counter(dica);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--gold-dark);color:#1a1208}
+.dle-dicas strong{color:var(--gold-light)}
+.dle-form{display:flex;gap:10px;flex-wrap:wrap}
+.dle-campo{position:relative;flex:1;min-width:200px;display:flex}
+.dle-sugestoes{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;list-style:none;margin:0;padding:6px;border-radius:12px;background:#15121c;border:1px solid var(--vidro-borda);box-shadow:0 14px 30px rgba(0,0,0,.6);max-height:280px;overflow:auto}
+.dle-sugestoes li{padding:9px 12px;border-radius:8px;cursor:pointer;color:#f3ead6}
+.dle-sugestoes li:hover,.dle-sugestoes li[aria-selected="true"]{background:rgba(228,185,78,.18)}
+.dle-status{min-height:1.4em;margin:10px 0 0;color:var(--silver)}
+.dle-palpites{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dle-palpites li{padding:9px 14px;border-radius:10px;font-weight:600}
+.dle-palpites li.errado{background:rgba(200,50,50,.18);color:#ffb4a8}
+.dle-palpites li.certo{background:rgba(70,190,110,.22);color:#a8f0c0}
+.dle-fim{margin-top:18px;padding-top:16px;border-top:1px solid var(--vidro-borda)}
+.dle-fim-titulo{font-family:'Eagle Lake',serif;font-size:22px;color:var(--gold-light);margin:0 0 12px}
+.dle-proximo{margin:12px 0 0;font-variant-numeric:tabular-nums}
+.dle-stats h3{margin:0 0 14px;color:var(--gold-light)}
+.dle-numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}
+.dle-numeros div{text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.05)}
+.dle-numeros dd{margin:0;font-size:24px;font-weight:700;color:#fff}
+.dle-numeros dt{font-size:12px;color:var(--silver);order:2}
+.dle-numeros div{display:flex;flex-direction:column-reverse}
+.dle-dist{list-style:none;margin:8px 0 16px;padding:0;display:flex;flex-direction:column;gap:5px}
+.dle-dist li{display:flex;align-items:center;gap:8px}
+.dle-dist li span{width:14px;color:var(--silver);font-size:13px}
+.dle-dist li strong{width:var(--pct);min-width:28px;padding:3px 8px;text-align:right;border-radius:6px;background:rgba(255,255,255,.12);font-size:13px}
+.dle-dist li.hoje strong{background:var(--gold-dark);color:#1a1208}
+.dle-fonte{font-size:12px;margin:0}
+@media (max-width:900px){.dle-grade{grid-template-columns:1fr}}
+.dle-imagem[hidden],.dle-fim[hidden],.dle-sugestoes[hidden]{display:none}
+.dle-fim .actions{justify-content:flex-start}
+@media (max-width:1560px) and (min-width:861px){.brand-bar nav a{padding:0 12px;letter-spacing:.02em}.brand-bar .wrap>.btn.primary{display:none}}

@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
+---
+<Base titulo="AQWdle: adivinhe a classe de AQW do dia" descricao="Jogo diário do AQWBRASIL: adivinhe a classe de AdventureQuest Worlds do dia em até 6 tentativas. A cada erro, uma dica nova. Compartilhe seu resultado." jogoAtivo="aqwdle" capa>
+  <TopoCena cena="/assets/cenarios/arcane" arte="/assets/necromancer-guard.webp" cor="#39D8FF">
+    <p class="capa-tags"><span class="pill pill-jogo">Jogo diário</span><span class="pill" data-dle-numero>AQWdle</span></p>
+    <h1>AQWdle</h1>
+    <p>Adivinhe a classe de AQWorlds do dia. Você tem 6 tentativas e ganha uma dica nova a cada erro. A classe muda à meia-noite.</p>
+  </TopoCena>
+
+  <div class="wrap">
+    <section class="secao dle" data-dle aria-labelledby="t-dle">
+      <h2 id="t-dle" class="sr-only">Desafio de hoje</h2>
+      <div class="dle-grade">
+        <div class="vidro dle-painel">
+          <div class="dle-imagem" data-dle-imagem hidden><img alt="Imagem da classe (dica)" referrerpolicy="no-referrer" /></div>
+          <ol class="dle-dicas" data-dle-dicas></ol>
+          <form class="dle-form" data-dle-form autocomplete="off">
+            <label class="sr-only" for="dle-palpite">Seu palpite</label>
+            <div class="dle-campo">
+              <input id="dle-palpite" type="text" placeholder="Digite o nome de uma classe" role="combobox" aria-expanded="false" aria-controls="dle-sugestoes" aria-autocomplete="list" disabled />
+              <ul id="dle-sugestoes" class="dle-sugestoes" role="listbox" hidden></ul>
+            </div>
+            <button class="btn primary" type="submit" disabled>Chutar</button>
+          </form>
+          <p class="dle-status" data-dle-status role="status">Carregando a classe de hoje…</p>
+          <ul class="dle-palpites" data-dle-palpites></ul>
+          <div class="dle-fim" data-dle-fim hidden>
+            <p class="dle-fim-titulo"></p>
+            <div class="actions"><button class="btn primary" type="button" data-dle-compartilhar>Compartilhar resultado</button><a class="btn" data-dle-wiki target="_blank" rel="noopener">Ver a classe na Wiki</a></div>
+            <p class="muted dle-proximo"></p>
+          </div>
+        </div>
+        <aside class="vidro dle-stats" aria-labelledby="t-stats">
+          <h3 id="t-stats">Suas estatísticas</h3>
+          <dl class="dle-numeros">
+            <div><dt>Jogos</dt><dd data-st="jogos">0</dd></div>
+            <div><dt>Vitórias</dt><dd data-st="pct">0%</dd></div>
+            <div><dt>Sequência</dt><dd data-st="seq">0</dd></div>
+            <div><dt>Melhor</dt><dd data-st="melhor">0</dd></div>
+          </dl>
+          <p class="rotulo">Acertos por tentativa</p>
+          <ol class="dle-dist" data-dle-dist></ol>
+          <p class="muted dle-fonte">Dados das classes: <a href="http://aqwwiki.wikidot.com/classes" rel="noopener" target="_blank">AQW Wiki</a> (CC BY-SA 3.0). Suas estatísticas ficam só neste navegador.</p>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var raiz = document.querySelector('[data-dle]');
+      var $ = function (s) { return raiz.querySelector(s); };
+      var MAX = 6, INICIO = Date.UTC(2026, 11, 10);
+      var input = $('#dle-palpite'), lista = $('#dle-sugestoes'), botao = $('[data-dle-form] button');
+      var status = $('[data-dle-status]');
+      var hojeSP = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+      var p = hojeSP.split('-').map(Number);
+      var numero = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - INICIO) / 86400000) + 1;
+      document.querySelector('[data-dle-numero]').textContent = 'Desafio #' + numero;
+      var classes = [], resposta = null, estado = null, nomes = [];
+
+      function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+      function ler(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+      function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      function mascarar(t) {
+        if (!t) return t;
+        resposta.nome.split(/[\s'’-]+/).filter(function (w) { return w.length >= 3; }).forEach(function (w) {
+          t = t.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '▒▒▒');
+        });
+        return t;
+      }
+      function dicas() {
+        var r = resposta, d = [];
+        var custo = [r.preco, r.tags && r.tags.length ? r.tags.join(', ') : null].filter(Boolean).join(' · ');
+        d.push({ t: 'Como se paga', v: custo || 'Sem preço listado na Wiki' });
+        if (r.local) d.push({ t: 'Onde consegue', v: mascarar(r.local) });
+        if (r.descricao) d.push({ t: 'Descrição', v: mascarar(r.descricao) });
+        if (r.imagem) d.push({ t: 'Imagem', img: 14 });
+        var letras = r.nome.replace(/[^A-Za-z0-9]/g, '').length;
+        d.push({ t: 'Nome', v: 'Começa com "' + r.nome[0].toUpperCase() + '", tem ' + letras + ' letras e ' + r.nome.split(/\s+/).length + (r.nome.split(/\s+/).length === 1 ? ' palavra' : ' palavras') });
+        if (r.imagem) d.push({ t: 'Imagem mais nítida', img: 4 });
+        return d;
+      }
+      function desenhar() {
+        var todas = dicas();
+        var abertas = estado.fim ? todas.length : Math.min(todas.length, estado.palpites.length + 1);
+        var ol = $('[data-dle-dicas]'); ol.replaceChildren();
+        var blur = null;
+        todas.slice(0, abertas).forEach(function (d) {
+          if (d.img) { blur = d.img; return; }
+          var li = document.createElement('li');
+          var b = document.createElement('strong'); b.textContent = d.t + ': ';
+          li.append(b, document.createTextNode(d.v)); ol.appendChild(li);
+        });
+        var caixa = $('[data-dle-imagem]');
+        if (blur !== null || (estado.fim && resposta.imagem)) {
+          caixa.hidden = false;
+          var img = caixa.querySelector('img');
+          if (img.getAttribute('src') !== resposta.imagem) { img.src = resposta.imagem; img.onerror = function () { caixa.hidden = true; }; }
+          img.style.filter = estado.fim ? 'none' : 'blur(' + blur + 'px) saturate(.7)';
+        } else caixa.hidden = true;
+        var ul = $('[data-dle-palpites]'); ul.replaceChildren();
+        estado.palpites.forEach(function (g) {
+          var li = document.createElement('li'); li.className = norm(g) === norm(resposta.nome) ? 'certo' : 'errado';
+          li.textContent = g; ul.appendChild(li);
+        });
+        var restam = MAX - estado.palpites.length;
+        if (estado.fim) {
+          input.disabled = botao.disabled = true;
+          status.textContent = '';
+          var fim = $('[data-dle-fim]'); fim.hidden = false;
+          fim.querySelector('.dle-fim-titulo').textContent = estado.venceu
+            ? 'Acertou em ' + estado.palpites.length + (estado.palpites.length === 1 ? ' tentativa' : ' tentativas') + '! A classe era ' + resposta.nome + '.'
+            : 'Não foi dessa vez. A classe era ' + resposta.nome + '.';
+          $('[data-dle-wiki]').href = 'http://aqwwiki.wikidot.com/' + resposta.slug;
+          relogio();
+        } else {
+          input.disabled = botao.disabled = false;
+          status.textContent = restam === MAX ? 'Você tem 6 tentativas.' : 'Restam ' + restam + (restam === 1 ? ' tentativa.' : ' tentativas.');
+        }
+        estatisticas();
+      }
+      function estatisticas() {
+        var s = ler('aqwdle:stats', { jogos: 0, vitorias: 0, seq: 0, melhor: 0, dist: [0, 0, 0, 0, 0, 0], ultimo: 0 });
+        raiz.querySelector('[data-st="jogos"]').textContent = s.jogos;
+        raiz.querySelector('[data-st="pct"]').textContent = (s.jogos ? Math.round(s.vitorias * 100 / s.jogos) : 0) + '%';
+        raiz.querySelector('[data-st="seq"]').textContent = s.seq;
+        raiz.querySelector('[data-st="melhor"]').textContent = s.melhor;
+        var max = Math.max.apply(null, s.dist.concat([1]));
+        var ol = $('[data-dle-dist]'); ol.replaceChildren();
+        s.dist.forEach(function (n, i) {
+          var li = document.createElement('li'); li.style.setProperty('--pct', Math.max(8, n * 100 / max) + '%');
+          if (estado && estado.fim && estado.venceu && estado.palpites.length === i + 1) li.className = 'hoje';
+          var a = document.createElement('span'); a.textContent = i + 1;
+          var b = document.createElement('strong'); b.textContent = n;
+          li.append(a, b); ol.appendChild(li);
+        });
+      }
+      function terminar(venceu) {
+        estado.fim = true; estado.venceu = venceu;
+        var s = ler('aqwdle:stats', { jogos: 0, vitorias: 0, seq: 0, melhor: 0, dist: [0, 0, 0, 0, 0, 0], ultimo: 0 });
+        s.jogos++;
+        if (venceu) { s.vitorias++; s.dist[estado.palpites.length - 1]++; s.seq = s.ultimo === numero - 1 ? s.seq + 1 : 1; s.melhor = Math.max(s.melhor, s.seq); }
+        else s.seq = 0;
+        s.ultimo = numero;
+        gravar('aqwdle:stats', s);
+      }
+      function chutar(nome) {
+        if (estado.fim) return;
+        var achado = nomes.find(function (n) { return norm(n) === norm(nome); });
+        if (!achado) { status.textContent = 'Escolha uma classe da lista de sugestões.'; return; }
+        if (estado.palpites.some(function (g) { return norm(g) === norm(achado); })) { status.textContent = 'Você já chutou essa.'; return; }
+        estado.palpites.push(achado);
+        var certo = norm(achado) === norm(resposta.nome);
+        if (certo || estado.palpites.length >= MAX) terminar(certo);
+        gravar('aqwdle:jogo', estado);
+        input.value = ''; fechar(); desenhar();
+        if (!estado.fim) input.focus();
+      }
+      // Sugestões
+      var ativa = -1;
+      function fechar() { lista.hidden = true; input.setAttribute('aria-expanded', 'false'); ativa = -1; }
+      function sugerir() {
+        var q = norm(input.value);
+        lista.replaceChildren();
+        if (!q) return fechar();
+        var achados = nomes.filter(function (n) { return norm(n).indexOf(q) !== -1 && !estado.palpites.includes(n); })
+          .sort(function (a, b) { return norm(a).indexOf(q) - norm(b).indexOf(q) || a.length - b.length; }).slice(0, 8);
+        if (!achados.length) return fechar();
+        achados.forEach(function (n, i) {
+          var li = document.createElement('li'); li.role = 'option'; li.id = 'dle-op-' + i; li.textContent = n;
+          li.addEventListener('mousedown', function (e) { e.preventDefault(); chutar(n); });
+          lista.appendChild(li);
+        });
+        lista.hidden = false; input.setAttribute('aria-expanded', 'true'); ativa = -1;
+      }
+      function marcar(i) {
+        var itens = lista.querySelectorAll('li'); if (!itens.length) return;
+        ativa = (i + itens.length) % itens.length;
+        itens.forEach(function (li, j) { li.setAttribute('aria-selected', j === ativa ? 'true' : 'false'); });
+        input.setAttribute('aria-activedescendant', itens[ativa].id);
+      }
+      input.addEventListener('input', sugerir);
+      input.addEventListener('blur', function () { setTimeout(fechar, 100); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); marcar(ativa + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(ativa - 1); }
+        else if (e.key === 'Escape') fechar();
+      });
+      $('[data-dle-form]').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var itens = lista.querySelectorAll('li');
+        if (ativa >= 0 && itens[ativa]) return chutar(itens[ativa].textContent);
+        if (!lista.hidden && itens.length === 1) return chutar(itens[0].textContent);
+        chutar(input.value);
+      });
+      $('[data-dle-compartilhar]').addEventListener('click', function () {
+        var quadros = estado.palpites.map(function (g) { return norm(g) === norm(resposta.nome) ? '🟩' : '🟥'; }).join('');
+        var txt = 'AQWdle #' + numero + ' ' + (estado.venceu ? estado.palpites.length : 'X') + '/6\n' + quadros + '\nhttps://aqwbrasil.com.br/aqwdle/';
+        var b = this;
+        if (navigator.share) navigator.share({ text: txt }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Copiado!'; setTimeout(function () { b.textContent = 'Compartilhar resultado'; }, 2000); });
+      });
+      function relogio() {
+        var el = $('.dle-proximo');
+        function tick() {
+          var agora = new Date();
+          var sp = new Date(agora.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+          var falta = (24 * 3600) - (sp.getHours() * 3600 + sp.getMinutes() * 60 + sp.getSeconds());
+          var h = Math.floor(falta / 3600), m = Math.floor(falta % 3600 / 60), s = falta % 60;
+          el.textContent = 'Próxima classe em ' + h + 'h ' + String(m).padStart(2, '0') + 'min ' + String(s).padStart(2, '0') + 's';
+          if (falta <= 1) setTimeout(function () { location.reload(); }, 1500);
+        }
+        tick(); clearInterval(relogio.t); relogio.t = setInterval(tick, 1000);
+      }
+      fetch('/dados/aqwdle.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        classes = d.classes || [];
+        if (!classes.length) throw 0;
+        resposta = classes[((numero - 1) % classes.length + classes.length) % classes.length];
+        nomes = Array.from(new Set(classes.map(function (c) { return c.nome; }))).sort();
+        estado = ler('aqwdle:jogo', null);
+        if (!estado || estado.dia !== numero) estado = { dia: numero, palpites: [], fim: false, venceu: false };
+        desenhar();
+      }).catch(function () { status.textContent = 'O desafio de hoje não carregou. Tente recarregar a página.'; });
+    })();
+  </script>
+</Base>
