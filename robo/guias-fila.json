@@ -1,243 +1,5 @@
 [
  {
-  "id": "como-criar-conta-aqw",
-  "tema": "Como criar uma conta no AQWorlds",
-  "categoria": "iniciantes",
-  "tipo": "geral",
-  "slugs": [
-   "account",
-   "adventurequest-worlds"
-  ],
-  "consultas": [
-   "create account"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "como-upar-rapido-gold-xp",
-  "tema": "Como conseguir Gold e XP rápido no AQW",
-  "categoria": "farm",
-  "tipo": "geral",
-  "slugs": [
-   "gold",
-   "experience"
-  ],
-  "consultas": [
-   "gold farming",
-   "experience"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "gold-adventurecoins-upgrade",
-  "tema": "Gold, AdventureCoins e Upgrade (Membership): para que serve cada um",
-  "categoria": "iniciantes",
-  "tipo": "geral",
-  "slugs": [
-   "adventure-coins",
-   "membership",
-   "gold"
-  ],
-  "consultas": [
-   "adventurecoins",
-   "membership"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "como-conseguir-acs-gratis",
-  "tema": "Como conseguir ACs grátis no AQW",
-  "categoria": "farm",
-  "tipo": "geral",
-  "slugs": [
-   "free-adventure-coins",
-   "adventure-coins"
-  ],
-  "consultas": [
-   "free adventurecoins",
-   "free ac"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "enhancements-stats-atributos",
-  "tema": "Enhancements, stats e atributos: como funcionam",
-  "categoria": "iniciantes",
-  "tipo": "geral",
-  "slugs": [
-   "enhancements",
-   "stats"
-  ],
-  "consultas": [
-   "enhancements",
-   "stats"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "comandos-do-chat-e-emotes",
-  "tema": "Comandos do chat e emotes do AQW",
-  "categoria": "dicas",
-  "tipo": "geral",
-  "slugs": [
-   "chat-commands",
-   "emotes"
-  ],
-  "consultas": [
-   "chat commands",
-   "emotes"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "raridade-dos-itens",
-  "tema": "Raridade dos itens no AQW: Common, Rare, Legendary e mais",
-  "categoria": "iniciantes",
-  "tipo": "geral",
-  "slugs": [
-   "rarity",
-   "rare-items"
-  ],
-  "consultas": [
-   "rarity"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "badges-e-achievements",
-  "tema": "Badges e achievements do AQW: como funcionam",
-  "categoria": "conquistas",
-  "tipo": "geral",
-  "slugs": [
-   "badges",
-   "character-page-badges"
-  ],
-  "consultas": [
-   "badges",
-   "character page"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "undead-legion-dage",
-  "tema": "Undead Legion: como entrar na Legion do Dage the Evil",
-  "categoria": "missoes",
-  "tipo": "geral",
-  "slugs": [
-   "undead-legion",
-   "legion"
-  ],
-  "consultas": [
-   "undead legion",
-   "dage the evil"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "nation-tercessuinotlim",
-  "tema": "Nation e Tercessuinotlim: guia da facção do Nulgath",
-  "categoria": "missoes",
-  "tipo": "geral",
-  "slugs": [
-   "tercessuinotlim",
-   "nation"
-  ],
-  "consultas": [
-   "tercessuinotlim",
-   "nulgath nation"
-  ],
-  "prioridade": 1
- },
- {
-  "id": "combate-no-aqw",
-  "tema": "Combate no AQW: como funcionam ataques, skills e status",
-  "categoria": "iniciantes",
-  "tipo": "geral",
-  "slugs": [
-   "combat",
-   "skills"
-  ],
-  "consultas": [
-   "combat"
-  ],
-  "prioridade": 2
- },
- {
-  "id": "explorando-o-mundo-de-lore",
-  "tema": "Explorando o mundo de Lore: mapas e como viajar",
-  "categoria": "iniciantes",
-  "tipo": "geral",
-  "slugs": [
-   "lore",
-   "locations",
-   "world-map"
-  ],
-  "consultas": [
-   "world map",
-   "locations"
-  ],
-  "prioridade": 2
- },
- {
-  "id": "como-jogar-aqw-no-celular",
-  "tema": "Como jogar AQWorlds no celular ou tablet",
-  "categoria": "dicas",
-  "tipo": "geral",
-  "slugs": [
-   "aqw-mobile",
-   "mobile"
-  ],
-  "consultas": [
-   "mobile",
-   "launcher"
-  ],
-  "prioridade": 2
- },
- {
-  "id": "como-reduzir-o-lag",
-  "tema": "Como reduzir o lag no AQW",
-  "categoria": "dicas",
-  "tipo": "geral",
-  "slugs": [
-   "game-options",
-   "lag"
-  ],
-  "consultas": [
-   "lag",
-   "quality settings"
-  ],
-  "prioridade": 2
- },
- {
-  "id": "reputacao-com-collector",
-  "tema": "Como subir reputação mais rápido (Collector e outras dicas)",
-  "categoria": "farm",
-  "tipo": "geral",
-  "slugs": [
-   "reputation",
-   "factions"
-  ],
-  "consultas": [
-   "reputation",
-   "faction"
-  ],
-  "prioridade": 2
- },
- {
-  "id": "guia-de-pvp",
-  "tema": "Guia de PvP do AQW: arenas, regras e recompensas",
-  "categoria": "dicas",
-  "tipo": "geral",
-  "slugs": [
-   "pvp",
-   "bludrut-brawl"
-  ],
-  "consultas": [
-   "pvp"
-  ],
-  "prioridade": 2
- },
- {
   "id": "classe-healer",
   "tema": "Healer",
   "categoria": "classes",
@@ -249,7 +11,7 @@
   "consultas": [
    "Healer class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-mage",
@@ -263,7 +25,7 @@
   "consultas": [
    "Mage class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-rogue",
@@ -277,7 +39,7 @@
   "consultas": [
    "Rogue class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-warrior",
@@ -291,7 +53,7 @@
   "consultas": [
    "Warrior class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-archpaladin",
@@ -305,7 +67,7 @@
   "consultas": [
    "ArchPaladin class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-blaze-binder",
@@ -319,7 +81,7 @@
   "consultas": [
    "Blaze Binder class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-chrono-assassin",
@@ -333,7 +95,7 @@
   "consultas": [
    "Chrono Assassin class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-doomknight",
@@ -347,7 +109,7 @@
   "consultas": [
    "DoomKnight class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-dragonslayer-general",
@@ -361,7 +123,7 @@
   "consultas": [
    "Dragonslayer General class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-dragon-of-time",
@@ -375,7 +137,7 @@
   "consultas": [
    "Dragon of Time class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-frost-spiritreaver",
@@ -389,7 +151,7 @@
   "consultas": [
    "Frost SpiritReaver class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-lightcaster",
@@ -403,7 +165,7 @@
   "consultas": [
    "LightCaster class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-lord-of-order",
@@ -417,7 +179,7 @@
   "consultas": [
    "Lord of Order class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-paladin",
@@ -431,7 +193,7 @@
   "consultas": [
    "Paladin class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-stonecrusher",
@@ -445,7 +207,7 @@
   "consultas": [
    "StoneCrusher class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-void-highlord",
@@ -459,7 +221,7 @@
   "consultas": [
    "Void Highlord class"
   ],
-  "prioridade": 2
+  "prioridade": 1
  },
  {
   "id": "classe-yami-no-ronin",
@@ -473,146 +235,846 @@
   "consultas": [
    "Yami no Ronin class"
   ],
+  "prioridade": 1
+ },
+ {
+  "id": "saga-prologue",
+  "tema": "Chaos Saga: Prologue",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "prologue",
+   "prologue-location",
+   "prologue-saga"
+  ],
+  "consultas": [
+   "Prologue"
+  ],
   "prioridade": 2
  },
  {
-  "id": "icones-da-interface",
-  "tema": "Ícones da interface do AQW explicados",
-  "categoria": "iniciantes",
-  "tipo": "geral",
+  "id": "saga-swordhaven",
+  "tema": "Chaos Saga: SwordHaven",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "interface",
-   "user-interface"
+   "swordhaven",
+   "swordhaven-location",
+   "swordhaven-saga"
   ],
   "consultas": [
-   "interface"
+   "SwordHaven"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "moglins",
-  "tema": "Moglins: quem são e onde aparecem no AQW",
-  "categoria": "iniciantes",
-  "tipo": "geral",
+  "id": "saga-shadowfall-e-skullhome",
+  "tema": "Chaos Saga: ShadowFall e SkullHome",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "moglin"
+   "shadowfall",
+   "shadowfall-location",
+   "shadowfall-saga"
   ],
   "consultas": [
-   "moglin"
+   "ShadowFall e SkullHome"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "como-linkar-contas-artix",
-  "tema": "Como linkar suas contas da Artix Entertainment",
-  "categoria": "dicas",
-  "tipo": "geral",
+  "id": "saga-chiral-valley",
+  "tema": "Chaos Saga: Chiral Valley",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "artix-entertainment-account",
-   "account-linking"
+   "chiral-valley",
+   "chiral-valley-location",
+   "chiral-valley-saga"
   ],
   "consultas": [
-   "account link",
-   "artix account"
+   "Chiral Valley"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "mapa-travado-em-100",
-  "tema": "Mapa travado em 100%: como resolver",
-  "categoria": "dicas",
-  "tipo": "geral",
+  "id": "saga-dwarfhold",
+  "tema": "Chaos Saga: DwarfHold",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "frequently-asked-questions",
-   "faq"
+   "dwarfhold",
+   "dwarfhold-location",
+   "dwarfhold-saga"
   ],
   "consultas": [
-   "loading 100",
-   "map loading"
+   "DwarfHold"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "como-pegar-friend-gem",
-  "tema": "Como conseguir Friend Gem",
-  "categoria": "farm",
-  "tipo": "geral",
+  "id": "saga-akiba",
+  "tema": "Chaos Saga: Akiba",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "friend-gem"
+   "akiba",
+   "akiba-location",
+   "akiba-saga"
   ],
   "consultas": [
-   "friend gem"
+   "Akiba"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "como-pegar-power-gem",
-  "tema": "Como conseguir Power Gem",
-  "categoria": "farm",
-  "tipo": "geral",
+  "id": "saga-darkovia",
+  "tema": "Chaos Saga: Darkovia",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "power-gem"
+   "darkovia",
+   "darkovia-location",
+   "darkovia-saga"
   ],
   "consultas": [
-   "power gem"
+   "Darkovia"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "mercenary-gnome-pet-gratis",
-  "tema": "Como pegar o Mercenary Gnome (pet grátis)",
-  "categoria": "farm",
-  "tipo": "geral",
+  "id": "saga-mythsong",
+  "tema": "Chaos Saga: Mythsong",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "mercenary-gnome"
+   "mythsong",
+   "mythsong-location",
+   "mythsong-saga"
   ],
   "consultas": [
-   "mercenary gnome"
+   "Mythsong"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "servidores-com-chat",
-  "tema": "Servidores do AQW: chat livre, Safe Chat e Legend",
-  "categoria": "dicas",
-  "tipo": "geral",
+  "id": "saga-arcangrove",
+  "tema": "Chaos Saga: Arcangrove",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "servers"
+   "arcangrove",
+   "arcangrove-location",
+   "arcangrove-saga"
   ],
   "consultas": [
-   "servers",
-   "safe chat"
+   "Arcangrove"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "dano-das-armas",
-  "tema": "Dano das armas no AQW: tipos, ranges e como calcular",
-  "categoria": "iniciantes",
-  "tipo": "geral",
+  "id": "saga-sandsea",
+  "tema": "Chaos Saga: Sandsea",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "weapons",
-   "damage"
+   "sandsea",
+   "sandsea-location",
+   "sandsea-saga"
   ],
   "consultas": [
-   "weapon damage"
+   "Sandsea"
   ],
-  "prioridade": 3
+  "prioridade": 2
  },
  {
-  "id": "como-comprar-acs-e-upgrade",
-  "tema": "Como comprar ACs e Upgrade (Legend) com segurança",
-  "categoria": "iniciantes",
-  "tipo": "geral",
+  "id": "saga-bloodtusk-ravine-horc",
+  "tema": "Chaos Saga: Bloodtusk Ravine (Horc)",
+  "categoria": "missoes",
+  "tipo": "saga",
   "slugs": [
-   "adventure-coins",
-   "membership"
+   "bloodtusk-ravine",
+   "bloodtusk-ravine-location",
+   "bloodtusk-ravine-saga"
   ],
   "consultas": [
-   "buy adventurecoins",
-   "upgrade"
+   "Bloodtusk Ravine (Horc)"
   ],
-  "prioridade": 3
+  "prioridade": 2
+ },
+ {
+  "id": "saga-bloodtusk-ravine-troll",
+  "tema": "Chaos Saga: Bloodtusk Ravine (Troll)",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "bloodtusk-ravine",
+   "bloodtusk-ravine-location",
+   "bloodtusk-ravine-saga"
+  ],
+  "consultas": [
+   "Bloodtusk Ravine (Troll)"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-the-span",
+  "tema": "Chaos Saga: The Span",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "the-span",
+   "the-span-location",
+   "the-span-saga"
+  ],
+  "consultas": [
+   "The Span"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-thunderforge",
+  "tema": "Chaos Saga: ThunderForge",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "thunderforge",
+   "thunderforge-location",
+   "thunderforge-saga"
+  ],
+  "consultas": [
+   "ThunderForge"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-mirror-realm",
+  "tema": "Chaos Saga: Mirror Realm",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "mirror-realm",
+   "mirror-realm-location",
+   "mirror-realm-saga"
+  ],
+  "consultas": [
+   "Mirror Realm"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-swordhaven-chaos",
+  "tema": "Chaos Saga: SwordHaven Chaos",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "swordhaven-chaos",
+   "swordhaven-chaos-location",
+   "swordhaven-chaos-saga"
+  ],
+  "consultas": [
+   "SwordHaven Chaos"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-mount-doomskull",
+  "tema": "Chaos Saga: Mount DoomSkull",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "mount-doomskull",
+   "mount-doomskull-location",
+   "mount-doomskull-saga"
+  ],
+  "consultas": [
+   "Mount DoomSkull"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-summon-drakath",
+  "tema": "Chaos Saga: Summon (Drakath)",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "summon",
+   "summon-location",
+   "summon-saga"
+  ],
+  "consultas": [
+   "Summon (Drakath)"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-embersea-isle",
+  "tema": "Queen of Monsters: Embersea Isle",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "embersea-isle",
+   "embersea-isle-location",
+   "embersea-isle-saga"
+  ],
+  "consultas": [
+   "Embersea Isle"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-brightoak",
+  "tema": "Queen of Monsters: Brightoak",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "brightoak",
+   "brightoak-location",
+   "brightoak-saga"
+  ],
+  "consultas": [
+   "Brightoak"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-northlands",
+  "tema": "Saga de Northlands",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "northlands",
+   "northlands-location",
+   "northlands-saga"
+  ],
+  "consultas": [
+   "Saga de Northlands"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-doomwood",
+  "tema": "Saga de Doomwood",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "doomwood",
+   "doomwood-location",
+   "doomwood-saga"
+  ],
+  "consultas": [
+   "Saga de Doomwood"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-skyguard",
+  "tema": "Saga de Skyguard",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "skyguard",
+   "skyguard-location",
+   "skyguard-saga"
+  ],
+  "consultas": [
+   "Saga de Skyguard"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-skullpunch",
+  "tema": "Saga de Skullpunch",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "skullpunch",
+   "skullpunch-location",
+   "skullpunch-saga"
+  ],
+  "consultas": [
+   "Saga de Skullpunch"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-dage-fotia",
+  "tema": "Saga do Dage (Fotia)",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "fotia",
+   "fotia-location",
+   "fotia-saga"
+  ],
+  "consultas": [
+   "Saga do Dage (Fotia)"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-ravenloss",
+  "tema": "Saga de Ravenloss",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "ravenloss",
+   "ravenloss-location",
+   "ravenloss-saga"
+  ],
+  "consultas": [
+   "Saga de Ravenloss"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-j6",
+  "tema": "Saga do J6",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "j6",
+   "j6-location",
+   "j6-saga"
+  ],
+  "consultas": [
+   "Saga do J6"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-etherstorm",
+  "tema": "Saga de Etherstorm",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "etherstorm",
+   "etherstorm-location",
+   "etherstorm-saga"
+  ],
+  "consultas": [
+   "Saga de Etherstorm"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-battleunder",
+  "tema": "Saga de Battleunder",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "battleunder",
+   "battleunder-location",
+   "battleunder-saga"
+  ],
+  "consultas": [
+   "Saga de Battleunder"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-karoks-invasion",
+  "tema": "Karok's Invasion",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "karok",
+   "karok-location",
+   "karok-saga"
+  ],
+  "consultas": [
+   "Karok's Invasion"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-bacon-cat-lair",
+  "tema": "Bacon Cat Lair",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "bacon-cat",
+   "bacon-cat-location",
+   "bacon-cat-saga"
+  ],
+  "consultas": [
+   "Bacon Cat Lair"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-arias-pet-shop",
+  "tema": "Aria's Pet Shop",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "arias-pet-shop",
+   "arias-pet-shop-location",
+   "arias-pet-shop-saga"
+  ],
+  "consultas": [
+   "Aria's Pet Shop"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-willow-creek",
+  "tema": "Willow Creek",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "willow-creek",
+   "willow-creek-location",
+   "willow-creek-saga"
+  ],
+  "consultas": [
+   "Willow Creek"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-noobshire",
+  "tema": "Noobshire",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "noobshire",
+   "noobshire-location",
+   "noobshire-saga"
+  ],
+  "consultas": [
+   "Noobshire"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-greenguard",
+  "tema": "Greenguard",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "greenguard",
+   "greenguard-location",
+   "greenguard-saga"
+  ],
+  "consultas": [
+   "Greenguard"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "saga-neverglades",
+  "tema": "Neverglades",
+  "categoria": "missoes",
+  "tipo": "saga",
+  "slugs": [
+   "neverglades",
+   "neverglades-location",
+   "neverglades-saga"
+  ],
+  "consultas": [
+   "Neverglades"
+  ],
+  "prioridade": 2
+ },
+ {
+  "id": "badges-fundador-e-beta",
+  "tema": "Badges de fundador e beta",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "founder-badge",
+   "beta-character-badge",
+   "beta-tester-badge"
+  ],
+  "consultas": [
+   "Founder badge",
+   "Beta Character badge",
+   "Beta-Tester badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "Founder",
+   "Beta Character",
+   "Beta-Tester"
+  ]
+ },
+ {
+  "id": "badges-upholder-member-e-vip",
+  "tema": "Badges de Upholder, Member e VIP",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "1st-upholder-badge",
+   "2nd-upholder-badge",
+   "3rd-upholder-badge",
+   "4th-upholder-badge",
+   "5th-upholder-badge",
+   "6th-upholder-badge"
+  ],
+  "consultas": [
+   "1st Upholder badge",
+   "2nd Upholder badge",
+   "3rd Upholder badge",
+   "4th Upholder badge",
+   "5th Upholder badge",
+   "6th Upholder badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "1st Upholder",
+   "2nd Upholder",
+   "3rd Upholder",
+   "4th Upholder",
+   "5th Upholder",
+   "6th Upholder",
+   "7th Upholder",
+   "8th Upholder",
+   "Member",
+   "VIP"
+  ]
+ },
+ {
+  "id": "badges-classes-chronomancer",
+  "tema": "Badges das classes Chronomancer",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "chaos-shaper-badge",
+   "chronomancer-badge",
+   "chronocorruptor-badge",
+   "timekiller-badge",
+   "chrono-commander-badge",
+   "timedragon-warrior-badge"
+  ],
+  "consultas": [
+   "Chaos Shaper badge",
+   "Chronomancer badge",
+   "ChronoCorruptor badge",
+   "TimeKiller badge",
+   "Chrono Commander badge",
+   "TimeDragon Warrior badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "Chaos Shaper",
+   "Chronomancer",
+   "ChronoCorruptor",
+   "TimeKiller",
+   "Chrono Commander",
+   "TimeDragon Warrior",
+   "TimeDragon Plus"
+  ]
+ },
+ {
+  "id": "badges-camisetas-e-canecas-heromart",
+  "tema": "Badges de camisetas e canecas (HeroMart)",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "ebilcorp-mug-badge",
+   "star-captain-t-shirt-badge",
+   "not-a-mod-shirt-badge",
+   "legion-t-shirt-badge",
+   "paladin-t-shirt-badge",
+   "artix-logo-t-shirt-badge"
+  ],
+  "consultas": [
+   "EbilCorp Mug badge",
+   "Star Captain T-Shirt badge",
+   "Not A Mod Shirt badge",
+   "Legion T-Shirt badge",
+   "Paladin T-Shirt badge",
+   "Artix Logo T-shirt badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "EbilCorp Mug",
+   "Star Captain T-Shirt",
+   "Not A Mod Shirt",
+   "Legion T-Shirt",
+   "Paladin T-Shirt",
+   "Artix Logo T-shirt",
+   "AE Mug",
+   "Double Coffee Mugs",
+   "Panda Hoodie",
+   "Spiderman Shirt",
+   "Marvel IronMan",
+   "Caffeinated",
+   "Li'l Urkor",
+   "Dragons are Awesome"
+  ]
+ },
+ {
+  "id": "badges-pacotes-calendarios-e-cartas",
+  "tema": "Badges de pacotes, calendários e cartas",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "2016-calendar-badge",
+   "chaos-pack-badge",
+   "doom-pack-badge",
+   "critical-hits-vol-1-badge",
+   "battlegems-artist-badge",
+   "battle-gems-badge"
+  ],
+  "consultas": [
+   "2016 Calendar badge",
+   "Chaos Pack badge",
+   "Doom Pack badge",
+   "Critical Hits Vol. 1 badge",
+   "BattleGems Artist badge",
+   "Battle Gems badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "2016 Calendar",
+   "Chaos Pack",
+   "Doom Pack",
+   "Critical Hits Vol. 1",
+   "BattleGems Artist",
+   "Battle Gems",
+   "CardClasher",
+   "Golden Gladiator",
+   "Silver Duelist"
+  ]
+ },
+ {
+  "id": "badges-classes-e-sets-especiais",
+  "tema": "Badges de classes e sets especiais",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "doomknight-overlord-badge",
+   "paladin-highlord-badge",
+   "legion-paladin-badge",
+   "light-caster-badge",
+   "glacial-warlord-badge",
+   "shadowspawn-warrior-badge"
+  ],
+  "consultas": [
+   "DoomKnight Overlord badge",
+   "Paladin HighLord badge",
+   "Legion Paladin badge",
+   "Light Caster badge",
+   "Glacial Warlord badge",
+   "ShadowSpawn Warrior badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "DoomKnight Overlord",
+   "Paladin HighLord",
+   "Legion Paladin",
+   "Light Caster",
+   "Glacial Warlord",
+   "ShadowSpawn Warrior",
+   "Shadow Wraith",
+   "Sepulchure's Shadow",
+   "Dark Empress",
+   "Shadowfire Emperor",
+   "Shadowfire Emissary",
+   "Shadow Sorcerer",
+   "Blood Shadowcaster",
+   "Shadow Commander",
+   "Bitterfrost Dragon"
+  ]
+ },
+ {
+  "id": "badges-secretos-e-de-exploracao",
+  "tema": "Badges secretos e de exploração",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "confused-badge",
+   "are-you-yeti-badge",
+   "mehehehe-badge",
+   "haunted-badge",
+   "holy-chickencow-badge",
+   "something-about-a-dragon-badge"
+  ],
+  "consultas": [
+   "Confused! badge",
+   "Are You YETI? badge",
+   "Mehehehe! badge",
+   "Haunted badge",
+   "Holy ChickenCow badge",
+   "Something About a Dragon? badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "Confused!",
+   "Are You YETI?",
+   "Mehehehe!",
+   "Haunted",
+   "Holy ChickenCow",
+   "Something About a Dragon?",
+   "Dragon's Secret",
+   "Big in Japan",
+   "Magic Bacon Ride",
+   "The Big Ten"
+  ]
+ },
+ {
+  "id": "badges-herois-e-eventos-classicos",
+  "tema": "Badges de heróis e eventos clássicos",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "dragon-hero-badge",
+   "axe-master-badge",
+   "ultimate-dragon-slayer-badge",
+   "chaos-twins-badge",
+   "chaos-sentry-badge",
+   "chaos-escherion-badge"
+  ],
+  "consultas": [
+   "Dragon Hero badge",
+   "Axe Master badge",
+   "Ultimate Dragon Slayer badge",
+   "Chaos Twins badge",
+   "Chaos Sentry badge",
+   "Chaos Escherion badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "Dragon Hero",
+   "Axe Master",
+   "Ultimate Dragon Slayer",
+   "Chaos Twins",
+   "Chaos Sentry",
+   "Chaos Escherion",
+   "Drakath Supporter",
+   "Shadowscythe Supporter",
+   "Cyber Hunter",
+   "Bounty Hunter",
+   "Heroic",
+   "Kanataka",
+   "Golden Fury",
+   "Solid Gold",
+   "Solid Jade"
+  ]
+ },
+ {
+  "id": "badges-artistas-e-escritores-de-lore",
+  "tema": "Badges de artistas e escritores de Lore",
+  "categoria": "conquistas",
+  "tipo": "badges",
+  "slugs": [
+   "dedicated-artist-badge",
+   "scribe-of-lore-badge",
+   "artist-of-lore-badge"
+  ],
+  "consultas": [
+   "Dedicated Artist badge",
+   "Scribe of Lore badge",
+   "Artist of Lore badge"
+  ],
+  "prioridade": 2,
+  "badges": [
+   "Dedicated Artist",
+   "Scribe of Lore",
+   "Artist of Lore"
+  ]
  },
  {
   "id": "classe-acolyte",
@@ -1239,873 +1701,6 @@
    "DeathKnight class"
   ],
   "prioridade": 3
- },
- {
-  "id": "saga-prologue",
-  "tema": "Chaos Saga: Prologue",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "prologue",
-   "prologue-location",
-   "prologue-saga"
-  ],
-  "consultas": [
-   "Prologue"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-swordhaven",
-  "tema": "Chaos Saga: SwordHaven",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "swordhaven",
-   "swordhaven-location",
-   "swordhaven-saga"
-  ],
-  "consultas": [
-   "SwordHaven"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-shadowfall-e-skullhome",
-  "tema": "Chaos Saga: ShadowFall e SkullHome",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "shadowfall",
-   "shadowfall-location",
-   "shadowfall-saga"
-  ],
-  "consultas": [
-   "ShadowFall e SkullHome"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-chiral-valley",
-  "tema": "Chaos Saga: Chiral Valley",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "chiral-valley",
-   "chiral-valley-location",
-   "chiral-valley-saga"
-  ],
-  "consultas": [
-   "Chiral Valley"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-dwarfhold",
-  "tema": "Chaos Saga: DwarfHold",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "dwarfhold",
-   "dwarfhold-location",
-   "dwarfhold-saga"
-  ],
-  "consultas": [
-   "DwarfHold"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-akiba",
-  "tema": "Chaos Saga: Akiba",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "akiba",
-   "akiba-location",
-   "akiba-saga"
-  ],
-  "consultas": [
-   "Akiba"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-darkovia",
-  "tema": "Chaos Saga: Darkovia",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "darkovia",
-   "darkovia-location",
-   "darkovia-saga"
-  ],
-  "consultas": [
-   "Darkovia"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-mythsong",
-  "tema": "Chaos Saga: Mythsong",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "mythsong",
-   "mythsong-location",
-   "mythsong-saga"
-  ],
-  "consultas": [
-   "Mythsong"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-arcangrove",
-  "tema": "Chaos Saga: Arcangrove",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "arcangrove",
-   "arcangrove-location",
-   "arcangrove-saga"
-  ],
-  "consultas": [
-   "Arcangrove"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-sandsea",
-  "tema": "Chaos Saga: Sandsea",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "sandsea",
-   "sandsea-location",
-   "sandsea-saga"
-  ],
-  "consultas": [
-   "Sandsea"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-bloodtusk-ravine-horc",
-  "tema": "Chaos Saga: Bloodtusk Ravine (Horc)",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "bloodtusk-ravine",
-   "bloodtusk-ravine-location",
-   "bloodtusk-ravine-saga"
-  ],
-  "consultas": [
-   "Bloodtusk Ravine (Horc)"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-bloodtusk-ravine-troll",
-  "tema": "Chaos Saga: Bloodtusk Ravine (Troll)",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "bloodtusk-ravine",
-   "bloodtusk-ravine-location",
-   "bloodtusk-ravine-saga"
-  ],
-  "consultas": [
-   "Bloodtusk Ravine (Troll)"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-the-span",
-  "tema": "Chaos Saga: The Span",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "the-span",
-   "the-span-location",
-   "the-span-saga"
-  ],
-  "consultas": [
-   "The Span"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-thunderforge",
-  "tema": "Chaos Saga: ThunderForge",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "thunderforge",
-   "thunderforge-location",
-   "thunderforge-saga"
-  ],
-  "consultas": [
-   "ThunderForge"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-mirror-realm",
-  "tema": "Chaos Saga: Mirror Realm",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "mirror-realm",
-   "mirror-realm-location",
-   "mirror-realm-saga"
-  ],
-  "consultas": [
-   "Mirror Realm"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-swordhaven-chaos",
-  "tema": "Chaos Saga: SwordHaven Chaos",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "swordhaven-chaos",
-   "swordhaven-chaos-location",
-   "swordhaven-chaos-saga"
-  ],
-  "consultas": [
-   "SwordHaven Chaos"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-mount-doomskull",
-  "tema": "Chaos Saga: Mount DoomSkull",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "mount-doomskull",
-   "mount-doomskull-location",
-   "mount-doomskull-saga"
-  ],
-  "consultas": [
-   "Mount DoomSkull"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-summon-drakath",
-  "tema": "Chaos Saga: Summon (Drakath)",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "summon",
-   "summon-location",
-   "summon-saga"
-  ],
-  "consultas": [
-   "Summon (Drakath)"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-embersea-isle",
-  "tema": "Queen of Monsters: Embersea Isle",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "embersea-isle",
-   "embersea-isle-location",
-   "embersea-isle-saga"
-  ],
-  "consultas": [
-   "Embersea Isle"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-brightoak",
-  "tema": "Queen of Monsters: Brightoak",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "brightoak",
-   "brightoak-location",
-   "brightoak-saga"
-  ],
-  "consultas": [
-   "Brightoak"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-northlands",
-  "tema": "Saga de Northlands",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "northlands",
-   "northlands-location",
-   "northlands-saga"
-  ],
-  "consultas": [
-   "Saga de Northlands"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-doomwood",
-  "tema": "Saga de Doomwood",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "doomwood",
-   "doomwood-location",
-   "doomwood-saga"
-  ],
-  "consultas": [
-   "Saga de Doomwood"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-skyguard",
-  "tema": "Saga de Skyguard",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "skyguard",
-   "skyguard-location",
-   "skyguard-saga"
-  ],
-  "consultas": [
-   "Saga de Skyguard"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-skullpunch",
-  "tema": "Saga de Skullpunch",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "skullpunch",
-   "skullpunch-location",
-   "skullpunch-saga"
-  ],
-  "consultas": [
-   "Saga de Skullpunch"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-dage-fotia",
-  "tema": "Saga do Dage (Fotia)",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "fotia",
-   "fotia-location",
-   "fotia-saga"
-  ],
-  "consultas": [
-   "Saga do Dage (Fotia)"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-ravenloss",
-  "tema": "Saga de Ravenloss",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "ravenloss",
-   "ravenloss-location",
-   "ravenloss-saga"
-  ],
-  "consultas": [
-   "Saga de Ravenloss"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-j6",
-  "tema": "Saga do J6",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "j6",
-   "j6-location",
-   "j6-saga"
-  ],
-  "consultas": [
-   "Saga do J6"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-etherstorm",
-  "tema": "Saga de Etherstorm",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "etherstorm",
-   "etherstorm-location",
-   "etherstorm-saga"
-  ],
-  "consultas": [
-   "Saga de Etherstorm"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-battleunder",
-  "tema": "Saga de Battleunder",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "battleunder",
-   "battleunder-location",
-   "battleunder-saga"
-  ],
-  "consultas": [
-   "Saga de Battleunder"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-karoks-invasion",
-  "tema": "Karok's Invasion",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "karok",
-   "karok-location",
-   "karok-saga"
-  ],
-  "consultas": [
-   "Karok's Invasion"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-bacon-cat-lair",
-  "tema": "Bacon Cat Lair",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "bacon-cat",
-   "bacon-cat-location",
-   "bacon-cat-saga"
-  ],
-  "consultas": [
-   "Bacon Cat Lair"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-arias-pet-shop",
-  "tema": "Aria's Pet Shop",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "arias-pet-shop",
-   "arias-pet-shop-location",
-   "arias-pet-shop-saga"
-  ],
-  "consultas": [
-   "Aria's Pet Shop"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-willow-creek",
-  "tema": "Willow Creek",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "willow-creek",
-   "willow-creek-location",
-   "willow-creek-saga"
-  ],
-  "consultas": [
-   "Willow Creek"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-noobshire",
-  "tema": "Noobshire",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "noobshire",
-   "noobshire-location",
-   "noobshire-saga"
-  ],
-  "consultas": [
-   "Noobshire"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-greenguard",
-  "tema": "Greenguard",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "greenguard",
-   "greenguard-location",
-   "greenguard-saga"
-  ],
-  "consultas": [
-   "Greenguard"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "saga-neverglades",
-  "tema": "Neverglades",
-  "categoria": "missoes",
-  "tipo": "saga",
-  "slugs": [
-   "neverglades",
-   "neverglades-location",
-   "neverglades-saga"
-  ],
-  "consultas": [
-   "Neverglades"
-  ],
-  "prioridade": 3
- },
- {
-  "id": "badges-fundador-e-beta",
-  "tema": "Badges de fundador e beta",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "founder-badge",
-   "beta-character-badge",
-   "beta-tester-badge"
-  ],
-  "consultas": [
-   "Founder badge",
-   "Beta Character badge",
-   "Beta-Tester badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "Founder",
-   "Beta Character",
-   "Beta-Tester"
-  ]
- },
- {
-  "id": "badges-upholder-member-e-vip",
-  "tema": "Badges de Upholder, Member e VIP",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "1st-upholder-badge",
-   "2nd-upholder-badge",
-   "3rd-upholder-badge",
-   "4th-upholder-badge",
-   "5th-upholder-badge",
-   "6th-upholder-badge"
-  ],
-  "consultas": [
-   "1st Upholder badge",
-   "2nd Upholder badge",
-   "3rd Upholder badge",
-   "4th Upholder badge",
-   "5th Upholder badge",
-   "6th Upholder badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "1st Upholder",
-   "2nd Upholder",
-   "3rd Upholder",
-   "4th Upholder",
-   "5th Upholder",
-   "6th Upholder",
-   "7th Upholder",
-   "8th Upholder",
-   "Member",
-   "VIP"
-  ]
- },
- {
-  "id": "badges-classes-chronomancer",
-  "tema": "Badges das classes Chronomancer",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "chaos-shaper-badge",
-   "chronomancer-badge",
-   "chronocorruptor-badge",
-   "timekiller-badge",
-   "chrono-commander-badge",
-   "timedragon-warrior-badge"
-  ],
-  "consultas": [
-   "Chaos Shaper badge",
-   "Chronomancer badge",
-   "ChronoCorruptor badge",
-   "TimeKiller badge",
-   "Chrono Commander badge",
-   "TimeDragon Warrior badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "Chaos Shaper",
-   "Chronomancer",
-   "ChronoCorruptor",
-   "TimeKiller",
-   "Chrono Commander",
-   "TimeDragon Warrior",
-   "TimeDragon Plus"
-  ]
- },
- {
-  "id": "badges-camisetas-e-canecas-heromart",
-  "tema": "Badges de camisetas e canecas (HeroMart)",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "ebilcorp-mug-badge",
-   "star-captain-t-shirt-badge",
-   "not-a-mod-shirt-badge",
-   "legion-t-shirt-badge",
-   "paladin-t-shirt-badge",
-   "artix-logo-t-shirt-badge"
-  ],
-  "consultas": [
-   "EbilCorp Mug badge",
-   "Star Captain T-Shirt badge",
-   "Not A Mod Shirt badge",
-   "Legion T-Shirt badge",
-   "Paladin T-Shirt badge",
-   "Artix Logo T-shirt badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "EbilCorp Mug",
-   "Star Captain T-Shirt",
-   "Not A Mod Shirt",
-   "Legion T-Shirt",
-   "Paladin T-Shirt",
-   "Artix Logo T-shirt",
-   "AE Mug",
-   "Double Coffee Mugs",
-   "Panda Hoodie",
-   "Spiderman Shirt",
-   "Marvel IronMan",
-   "Caffeinated",
-   "Li'l Urkor",
-   "Dragons are Awesome"
-  ]
- },
- {
-  "id": "badges-pacotes-calendarios-e-cartas",
-  "tema": "Badges de pacotes, calendários e cartas",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "2016-calendar-badge",
-   "chaos-pack-badge",
-   "doom-pack-badge",
-   "critical-hits-vol-1-badge",
-   "battlegems-artist-badge",
-   "battle-gems-badge"
-  ],
-  "consultas": [
-   "2016 Calendar badge",
-   "Chaos Pack badge",
-   "Doom Pack badge",
-   "Critical Hits Vol. 1 badge",
-   "BattleGems Artist badge",
-   "Battle Gems badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "2016 Calendar",
-   "Chaos Pack",
-   "Doom Pack",
-   "Critical Hits Vol. 1",
-   "BattleGems Artist",
-   "Battle Gems",
-   "CardClasher",
-   "Golden Gladiator",
-   "Silver Duelist"
-  ]
- },
- {
-  "id": "badges-classes-e-sets-especiais",
-  "tema": "Badges de classes e sets especiais",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "doomknight-overlord-badge",
-   "paladin-highlord-badge",
-   "legion-paladin-badge",
-   "light-caster-badge",
-   "glacial-warlord-badge",
-   "shadowspawn-warrior-badge"
-  ],
-  "consultas": [
-   "DoomKnight Overlord badge",
-   "Paladin HighLord badge",
-   "Legion Paladin badge",
-   "Light Caster badge",
-   "Glacial Warlord badge",
-   "ShadowSpawn Warrior badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "DoomKnight Overlord",
-   "Paladin HighLord",
-   "Legion Paladin",
-   "Light Caster",
-   "Glacial Warlord",
-   "ShadowSpawn Warrior",
-   "Shadow Wraith",
-   "Sepulchure's Shadow",
-   "Dark Empress",
-   "Shadowfire Emperor",
-   "Shadowfire Emissary",
-   "Shadow Sorcerer",
-   "Blood Shadowcaster",
-   "Shadow Commander",
-   "Bitterfrost Dragon"
-  ]
- },
- {
-  "id": "badges-secretos-e-de-exploracao",
-  "tema": "Badges secretos e de exploração",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "confused-badge",
-   "are-you-yeti-badge",
-   "mehehehe-badge",
-   "haunted-badge",
-   "holy-chickencow-badge",
-   "something-about-a-dragon-badge"
-  ],
-  "consultas": [
-   "Confused! badge",
-   "Are You YETI? badge",
-   "Mehehehe! badge",
-   "Haunted badge",
-   "Holy ChickenCow badge",
-   "Something About a Dragon? badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "Confused!",
-   "Are You YETI?",
-   "Mehehehe!",
-   "Haunted",
-   "Holy ChickenCow",
-   "Something About a Dragon?",
-   "Dragon's Secret",
-   "Big in Japan",
-   "Magic Bacon Ride",
-   "The Big Ten"
-  ]
- },
- {
-  "id": "badges-herois-e-eventos-classicos",
-  "tema": "Badges de heróis e eventos clássicos",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "dragon-hero-badge",
-   "axe-master-badge",
-   "ultimate-dragon-slayer-badge",
-   "chaos-twins-badge",
-   "chaos-sentry-badge",
-   "chaos-escherion-badge"
-  ],
-  "consultas": [
-   "Dragon Hero badge",
-   "Axe Master badge",
-   "Ultimate Dragon Slayer badge",
-   "Chaos Twins badge",
-   "Chaos Sentry badge",
-   "Chaos Escherion badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "Dragon Hero",
-   "Axe Master",
-   "Ultimate Dragon Slayer",
-   "Chaos Twins",
-   "Chaos Sentry",
-   "Chaos Escherion",
-   "Drakath Supporter",
-   "Shadowscythe Supporter",
-   "Cyber Hunter",
-   "Bounty Hunter",
-   "Heroic",
-   "Kanataka",
-   "Golden Fury",
-   "Solid Gold",
-   "Solid Jade"
-  ]
- },
- {
-  "id": "badges-artistas-e-escritores-de-lore",
-  "tema": "Badges de artistas e escritores de Lore",
-  "categoria": "conquistas",
-  "tipo": "badges",
-  "slugs": [
-   "dedicated-artist-badge",
-   "scribe-of-lore-badge",
-   "artist-of-lore-badge"
-  ],
-  "consultas": [
-   "Dedicated Artist badge",
-   "Scribe of Lore badge",
-   "Artist of Lore badge"
-  ],
-  "prioridade": 3,
-  "badges": [
-   "Dedicated Artist",
-   "Scribe of Lore",
-   "Artist of Lore"
-  ]
- },
- {
-  "id": "janela-de-quests-sempre-aberta",
-  "tema": "Como deixar a janela de quests sempre aberta",
-  "categoria": "dicas",
-  "tipo": "geral",
-  "slugs": [
-   "quest-log",
-   "game-options"
-  ],
-  "consultas": [
-   "quest log",
-   "options"
-  ],
-  "prioridade": 4
- },
- {
-  "id": "heromart-o-que-e",
-  "tema": "HeroMart: o que é e como os itens chegam ao jogo",
-  "categoria": "dicas",
-  "tipo": "geral",
-  "slugs": [
-   "heromart"
-  ],
-  "consultas": [
-   "heromart"
-  ],
-  "prioridade": 4
  },
  {
   "id": "classe-elemental-dracomancer",
@@ -3568,6 +3163,411 @@
    "Safiria",
    "Tower"
   ],
-  "prioridade": 4
+  "prioridade": 5
+ },
+ {
+  "id": "como-criar-conta-aqw",
+  "tema": "Como criar uma conta no AQWorlds",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "account",
+   "adventurequest-worlds"
+  ],
+  "consultas": [
+   "create account"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "como-upar-rapido-gold-xp",
+  "tema": "Como conseguir Gold e XP rápido no AQW",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "gold",
+   "experience"
+  ],
+  "consultas": [
+   "gold farming",
+   "experience"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "gold-adventurecoins-upgrade",
+  "tema": "Gold, AdventureCoins e Upgrade (Membership): para que serve cada um",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "adventure-coins",
+   "membership",
+   "gold"
+  ],
+  "consultas": [
+   "adventurecoins",
+   "membership"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "como-conseguir-acs-gratis",
+  "tema": "Como conseguir ACs grátis no AQW",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "free-adventure-coins",
+   "adventure-coins"
+  ],
+  "consultas": [
+   "free adventurecoins",
+   "free ac"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "enhancements-stats-atributos",
+  "tema": "Enhancements, stats e atributos: como funcionam",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "enhancements",
+   "stats"
+  ],
+  "consultas": [
+   "enhancements",
+   "stats"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "comandos-do-chat-e-emotes",
+  "tema": "Comandos do chat e emotes do AQW",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "chat-commands",
+   "emotes"
+  ],
+  "consultas": [
+   "chat commands",
+   "emotes"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "raridade-dos-itens",
+  "tema": "Raridade dos itens no AQW: Common, Rare, Legendary e mais",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "rarity",
+   "rare-items"
+  ],
+  "consultas": [
+   "rarity"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "badges-e-achievements",
+  "tema": "Badges e achievements do AQW: como funcionam",
+  "categoria": "conquistas",
+  "tipo": "geral",
+  "slugs": [
+   "badges",
+   "character-page-badges"
+  ],
+  "consultas": [
+   "badges",
+   "character page"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "undead-legion-dage",
+  "tema": "Undead Legion: como entrar na Legion do Dage the Evil",
+  "categoria": "missoes",
+  "tipo": "geral",
+  "slugs": [
+   "undead-legion",
+   "legion"
+  ],
+  "consultas": [
+   "undead legion",
+   "dage the evil"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "nation-tercessuinotlim",
+  "tema": "Nation e Tercessuinotlim: guia da facção do Nulgath",
+  "categoria": "missoes",
+  "tipo": "geral",
+  "slugs": [
+   "tercessuinotlim",
+   "nation"
+  ],
+  "consultas": [
+   "tercessuinotlim",
+   "nulgath nation"
+  ],
+  "prioridade": 6.1
+ },
+ {
+  "id": "combate-no-aqw",
+  "tema": "Combate no AQW: como funcionam ataques, skills e status",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "combat",
+   "skills"
+  ],
+  "consultas": [
+   "combat"
+  ],
+  "prioridade": 6.2
+ },
+ {
+  "id": "explorando-o-mundo-de-lore",
+  "tema": "Explorando o mundo de Lore: mapas e como viajar",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "lore",
+   "locations",
+   "world-map"
+  ],
+  "consultas": [
+   "world map",
+   "locations"
+  ],
+  "prioridade": 6.2
+ },
+ {
+  "id": "como-jogar-aqw-no-celular",
+  "tema": "Como jogar AQWorlds no celular ou tablet",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "aqw-mobile",
+   "mobile"
+  ],
+  "consultas": [
+   "mobile",
+   "launcher"
+  ],
+  "prioridade": 6.2
+ },
+ {
+  "id": "como-reduzir-o-lag",
+  "tema": "Como reduzir o lag no AQW",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "game-options",
+   "lag"
+  ],
+  "consultas": [
+   "lag",
+   "quality settings"
+  ],
+  "prioridade": 6.2
+ },
+ {
+  "id": "reputacao-com-collector",
+  "tema": "Como subir reputação mais rápido (Collector e outras dicas)",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "reputation",
+   "factions"
+  ],
+  "consultas": [
+   "reputation",
+   "faction"
+  ],
+  "prioridade": 6.2
+ },
+ {
+  "id": "guia-de-pvp",
+  "tema": "Guia de PvP do AQW: arenas, regras e recompensas",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "pvp",
+   "bludrut-brawl"
+  ],
+  "consultas": [
+   "pvp"
+  ],
+  "prioridade": 6.2
+ },
+ {
+  "id": "icones-da-interface",
+  "tema": "Ícones da interface do AQW explicados",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "interface",
+   "user-interface"
+  ],
+  "consultas": [
+   "interface"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "moglins",
+  "tema": "Moglins: quem são e onde aparecem no AQW",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "moglin"
+  ],
+  "consultas": [
+   "moglin"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "como-linkar-contas-artix",
+  "tema": "Como linkar suas contas da Artix Entertainment",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "artix-entertainment-account",
+   "account-linking"
+  ],
+  "consultas": [
+   "account link",
+   "artix account"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "mapa-travado-em-100",
+  "tema": "Mapa travado em 100%: como resolver",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "frequently-asked-questions",
+   "faq"
+  ],
+  "consultas": [
+   "loading 100",
+   "map loading"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "como-pegar-friend-gem",
+  "tema": "Como conseguir Friend Gem",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "friend-gem"
+  ],
+  "consultas": [
+   "friend gem"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "como-pegar-power-gem",
+  "tema": "Como conseguir Power Gem",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "power-gem"
+  ],
+  "consultas": [
+   "power gem"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "mercenary-gnome-pet-gratis",
+  "tema": "Como pegar o Mercenary Gnome (pet grátis)",
+  "categoria": "farm",
+  "tipo": "geral",
+  "slugs": [
+   "mercenary-gnome"
+  ],
+  "consultas": [
+   "mercenary gnome"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "servidores-com-chat",
+  "tema": "Servidores do AQW: chat livre, Safe Chat e Legend",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "servers"
+  ],
+  "consultas": [
+   "servers",
+   "safe chat"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "dano-das-armas",
+  "tema": "Dano das armas no AQW: tipos, ranges e como calcular",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "weapons",
+   "damage"
+  ],
+  "consultas": [
+   "weapon damage"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "como-comprar-acs-e-upgrade",
+  "tema": "Como comprar ACs e Upgrade (Legend) com segurança",
+  "categoria": "iniciantes",
+  "tipo": "geral",
+  "slugs": [
+   "adventure-coins",
+   "membership"
+  ],
+  "consultas": [
+   "buy adventurecoins",
+   "upgrade"
+  ],
+  "prioridade": 6.3
+ },
+ {
+  "id": "janela-de-quests-sempre-aberta",
+  "tema": "Como deixar a janela de quests sempre aberta",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "quest-log",
+   "game-options"
+  ],
+  "consultas": [
+   "quest log",
+   "options"
+  ],
+  "prioridade": 6.4
+ },
+ {
+  "id": "heromart-o-que-e",
+  "tema": "HeroMart: o que é e como os itens chegam ao jogo",
+  "categoria": "dicas",
+  "tipo": "geral",
+  "slugs": [
+   "heromart"
+  ],
+  "consultas": [
+   "heromart"
+  ],
+  "prioridade": 6.4
  }
 ]

@@ -1,9 +1,4 @@
 {
-  "feitos": {
-    "como-upar-rapido-gold-xp": "pulado: O material da Wiki trata apenas do item de crafting 'Gold' (recompensa da quest 'Mine Crafting', usado na quest 'Glorious Gold Enchantment'). Não traz nada sobre a moeda Gold nem sobre XP, nem sobre métodos, mapas, monstros ou quests para farmar rápido. Um guia de 'Gold e XP rápido' exigiria inventar fatos. Para aproveitar o material, o tema precisaria ser o item Gold, ou então seria preciso fornecer páginas da Wiki sobre farm de Gold e XP.",
-    "gold-adventurecoins-upgrade": "pulado: O material fornecido cobre apenas o item Gold (reward da quest 'Mine Crafting', stack de 10, usado na quest 'Glorious Gold Enchantment'). Não traz nenhuma informação sobre AdventureCoins nem sobre Upgrade (Membership), nem sobre Gold como moeda do jogo. Um guia comparando os três exigiria inventar fatos. Para o tema pedido, são necessárias as páginas da Wiki sobre AdventureCoins, Membership e Gold (moeda)."
-  },
-  "falhas": {
-    "como-criar-conta-aqw": 1
-  }
+  "feitos": {},
+  "falhas": {}
 }
