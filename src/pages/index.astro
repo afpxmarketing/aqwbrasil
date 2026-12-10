@@ -4,38 +4,48 @@ import Cartao from '../components/Cartao.astro';
 import Lateral from '../components/Lateral.astro';
 import Brasas from '../components/Brasas.astro';
 import VideoCard from '../components/VideoCard.astro';
+import YouTube from '../components/YouTube.astro';
 import { SITE, JOGOS, AUTOR } from '../../site.config.mjs';
-import { todasNoticias, todosVideos, todosGuias, urlNoticia, urlGuia, dataLonga, hora } from '../lib/util.js';
+import { todasNoticias, todosVideos, todosGuias, urlNoticia, urlGuia, urlVideo, dataLonga, dataCurta, hora } from '../lib/util.js';
 
 const lista = await todasNoticias();
 const [manchete, ...resto] = lista;
 const jm = manchete ? JOGOS[manchete.data.jogo] : JOGOS.aqw;
 const contagem = (slug) => lista.filter((n) => n.data.jogo === slug).length;
-const videos = (await todosVideos()).slice(0, 3);
+const todos = await todosVideos();
+const videoTopo = todos.find((v) => !v.data.curto) || todos[0];
+const jv = videoTopo ? JOGOS[videoTopo.data.jogo] : JOGOS.aqw;
+const videos = todos.filter((v) => v !== videoTopo).slice(0, 3);
 const guias = (await todosGuias()).slice(0, 4);
 ---
 <Base descricao={SITE.slogan} capa>
-  <section class="capa cena cena-topo" style="--cena:url(/assets/cenarios/capa.webp);--cena-sm:url(/assets/cenarios/capa-960.webp)" aria-labelledby="titulo-manchete">
+  <section class="capa cena cena-topo" style="--cena:url(/assets/cenarios/capa.webp);--cena-sm:url(/assets/cenarios/capa-960.webp)" aria-label="Destaques">
     <Brasas />
     <div class="capa-grade">
       <img class="capa-heroi capa-esq" src={AUTOR.retrato} alt={`${AUTOR.nome}, editor do AQWBRASIL`} decoding="async" fetchpriority="high" />
-      <div class="vidro capa-texto" style={`--cor:${jm.cor}`}>
-        {manchete ? (
-          <>
-            <p class="capa-tags"><span class="pill pill-jogo">{jm.nomeLongo}</span><span class="pill pill-novo">Saiu agora</span></p>
-            <h1 id="titulo-manchete">{manchete.data.titulo}</h1>
-            <p class="capa-resumo">{manchete.data.descricao}</p>
-            <div class="actions">
-              <a class="btn primary" href={urlNoticia(manchete)}>Ler a matéria</a>
-              <a class="btn" href={`/jogo/${jm.slug}/`}>Mais de {jm.nome}</a>
+      <div class="capa-centro">
+        <h1 class="sr-only">{SITE.nome}: notícias, guias e vídeos de AdventureQuest Worlds, AQ3D e Infinity em português</h1>
+        {videoTopo ? (
+          <article class="vidro capa-video" style={`--cor:${jv.cor}`} aria-labelledby="titulo-video">
+            <p class="capa-tags"><span class="pill pill-novo">Vídeo novo da comunidade</span><span class="pill pill-jogo">{jv.nome}</span></p>
+            <YouTube id={videoTopo.data.videoId} titulo={videoTopo.data.titulo} />
+            <div class="capa-video-info">
+              <h2 id="titulo-video"><a href={urlVideo(videoTopo)}>{videoTopo.data.titulo}</a></h2>
+              <p class="capa-video-canal"><a href={`https://www.youtube.com/@${videoTopo.data.canalHandle}`} rel="noopener" target="_blank">{videoTopo.data.canal}</a> · {dataCurta(videoTopo.data.data)} · <a href="/videos/">Todos os vídeos</a></p>
             </div>
-            <p class="capa-assinatura"><img src={AUTOR.avatar} alt="" width="28" height="28" />Por {AUTOR.nome} · {dataLonga(manchete.data.data)}</p>
-          </>
-        ) : (
-          <>
-            <h1 id="titulo-manchete">As notícias de Lore chegam aqui primeiro</h1>
-            <p class="capa-resumo">Assim que a Artix publicar algo novo, a matéria em português aparece nesta página.</p>
-          </>
+          </article>
+        ) : null}
+        {manchete && (
+          <a class="vidro capa-noticia" href={urlNoticia(manchete)} style={`--cor:${jm.cor}`}>
+            <span class="capa-noticia-midia cena" style={`--cena:url(${jm.cena}-960.webp);--cena-sm:url(${jm.cena}-960.webp)`}>
+              {manchete.data.imagem && <img src={manchete.data.imagem} alt="" decoding="async" referrerpolicy="no-referrer" />}
+            </span>
+            <span class="capa-noticia-texto">
+              <span class="capa-noticia-rotulo"><span class="ponto" aria-hidden="true"></span>Última notícia · {jm.nome} · {hora(manchete.data.data)}</span>
+              <span class="capa-noticia-titulo">{manchete.data.titulo}</span>
+              <span class="capa-noticia-ler">Ler a matéria ›</span>
+            </span>
+          </a>
         )}
       </div>
       <img class="capa-heroi capa-dir" src="/assets/artix-strike.webp" alt="Artix" decoding="async" />
