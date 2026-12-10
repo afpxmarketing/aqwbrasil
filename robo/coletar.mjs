@@ -30,6 +30,7 @@ const MAX_POR_RODADA = Number(process.env.MAX_POR_RODADA || 6);
 // (o resto é marcado como "já visto" para não inundar o portal).
 const BACKFILL = Number(process.env.BACKFILL || 3);
 const MAX_TENTATIVAS = 3;
+const MAX_IDADE_DIAS = Number(process.env.MAX_IDADE_DIAS || 10);
 const UA = `Mozilla/5.0 (compatible; ${SITE.nome.replace(/\W+/g, '')}Bot/1.0; +${SITE.url})`;
 
 async function main() {
@@ -76,6 +77,12 @@ async function main() {
         continue;
       }
       if (post.texto.length < 150) throw new Error('texto curto demais, provavelmente não é uma notícia');
+      const idadeDias = (Date.now() - new Date(post.dataOriginal).getTime()) / 86400000;
+      if (idadeDias > MAX_IDADE_DIAS) {
+        estado.vistos[url] = 'antigo';
+        console.log(`– pulado (post de ${Math.round(idadeDias)} dias atrás): ${post.titulo}`);
+        continue;
+      }
       const materia = await reescrever(post);
       const arquivo = await salvar(post, materia);
       estado.vistos[url] = new Date().toISOString();

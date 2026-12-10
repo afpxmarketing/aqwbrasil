@@ -28,6 +28,8 @@ REGRAS DE ESCRITA (obrigatórias)
   só se for marcante.
 - Nunca invente informação que não está no post. Se algo não está claro, diga que a
   Artix ainda não confirmou.
+- Use a data de hoje para situar o tempo: só diga "hoje" se o post oficial for de hoje; senão,
+  cite a data do anúncio ("anunciou em 8 de dezembro").
 - Primeiro parágrafo (lide): o que aconteceu, em qual jogo, quando, e por que importa.
 - Depois, seções com "## " (subtítulos descritivos, não genéricos). Use listas quando
   houver recompensas, tiers, requisitos ou passos.
@@ -65,7 +67,9 @@ export async function reescrever(post) {
   if (!chave) throw new Error('ANTHROPIC_API_KEY não configurada');
 
   const jogo = JOGOS[post.jogo];
+  const hoje = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
   const entrada = `
+Data de hoje: ${hoje}
 Jogo: ${jogo.nomeLongo}
 Título oficial: ${post.titulo}
 Autor oficial: ${post.autor || 'não informado'}
