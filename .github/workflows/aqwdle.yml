@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "robo-aqwbrasil"
           git config user.email "robo@users.noreply.github.com"
-          git add public/dados/aqwdle.json
+          git add -A public/dados
           if git diff --cached --quiet; then echo "mudou=0" >> "$GITHUB_OUTPUT"; else git commit -m "AQWdle: base de classes atualizada" && git pull --rebase && git push && echo "mudou=1" >> "$GITHUB_OUTPUT"; fi
 
       - name: Gerar o site

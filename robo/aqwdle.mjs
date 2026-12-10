@@ -82,7 +82,7 @@ async function lerClasse({ slug, nome }) {
   const raridade = campo(linhas, 'Rarity');
   const descricao = campo(linhas, 'Description');
   const img = conteudo.find('img').map((_, i) => $(i).attr('src')).get()
-    .find((s) => s && !/wikidot\.com\/common|local--resized|avatar|icon|\.gif$/i.test(s)) || null;
+    .find((s) => s && !/wikidot\.com\/common|image-tags|local--resized|avatar|icon|\.gif$/i.test(s)) || null;
   const tags = [];
   if (/member/i.test(texto.slice(0, 600)) || /membership/i.test(preco || '')) tags.push('Member');
   if (/\bAC\b|adventure coins/i.test(preco || '')) tags.push('AC');
@@ -91,12 +91,12 @@ async function lerClasse({ slug, nome }) {
   if (/rare/i.test(raridade || '')) tags.push('Rare');
   if (!descricao && !local) return null;
   return {
-    nome: titulo.replace(/\s*\(Class\)\s*$/i, '').trim(),
+    nome: titulo.replace(/\s*\([^)]*\)\s*$/g, '').trim(),
     slug,
     local: local?.slice(0, 160) || null,
     preco: preco?.slice(0, 80) || null,
     raridade: raridade?.slice(0, 40) || null,
-    descricao: descricao?.slice(0, 400) || null,
+    descricao: descricao?.replace(/^Recommended enhancements?:[^.]*\.\s*/i, '').slice(0, 400) || null,
     tags: [...new Set(tags)],
     imagem: img ? (img.startsWith('//') ? 'https:' + img : img) : null,
   };
@@ -113,6 +113,7 @@ async function main() {
     const c = await lerClasse(item);
     await pausa(400);
     if (!c) continue;
+    if ([...atualizadas.values(), ...novas].some((x) => x.nome.toLowerCase() === c.nome.toLowerCase() && x.slug !== c.slug)) continue;
     if (conhecidas.has(c.slug)) atualizadas.set(c.slug, c); else novas.push(c);
     if (TESTE && atualizadas.size + novas.length <= 3) console.log(JSON.stringify(c));
   }
