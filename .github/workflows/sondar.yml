@@ -23,5 +23,5 @@ jobs:
             t=$(echo "$r" | grep -o -i "<title>[^<]*" | head -1 | cut -c8-90)
             n=$(echo "$r" | wc -c)
             echo "SONDA $st | $n bytes | $t"
-            if [ -n "$LINKS" ]; then echo "$r" | grep -oE 'href="[^"]+"' | grep -iE "$LINKS" | sort -u | sed 's/^/LINK /' | head -150; fi
+            if [ "$LINKS" = "IMG" ]; then echo "$r" | grep -oE '<img[^>]+>' | sed 's/^/IMG /' | head -40; elif [ -n "$LINKS" ]; then echo "$r" | grep -oE 'href="[^"]+"' | grep -iE "$LINKS" | sort -u | sed 's/^/LINK /' | head -150; fi
           done
