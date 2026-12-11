@@ -10,6 +10,9 @@ arte: "/assets/necromancer-guard.webp"
 tags: ["legion revenant", "classe", "legion fealty", "undead legion", "caster", "farm"]
 faq: [{"p":"Quais são os requisitos para começar a Legion Revenant?","r":"A Legion Fealty 1 pede Rank 10 na reputação Evil. A Legion Fealty 2 pede nível 80 e a quest anterior concluída. As Fealties 3 e 4 pedem só a quest anterior."},{"p":"Quantas vezes preciso fazer cada Legion Fealty?","r":"A Legion Fealty 4 pede 20 Revenant's Spellscroll, 6 Conquest Wreath e 10 Exalted Crown. Como cada entrega das quests anteriores dá um desses itens, são 20 entregas da Fealty 1, 6 da Fealty 2 e 10 da Fealty 3."},{"p":"Qual enhancement usar na Legion Revenant?","r":"A AQW Wiki recomenda o enhancement Wizard, já que a classe é um caster ofensivo (Offensive Caster)."}]
 fontes: [{"nome":"AQW Wiki: Legion Revenant (Class)","url":"http://aqwwiki.wikidot.com/legion-revenant-class","licenca":"CC BY-SA 3.0"},{"nome":"AQW Wiki: Legion Revenant's Quests","url":"http://aqwwiki.wikidot.com/legion-revenant-s-quests","licenca":"CC BY-SA 3.0"},{"nome":"AQW Wiki: páginas dos itens Aeacus Empowered, Tethered Soul, Darkened Essence e Dracolich Contract","url":"http://aqwwiki.wikidot.com/","licenca":"CC BY-SA 3.0"}]
+capa: "/assets/guias/legion-revenant-como-conseguir.webp"
+capaFonte: "http://aqwwiki.wikidot.com/legion-revenant-class"
+capaTransparente: false
 ---
 
 A **Legion Revenant** é uma das classes mais desejadas do AQW. É um caster de dano em área que se recupera sozinho de mana e ainda fortalece o grupo. Ela não é vendida: é a recompensa de uma sequência de quatro quests, as **Legion Fealty**, no mapa **Revenant**. É um farm longo, mas cada etapa é direta quando você sabe o que pedir e onde farmar.

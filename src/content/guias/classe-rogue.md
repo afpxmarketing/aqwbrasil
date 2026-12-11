@@ -10,6 +10,9 @@ arte: "/assets/artix-guard.webp"
 tags: ["rogue","classe","aqw","skills","enhancement","vim ether"]
 faq: [{"p":"Como conseguir a classe Rogue no AQW?","r":"A Wiki lista o Rogue com preço de 0 AC e indica os locais Character creation, Metrea's Shop, 8-Bit Trainers, Boss Challenge, Class Hall A, Grave Challenge e Training Hall. Ela não detalha o passo a passo de cada um."},{"p":"Qual o melhor enhancement para o Rogue?","r":"A Wiki recomenda o enhancement Thief para a classe Rogue."},{"p":"Para que serve a classe Rogue além de jogar com ela?","r":"O Rogue é requisito para o Renegade. Também é preciso ter Rogue Rank 10 no inventário para fazer a quest 'Vim, Ether' na Cysero's Forge, que libera um Helmet enhancement."},{"p":"Como o Rogue recupera mana?","r":"Ele ganha mana ao atingir inimigos em combate, com mais eficiência em críticos, e ao esquivar de qualquer ataque. Nas esquivas ele também recupera HP."}]
 fontes: [{"nome":"AQW Wiki: Rogue","url":"http://aqwwiki.wikidot.com/rogue","licenca":"CC BY-SA 3.0"},{"nome":"AQW Wiki: Cysero's Forge's Quests","url":"http://aqwwiki.wikidot.com/cysero-s-forge-s-quests","licenca":"CC BY-SA 3.0"}]
+capa: "/assets/guias/classe-rogue.webp"
+capaFonte: "http://aqwwiki.wikidot.com/rogue"
+capaTransparente: false
 ---
 
 O **Rogue** é uma classe baseada em velocidade, esperteza e venenos, feita para surpreender os inimigos. Este guia serve para quem está começando e quer entender como pegar a classe, como as skills funcionam, qual enhancement usar e por que vale a pena levá-la até o Rank 10. Ao final, você saberá montar sua rotina de combate e conhecerá os usos do Rogue em outros conteúdos do jogo.

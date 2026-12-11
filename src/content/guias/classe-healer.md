@@ -10,6 +10,9 @@ arte: "/assets/artix-air.webp"
 tags: ["healer","classe","aqw","suporte","guia de classe"]
 faq: [{"p":"Como conseguir a classe Healer no AQW?","r":"O Healer custa 0 AC. A Wiki lista estes locais: Character Creation, Juvania's Shop, 8-Bit Trainers, Boss Challenge, Class Hall A, Grave Challenge, Training Hall e as lojas Paladin (Shop) em Lightguard Keep e Necropolis."},{"p":"Qual enhancement usar no Healer?","r":"A Wiki recomenda o enhancement Healer."},{"p":"Como o Healer recupera mana?","r":"Ele ganha mana ao acertar um inimigo (com mais eficiência em críticos) e também ao ser atingido por um inimigo."},{"p":"Para que serve ter o Healer no Rank 10?","r":"O Healer é requisito para conseguir Acolyte, Acolyte Armor, DoomKnight (0 AC) e Paladin (Class), além da Rank 10 Healer Medal. No Forge de Cysero, ter Healer Rank 10 é exigência da quest que dá um enhancement de helm com muita Wisdom."}]
 fontes: [{"nome":"AQW Wiki: Healer","url":"http://aqwwiki.wikidot.com/healer","licenca":"CC BY-SA 3.0"},{"nome":"AQW Wiki: Cysero's Forge's Quests","url":"http://aqwwiki.wikidot.com/cysero-s-forge-s-quests","licenca":"CC BY-SA 3.0"}]
+capa: "/assets/guias/classe-healer.webp"
+capaFonte: "http://aqwwiki.wikidot.com/healer"
+capaTransparente: false
 ---
 
 O **Healer** é a classe de suporte clássica do AdventureQuest Worlds. Ele usa magia para curar aliados e recupera mana de um jeito próprio, por isso é uma boa porta de entrada para quem quer jogar como cura. Neste guia você vê onde pegar a classe, como funcionam as skills, qual enhancement a Wiki recomenda e por que vale levá-la ao Rank 10.

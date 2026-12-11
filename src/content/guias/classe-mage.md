@@ -10,6 +10,9 @@ arte: "/assets/artix-strike.webp"
 tags: ["mage","classe","aqw","wizard","sorcerer"]
 faq: [{"p":"Como conseguir a classe Mage no AQW?","r":"A Mage custa 0 AC. A Wiki lista estes locais: Character creation, Arcana's Shop, 8-Bit Trainers, Boss Challenge, Class Hall A, Grave Challenge e Training Hall."},{"p":"Qual enhancement é recomendado para a Mage?","r":"A Wiki recomenda o enhancement Wizard. A Mage tem o Stat Model Offensive Caster."},{"p":"Para que serve a Mage depois de pronta?","r":"Ela é requisito para a classe Sorcerer e para a Sorcerer Armor. Também é exigida nas quests 'Mages Make Mashed Spiders' e 'Pneuma, Clairvoyance'."},{"p":"Como a Mage recupera mana?","r":"Ela ganha mana com todos os golpes que acerta, principalmente com críticos. A quantidade depende do dano causado em relação ao HP total do próprio personagem."}]
 fontes: [{"nome":"AQW Wiki: Mage","url":"http://aqwwiki.wikidot.com/mage","licenca":"CC BY-SA 3.0"},{"nome":"AQW Wiki: Tomix's Quests","url":"http://aqwwiki.wikidot.com/tomix-s-quests","licenca":"CC BY-SA 3.0"},{"nome":"AQW Wiki: Cysero's Forge's Quests","url":"http://aqwwiki.wikidot.com/cysero-s-forge-s-quests","licenca":"CC BY-SA 3.0"}]
+capa: "/assets/guias/classe-mage.webp"
+capaFonte: "http://aqwwiki.wikidot.com/mage"
+capaTransparente: false
 ---
 
 A **Mage** é uma das classes básicas do AdventureQuest Worlds. Ela é de conjuração ofensiva e serve para quem quer começar com magia, fogo, gelo e dano em área. Neste guia você vai ver onde pegar a classe, como cada skill funciona, quais combos as descrições permitem, qual enhancement a Wiki recomenda e quais quests dependem da Mage.
