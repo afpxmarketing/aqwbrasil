@@ -4,8 +4,6 @@
 name: Robô de guias
 
 on:
-  schedule:
-    - cron: '3 12 * * *'
   workflow_dispatch:
 
 permissions:

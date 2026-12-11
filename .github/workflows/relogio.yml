@@ -9,6 +9,9 @@ name: Relógio dos robôs
 
 on:
   workflow_dispatch:
+  # Rede de segurança: se a corrente parar, o agendamento do GitHub religa.
+  schedule:
+    - cron: '17 */6 * * *'
 
 permissions:
   actions: write
