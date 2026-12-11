@@ -14,7 +14,16 @@
     "como-upar-rapido-aqw": "2026-12-10T22:35:49.019Z",
     "character-page-aqw": "2026-12-10T22:36:08.629Z",
     "manage-account-aqw": "pulado: O material não traz a página Manage Account nem passos de recuperação de conta (redefinir senha, e-mail, contato com suporte). Só há as regras de conta (não compartilhar, vender ou trocar contas; logar apenas em aq.com) e a política de nomes. Um guia com a palavra-chave \"manage account aqw\" e o ângulo de recuperação exigiria inventar fatos. Sugestão: dois guias separados, um sobre regras e segurança de conta e outro sobre a política de troca de nome, ou refazer esta pauta com a página oficial de gerenciamento de conta.",
-    "design-notes-aqw": "2026-12-10T22:36:41.742Z"
+    "design-notes-aqw": "2026-12-10T22:36:41.742Z",
+    "nulgath-aqw": "2026-12-11T12:01:11.915Z",
+    "como-virar-legion-aqw": "2026-12-11T12:01:47.862Z",
+    "faccoes-reputacao-aqw": "2026-12-11T12:02:21.158Z",
+    "aqw-infinity-como-jogar": "2026-12-11T12:02:45.209Z"
   },
-  "falhas": {}
+  "falhas": {
+    "wheel-of-doom-aqw": 1,
+    "world-boss-aqw": 1,
+    "historia-aqw-ordem": 1,
+    "codigos-aqw": 1
+  }
 }
