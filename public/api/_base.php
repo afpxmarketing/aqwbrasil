@@ -19,7 +19,8 @@ const SITE_URL = 'https://aqwbrasil.com.br';
 const SCHEMA_VERSAO = 3;
 const COOKIE_SESSAO = 'aqwbr_sessao';
 
-if (is_file(__DIR__ . '/vendor/autoload.php')) require_once __DIR__ . '/vendor/autoload.php';
+// As bibliotecas (web-push, PHPMailer) pedem PHP 8.2+; sem elas o site segue funcionando, só sem push/SMTP.
+if (PHP_VERSION_ID >= 80200 && is_file(__DIR__ . '/vendor/autoload.php')) require_once __DIR__ . '/vendor/autoload.php';
 
 function cfg(?string $chave = null) {
   static $c = null;
