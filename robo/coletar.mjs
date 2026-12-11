@@ -13,6 +13,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import { imagemDaEntidade, ilustrarPorEntidades, localizar } from './imagens.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { Readability } from '@mozilla/readability';
 import { FONTES } from './fontes.mjs';
@@ -211,6 +212,29 @@ function lerAutor(texto) {
 
 // ---------- gravação ----------
 
+// Imagens no meio da matéria: para AQW, procura na AQW Wiki os itens, classes e
+// eventos citados (tags e termos em negrito) e põe a imagem perto da menção.
+// Depois baixa todas as imagens do corpo para o próprio site.
+async function ilustrarNoticia(m, post, slug) {
+  try {
+    let corpo = m.corpo;
+    if (post.jogo === 'aqw') {
+      const negrito = [...corpo.matchAll(/\*\*([^*\n]{4,40})\*\*/g)].map((x) => x[1]);
+      const nomes = [...new Set([...negrito, ...(m.tags || [])])]
+        .filter((n) => !/^(aqw|aqworlds|adventurequest|artix|evento|ac|acs|membership|frostval)$/i.test(n.trim()))
+        .slice(0, 6);
+      const entidades = [];
+      for (const n of nomes) {
+        const img = await imagemDaEntidade(n.replace(/\s*\(.*\)$/, ''));
+        if (img) entidades.push({ nome: n, imagem: img.url });
+        if (entidades.length >= 3) break;
+      }
+      corpo = ilustrarPorEntidades(corpo, entidades, 2);
+    }
+    return await localizar(corpo, slug);
+  } catch (e) { console.log(`   (imagens: ${e.message})`); return m.corpo; }
+}
+
 async function salvar(post, m) {
   const slug = m.slug.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
@@ -237,6 +261,7 @@ async function salvar(post, m) {
     m.corpo = m.corpo.replace(new RegExp(`\\n?!\\[[^\\]]*\\]\\(${capa}\\)\\n?`, 'g'), '\n');
   }
   m.corpo = m.corpo.replace(/\n{3,}/g, '\n\n');
+  m.corpo = await ilustrarNoticia(m, post, nome.replace(/\.md$/, ''));
   const yaml = Object.entries(fm).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
   await fs.mkdir(PASTA_NOTICIAS, { recursive: true });
   await fs.writeFile(path.join(PASTA_NOTICIAS, nome), `---\n${yaml}\n---\n\n${m.corpo.trim()}\n`);

@@ -12,6 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
 import { capaDoGuia } from './capas.mjs';
+import { imagensDaWiki, linksDaWiki, imagemDaEntidade, ilustrarPorEntidades, localizar } from './imagens.mjs';
 import { AUTOR, SITE } from '../site.config.mjs';
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -58,6 +59,7 @@ async function main() {
         console.log(`   – pulado: ${g.motivo}`);
         continue;
       }
+      g.corpo = await ilustrar(g.corpo, paginas, tema.id);
       await salvar(tema, g, paginas);
       try { await capaDoGuia(path.join(PASTA, `${tema.id}.md`)); } catch (e) { console.log(`   (sem capa: ${e.message})`); }
       estado.feitos[tema.id] = new Date().toISOString();
@@ -185,7 +187,7 @@ async function pesquisar(tema) {
     const html = await baixar(u);
     if (paginaValida(html)) urls.push({ u, html });
   }
-  return [...lidas, ...urls.map(({ u, html }) => ({ url: u, ...textoDaPagina(html) }))];
+  return [...lidas, ...urls.map(({ u, html }) => ({ url: u, ...textoDaPagina(html), imagens: imagensDaWiki(html, u), links: linksDaWiki(html) }))];
 }
 
 // ---------- IA ----------
@@ -218,6 +220,12 @@ ESTRUTURA
   no título, no primeiro parágrafo e em pelo menos um subtítulo, de forma natural. Subtítulos podem ser
   perguntas reais ("Dá para jogar AQW no celular?"). Não prometa nada que o material não sustente; quando
   algo for opinião, deixe claro que é a opinião do Ldonator e explique o porquê com base nos fatos.
+- IMAGENS: se o pedido trouxer "IMAGENS DISPONÍVEIS", coloque de 2 a 5 delas ao longo do guia, onde
+  ajudam a entender (a imagem da classe/item logo depois da visão geral, mapas e recompensas na seção
+  correspondente). Use SOMENTE URLs da lista, no formato ![descrição curta em português](URL), cada
+  imagem sozinha numa linha. Ícones de skill podem abrir o item da lista daquela skill, assim:
+  - ![Ícone da skill Nome](URL "icone") **Nome da skill**: explicação…
+  Não repita a mesma imagem e não coloque duas imagens seguidas.
 - Termine com "## Dica do Ldonator": conselho prático baseado no material (sem inventar fatos).
 - Tom: claro, de jogador pra jogador, português do Brasil.
 
@@ -232,6 +240,31 @@ SAÍDA: apenas um JSON válido, sem texto fora dele:
 {"titulo":"...","descricao":"...","nivel":"...","tags":["..."],"faq":[{"p":"...","r":"..."}],"corpo":"markdown"}
 `.trim();
 
+// Depois do texto pronto: imagens dos itens/mapas citados (links das páginas-fonte)
+// e download de todas as imagens para o próprio site.
+async function ilustrar(corpo, paginas, slug) {
+  try {
+    const candidatos = paginas.flatMap((p) => p.links || [])
+      .filter((l, i, a) => a.findIndex((x) => x.url === l.url) === i)
+      .filter((l) => l.nome.length >= 4 && new RegExp(`\\b${l.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(corpo))
+      .slice(0, 5);
+    const entidades = [];
+    for (const c of candidatos) {
+      const img = await imagemDaEntidade(c.url);
+      if (img) entidades.push({ nome: c.nome, imagem: img.url });
+    }
+    corpo = ilustrarPorEntidades(corpo, entidades, 2);
+    return await localizar(corpo, slug);
+  } catch (e) { console.log(`   (imagens: ${e.message})`); return corpo; }
+}
+
+function listaDeImagens(paginas) {
+  const imgs = paginas.flatMap((p) => p.imagens || []).slice(0, 30);
+  if (!imgs.length) return '';
+  return '\n\nIMAGENS DISPONÍVEIS (da AQW Wiki):\n' + imgs.map((i, k) =>
+    `${k + 1}. ${i.icone ? '[ícone de skill] ' : ''}${i.url} — página "${i.pagina}"${i.contexto ? ` — perto de: "${i.contexto}"` : ''}`).join('\n');
+}
+
 async function escrever(tema, paginas) {
   let material = '';
   for (const p of paginas) {
@@ -245,7 +278,8 @@ async function escrever(tema, paginas) {
     + (tema.palavraChave ? `PALAVRA-CHAVE principal: ${tema.palavraChave}\n` : '')
     + (tema.relacionadas ? `Buscas relacionadas para cobrir: ${tema.relacionadas.join('; ')}\n` : '')
     + (tema.angulo ? `ÂNGULO: ${tema.angulo}\n` : '')
-    + `${tema.badges ? `Badges do grupo: ${tema.badges.join(', ')}\n` : ''}\nMaterial:\n${material}`;
+    + `${tema.badges ? `Badges do grupo: ${tema.badges.join(', ')}\n` : ''}\nMaterial:\n${material}`
+    + listaDeImagens(paginas);
   // Saída por ferramenta: a API devolve JSON já validado (evita aspas quebradas no markdown).
   const ferramenta = {
     name: 'entregar_guia',
