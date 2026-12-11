@@ -546,3 +546,15 @@ img{max-width:100%}
 .dle-fim .actions{justify-content:flex-start}
 @media (max-width:1560px) and (min-width:861px){.brand-bar nav a{padding:0 12px;letter-spacing:.02em}.brand-bar .wrap>.btn.primary{display:none}}
 .dle-imagem img{width:96px;height:96px;object-fit:contain;border-radius:12px}
+
+/* ===== Capas dos guias (imagem oficial da Wiki) ===== */
+.topo-cena-imagem{margin:0;align-self:end;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:320px;margin-bottom:26px;min-width:0}
+.topo-cena-imagem img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.65))}
+.topo-cena-imagem.opaca img{border-radius:var(--r-g);border:1px solid var(--vidro-borda);box-shadow:0 18px 40px rgba(0,0,0,.55);filter:none;background:#0c0b12}
+.topo-cena-imagem figcaption{margin-top:8px;font-size:12px;color:var(--silver);text-shadow:0 1px 4px #000}
+.topo-cena-imagem figcaption a{color:inherit}
+@media (max-width:860px){.topo-cena-imagem{height:240px;margin:8px 0 0}}
+.guia-card-capa{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:92%;max-width:90%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6));transition:transform .3s}
+.guia-card-capa.opaca{bottom:8%;height:84%;border-radius:12px;border:1px solid var(--vidro-borda);filter:none;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.guia-card:hover .guia-card-capa{transform:translateX(-50%) translateY(-3px)}
+.guia-card-capa{z-index:1}

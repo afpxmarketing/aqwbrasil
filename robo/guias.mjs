@@ -11,6 +11,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import { capaDoGuia } from './capas.mjs';
 import { AUTOR, SITE } from '../site.config.mjs';
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -58,6 +59,7 @@ async function main() {
         continue;
       }
       await salvar(tema, g, paginas);
+      try { await capaDoGuia(path.join(PASTA, `${tema.id}.md`)); } catch (e) { console.log(`   (sem capa: ${e.message})`); }
       estado.feitos[tema.id] = new Date().toISOString();
       delete estado.falhas[tema.id];
       novos.push(`/guias/${tema.id}/`);

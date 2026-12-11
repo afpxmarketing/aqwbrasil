@@ -2,7 +2,7 @@
 import { TOPOS, ARTES_TOPO } from '../data/topos.mjs';
 import '../styles/topos.css';
 
-const { cenario = 'noticias', cor = '#E4B94E', classe = '' } = Astro.props;
+const { cenario = 'noticias', cor = '#E4B94E', classe = '', imagem = null, imagemAlt = '', imagemTransparente = true, imagemCredito = null } = Astro.props;
 const topo = TOPOS[cenario] || TOPOS.noticias;
 const principal = ARTES_TOPO[topo.principal];
 const apoio = topo.apoio ? ARTES_TOPO[topo.apoio] : null;
@@ -13,10 +13,17 @@ const bob = ARTES_TOPO.bob;
     <div class="vidro topo-cena-texto">
       <slot />
     </div>
+    {imagem ? (
+      <figure class:list={['topo-cena-imagem', { opaca: !imagemTransparente }]}>
+        <img src={imagem} alt={imagemAlt} decoding="async" fetchpriority="high" />
+        {imagemCredito && <figcaption>Imagem: <a href={imagemCredito} rel="noopener" target="_blank">AQW Wiki</a></figcaption>}
+      </figure>
+    ) : (
     <div class={`topo-cena-elenco topo-elenco--${topo.formacao}`} aria-hidden="true">
       <img class="topo-personagem topo-personagem--principal" src={principal.src} alt="" width={principal.width} height={principal.height} decoding="async" fetchpriority="high" />
       {apoio && <img class="topo-personagem topo-personagem--apoio" src={apoio.src} alt="" width={apoio.width} height={apoio.height} decoding="async" />}
       {topo.bob && <img class="topo-personagem topo-personagem--bob" src={bob.src} alt="" width={bob.width} height={bob.height} decoding="async" />}
     </div>
+    )}
   </div>
 </section>
