@@ -1,0 +1,19 @@
+# Teste de ponta a ponta da conta: cria uma conta de teste, entra, tenta o chat
+# (deve pedir confirmação de e-mail), atualiza o perfil e exclui a conta.
+name: Testar conta
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          S=https://aqwbrasil.com.br; J=/tmp/c.txt; U="teste_$(date +%s | tail -c 6)"
+          p() { echo "--- $1"; curl -s -m 30 -b $J -c $J -X POST -H 'content-type: application/json' -H 'x-aqwbr: 1' -d "$3" -w " [%{http_code}]\n" "$S/api/$2" | cut -c1-300; }
+          p cadastro "conta.php?acao=cadastrar" "{\"usuario\":\"$U\",\"email\":\"$U@aqwbrasil.com.br\",\"senha\":\"SenhaDeTeste123\",\"jogos\":[\"aqw\"],\"nicks\":{\"aqw\":\"Teste\"},\"maior13\":true,\"termos\":true}"
+          echo "--- eu"; curl -s -b $J "$S/api/conta.php?acao=eu" | cut -c1-300; echo
+          echo "--- chat (403 esperado)"; curl -s -b $J -w " [%{http_code}]" "$S/api/chat.php?sala=geral"; echo
+          p atualizar "conta.php?acao=atualizar" '{"telefone":"17999999999","jogos":["aqw","aq3d"],"nicks":{"aqw":"Teste","aq3d":"Teste3D"}}'
+          p sair "conta.php?acao=sair" '{}'
+          p entrar "conta.php?acao=entrar" "{\"login\":\"$U\",\"senha\":\"SenhaDeTeste123\"}"
+          p excluir "conta.php?acao=excluir" '{"senha":"SenhaDeTeste123"}'
+          echo "--- eu depois"; curl -s -b $J "$S/api/conta.php?acao=eu"; echo
