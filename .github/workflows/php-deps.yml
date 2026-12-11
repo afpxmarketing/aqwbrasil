@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['public/api/composer.json']
+    paths: ['public/api/composer.json', '.github/workflows/php-deps.yml']
 permissions:
   contents: write
 jobs:
@@ -20,7 +20,7 @@ jobs:
           tools: composer
       - name: Instalar
         working-directory: public/api
-        run: composer install --no-dev --no-interaction --optimize-autoloader
+        run: composer update --no-dev --no-interaction --optimize-autoloader
       - name: Salvar
         run: |
           git config user.name "robo-aqwbrasil"
