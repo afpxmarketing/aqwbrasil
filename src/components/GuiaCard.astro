@@ -8,6 +8,7 @@ const cat = CATEGORIAS_GUIA[d.categoria];
 ---
 <article class="card vidro guia-card" style={`--cor:${j.cor}`} data-busca={`${d.titulo} ${d.descricao} ${d.tags.join(' ')} ${cat.nome}`.toLowerCase()}>
   <div class="guia-card-topo cena" style={`--cena:url(${j.cena}.webp);--cena-sm:url(${j.cena}-960.webp)`}>
+    {d.capa && !d.capaTransparente && <span class="guia-card-fundo" style={`background-image:url(${d.capa})`} aria-hidden="true"></span>}
     {d.capa
       ? <img class:list={['guia-card-capa', { opaca: !d.capaTransparente }]} src={d.capa} alt="" loading="lazy" decoding="async" />
       : <img class="card-arte" src={d.arte || j.arteCard} alt="" loading="lazy" decoding="async" />}

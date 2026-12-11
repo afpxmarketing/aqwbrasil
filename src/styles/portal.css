@@ -558,3 +558,5 @@ img{max-width:100%}
 .guia-card-capa.opaca{bottom:8%;height:84%;border-radius:12px;border:1px solid var(--vidro-borda);filter:none;box-shadow:0 10px 24px rgba(0,0,0,.5)}
 .guia-card:hover .guia-card-capa{transform:translateX(-50%) translateY(-3px)}
 .guia-card-capa{z-index:1}
+.guia-card-fundo{position:absolute;inset:-12px;z-index:0;background-size:cover;background-position:center 20%;filter:blur(14px) brightness(.55) saturate(1.1)}
+.guia-card-capa.opaca{bottom:7%;height:86%}
