@@ -1,4 +1,4 @@
-# Teste manual das APIs em produção (ranking e enquete).
+# Teste manual das APIs em produção (não cria nem apaga dados).
 name: Testar APIs
 on: workflow_dispatch
 jobs:
@@ -7,10 +7,17 @@ jobs:
     steps:
       - run: |
           S=https://aqwbrasil.com.br
-          echo "--- enquete GET"; curl -s -w " [%{http_code}]\n" $S/api/enquete.php
-          echo "--- ranking POST ldonator"; curl -s -w " [%{http_code}]\n" -X POST -H 'content-type: application/json' -d '{"nome":"ldonator"}' $S/api/ranking.php
-          echo "--- ranking POST inexistente"; curl -s -w " [%{http_code}]\n" -X POST -H 'content-type: application/json' -d '{"nome":"zzqxnaoexiste9182"}' $S/api/ranking.php
-          echo "--- ranking GET"; curl -s -w " [%{http_code}]\n" $S/api/ranking.php
-          echo "--- base direto (deve ser 404)"; curl -s -o /dev/null -w "[%{http_code}]\n" $S/api/_base.php
-          echo "--- aqwdle.json"; curl -s -o /dev/null -w "[%{http_code}]\n" $S/dados/aqwdle.json
-          echo "--- GTM na home"; curl -s $S/ | grep -o "GTM-NBM36FJ9" | head -1
+          t() { echo "--- $1"; curl -s -m 30 -w " [%{http_code}]\n" "${@:2}" | cut -c1-300; }
+          t "conta eu" $S/api/conta.php?acao=eu
+          t "push chave" $S/api/push.php?acao=chave
+          t "admin status" $S/api/admin.php?acao=status
+          t "chat sem login (401)" "$S/api/chat.php?sala=geral"
+          t "enquete" $S/api/enquete.php
+          t "ranking" $S/api/ranking.php
+          t "cadastro armadilha" -X POST -H 'content-type: application/json' -H 'x-aqwbr: 1' -d '{"site":"robo"}' "$S/api/conta.php?acao=cadastrar"
+          t "cadastro inválido" -X POST -H 'content-type: application/json' -H 'x-aqwbr: 1' -d '{"usuario":"a"}' "$S/api/conta.php?acao=cadastrar"
+          t "post sem cabeçalho (400)" -X POST -H 'content-type: application/json' -d '{}' "$S/api/conta.php?acao=entrar"
+          echo "--- hit"; curl -s -o /dev/null -w "[%{http_code}]\n" -A "Mozilla/5.0 (teste)" -X POST -H 'content-type: application/json' -d '{"p":"/teste-api/"}' $S/api/hit.php
+          for u in /api/_base.php /api/composer.json /api/vendor/autoload.php /admin/ /entrar/ /comunidade/ /conta/ /sw.js /feed-push.json /busca-indice/pagefind.js /privacidade/ /termos/ /icone-192.png; do
+            echo "$u $(curl -s -o /dev/null -w '%{http_code}' $S$u)"
+          done
