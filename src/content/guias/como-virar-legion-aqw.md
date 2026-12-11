@@ -35,6 +35,8 @@ Informações básicas do item, segundo a AQW Wiki:
 
 Se você buscou "undead legion aqw" atrás de visual, existe um item com esse nome: o **Undead Legion**, da categoria Rare, vendido no **Dage AC RARES - Evil War** (Evil War Dage) por **85 AC**. O sellback é 77 AC nas primeiras 24 horas e 22 AC depois disso. A Wiki o descreve como "o rosto da legião, depois de acordar do sono profundo" e indica que as sobrancelhas seguem a cor de pele personalizada. Variações citadas: **Undead Legion Helm with Horns**, **Undead Legion Helm with Tongue** e **Undead Legion with Half Face Plate**. Esse item é à parte e não é necessário para entrar na Legion.
 
+![Dage AC RARES no jogo (imagem: AQW Wiki)](/assets/conteudo/como-virar-legion-aqw-1.webp)
+
 ## Passo a passo para entrar na Legion
 
 1. **Complete 'Fail to the King'.** É o único requisito de entrada que a Wiki cita para obter o Legion Token. Sem ele, você não consegue o item.

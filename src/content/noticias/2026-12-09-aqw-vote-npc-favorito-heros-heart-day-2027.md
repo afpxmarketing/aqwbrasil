@@ -28,7 +28,7 @@ Em 2022, a comunidade escolheu Gravelyn, Sepulchure e Safiria. Agora é a vez de
 
 ## Os confrontos da 2ª rodada
 
-![Drakath contra Dage na votação](https://www.aq.com/cms/images/DN-HHD-NPCPolls-Wk2-DrakathDage.jpg)
+![Drakath contra Dage na votação](/assets/conteudo/2026-12-09-aqw-vote-npc-favorito-heros-heart-day-2027-1.webp)
 
 **NPCs masculinos**
 

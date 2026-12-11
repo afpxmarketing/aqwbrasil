@@ -60,6 +60,8 @@ A **Depraved Empowerment** é o grande diferencial. Ela atinge **até 7 aliados*
 - **Immorality:** +20% de Haste e +30% de Crit Damage, além de cura ao longo do tempo (para você, segundo a descrição).
 - **Arcane Shield:** reduz o dano não True Damage recebido e drena 8 de mana quando você é atingido. A Wiki avisa que bosses não conseguem remover o Arcane Shield.
 
+![Legion Revenant (Class) no jogo (imagem: AQW Wiki)](/assets/conteudo/melhor-classe-aqw-1.webp)
+
 Depravity e Immorality se renovam, mas não se acumulam. Opinião do Ldonator: é a classe do material mais completa para quem quer ajudar o grupo, e o **Infinita Nox** ainda deixa o alvo mais vulnerável, o que tende a ajudar quem estiver batendo nele (isso é uma dedução minha; a Wiki só descreve o efeito no alvo).
 
 ## Melhor classe solo/boss: Void Highlord
@@ -121,3 +123,5 @@ Opinião do Ldonator: ela perde da Void Highlord em dano bruto (os números da W
 ## Dica do Ldonator
 
 Não escolha só pelo ranking: pense no que você precisa agora. Se quer algo que dá para obter sem merge, comece pela **Verus DoomKnight** (0 AC, exige a quest Unleash Doom) ou pela **Arcana Invoker** (0 AC, exige Endless Beginning, Final Ends). Para farm e grupo, vá atrás da **Legion Revenant** pela quest Legion Fealty 4. Reserve os materiais (Roentgenium of Nulgath x15 e os dois Void Crystals) para a **Void Highlord** quando quiser a classe de boss. E lembre: confira sempre a página da classe na AQW Wiki antes de investir, porque o jogo muda.
+
+![Verus DoomKnight (Class) no jogo (imagem: AQW Wiki)](/assets/conteudo/melhor-classe-aqw-2.webp)

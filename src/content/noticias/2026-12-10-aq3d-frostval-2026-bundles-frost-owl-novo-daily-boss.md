@@ -19,10 +19,12 @@ A Artix Entertainment anunciou hoje, 10 de dezembro, o pacote de novidades de **
 
 O tema de coruja rendeu dois sets de armadura, cada um vendido em um bundle:
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aq3d-frostval-2026-bundles-frost-owl-novo-daily-boss-1.webp)
+
 - **Frost Owl Knight Bundle:** um Warden (guardião) do norte congelado, com armadura de placas, uma greatsword de aparência real e uma variante extra de elmo com capuz.
 - **Frost Owl Assassin Bundle:** o lado furtivo da coruja. Esse set prefere caçar nas sombras e atacar com lâminas em formato de crescente. Também vem com uma variante de elmo com capuz.
 
-![Frost Owl Knight, um dos sets de armor de Frostval 2026](https://aq3d.com/media/edhdcyvh/frostowlknight.png?width=926&height=521&format=webp)
+![Frost Owl Knight, um dos sets de armor de Frostval 2026](/assets/conteudo/2026-12-10-aq3d-frostval-2026-bundles-frost-owl-novo-daily-boss-2.webp)
 
 A Artix não divulgou preços dos bundles no texto do anúncio.
 
@@ -30,17 +32,19 @@ A Artix não divulgou preços dos bundles no texto do anúncio.
 
 A linha de companheiros também segue o tema. As corujas vêm em **dois estilos** e em três formatos: **Mounts**, **Travel Forms** e **Pets**. Dá para escolher o estilo que combina mais com o seu personagem.
 
-![Mount, travel form e pet de coruja de Frostval 2026](https://aq3d.com/media/sd4jyxkv/owlmounttfandpet.png?width=926&height=521&format=webp)
+![Mount, travel form e pet de coruja de Frostval 2026](/assets/conteudo/2026-12-10-aq3d-frostval-2026-bundles-frost-owl-novo-daily-boss-3.webp)
 
 ## Novo mapa de Daily Boss com o Frost Owl Knight
 
 Quem gosta de farmar sem gastar nada ganhou um **novo mapa de Daily Boss** com o próprio **Frost Owl Knight** como inimigo. Ao vencê-lo, você ganha itens novos, incluindo uma **spear (lança)** inspirada no cavaleiro.
 
-![Novo mapa de Daily Boss com o Frost Owl Knight](https://aq3d.com/media/gewaeq0f/newdailybossmap.png?width=926&height=521&format=webp)
+![Novo mapa de Daily Boss com o Frost Owl Knight](/assets/conteudo/2026-12-10-aq3d-frostval-2026-bundles-frost-owl-novo-daily-boss-4.webp)
 
 ## 13 Days of Frostval: chests em Battleon a partir de 13 de dezembro
 
 A partir de **13 de dezembro**, entre no jogo todos os dias, até o Natal, às **17h EST**. Convertendo para o horário de Brasília, são **19h**. Nesse horário, Glacial (o autor do anúncio) faz spawn de chests especiais de evento em frente ao portal em **Battleon**.
+
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aq3d-frostval-2026-bundles-frost-owl-novo-daily-boss-5.webp)
 
 - Esses spawns dropam um **token novo**.
 - Os tokens poderão ser trocados mais tarde por um conjunto de itens exclusivos de Frostval.
@@ -49,6 +53,8 @@ A partir de **13 de dezembro**, entre no jogo todos os dias, até o Natal, às *
 ## Wild Turdricken: novos drops
 
 O post também mostra uma prévia dos drops do **Wild Turdricken**. O destaque é um item que transforma a cabeça do seu personagem em um **peru assado**. É estranho, mas é uma opção de visual para quem quiser.
+
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aq3d-frostval-2026-bundles-frost-owl-novo-daily-boss-6.webp)
 
 ## Plague Doctor chegou à Premium Armor shop
 

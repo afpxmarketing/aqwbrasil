@@ -18,6 +18,8 @@ A Pirate Class chegou ao **AQWorlds: Infinity** em versão de pré-lançamento. 
 
 A versão de teste se chama **KS Alpha Pirate** e foi colocada na loja de recompensas do Kickstarter. A Artix lembra que os Legendary Founders (e acima) têm acesso especial a classes remasterizadas para o Infinity. A lista citada no post inclui Pirate, Umbra, Rune Illusionist, Forge Master, Paladin, DragonSlayer, Shadow Slayer, Enforcer e Ninja.
 
+![KS-Pirate-Class-Guide](/assets/conteudo/2026-12-10-aqworlds-infinity-pirate-class-ks-alpha-teste-skills-1.webp)
+
 Os pontos principais:
 
 - Só quem tem acesso Legendary Founder ou superior pode testar agora.
@@ -29,9 +31,11 @@ Os pontos principais:
 
 No Infinity, a Pirate é uma classe **mixed ranged physical DPS**. Isso significa que as skills têm efeitos diferentes conforme a distância entre você e o alvo: de perto você usa o cutlass, de longe usa as pistolas.
 
+![Pirate Class Description](/assets/conteudo/2026-12-10-aqworlds-infinity-pirate-class-ks-alpha-teste-skills-2.webp)
+
 Algumas velhas conhecidas do AQW voltaram: buffs de Critical Hit acumulativos, uma skill de buff aleatório e o clássico ataque de canhão em área. A novidade são **skill charges** (cargas de skill), ataques em área no chão e **treasure chests** (baús de tesouro) que aparecem no mapa.
 
-![Pirate alternando entre combate e movimentação em Infinity](https://aq2d.com/media/10567/dodgeandsword900.gif)
+![Pirate alternando entre combate e movimentação em Infinity](/assets/conteudo/2026-12-10-aqworlds-infinity-pirate-class-ks-alpha-teste-skills-3.webp)
 
 - **Stats recomendados:** Strength, Dexterity e Luck.
 - **Recurso:** Mana. O Pirate ganha 5 de Mana a cada Auto Attack no alvo ou Critical Hit com qualquer skill.
@@ -50,7 +54,7 @@ Algumas velhas conhecidas do AQW voltaram: buffs de Critical Hit acumulativos, u
 - *Found Weapons*: reduz o cooldown do Auto Attack para 1,5 segundo durante 8 segundos.
 - *Found Cannonballs*: seu próximo Cannon Fire dura 4,5 segundos.
 
-![Efeito Found Weapons da skill Plunder](https://aq2d.com/media/10570/foundweapons.gif)
+![Efeito Found Weapons da skill Plunder](/assets/conteudo/2026-12-10-aqworlds-infinity-pirate-class-ks-alpha-teste-skills-4.webp)
 
 **Close Quarters / Open Waters** (rank 3): custa 15 de Mana, tem recarga de 6 segundos, cooldown de 0,75 segundo e guarda até 2 usos.
 - No corpo a corpo (Close Quarters), você dispara o blunderbuss, é empurrado para trás e causa alto dano baseado em STR.
@@ -61,11 +65,13 @@ Algumas velhas conhecidas do AQW voltaram: buffs de Critical Hit acumulativos, u
 - seus ataques de cutlass causam 20% a mais de dano;
 - as balas da pistola ricocheteiam entre os alvos marcados.
 
-![Ondas de canhão da skill Cannon Fire em área](https://aq2d.com/media/10568/cannonballs.gif)
+![Ondas de canhão da skill Cannon Fire em área](/assets/conteudo/2026-12-10-aqworlds-infinity-pirate-class-ks-alpha-teste-skills-5.webp)
 
 ## Passivas por rank
 
 A classe tem passivas até o rank 10, e o post destaca que agora existem passivas de rank 6:
+
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aqworlds-infinity-pirate-class-ks-alpha-teste-skills-6.webp)
 
 - **Pieces of Eight** (rank 4): +5% de Dexterity e Luck.
 - **Cutthroat Combo Upgraded** (rank 6): +10% no escalonamento de dano de STR do Cutthroat Combo.

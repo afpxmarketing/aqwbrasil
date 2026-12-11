@@ -21,6 +21,8 @@ Se você procura informações sobre **aqw forge enhancements**, a resposta curt
 
 A Forge é um mapa do AdventureQuest Worlds ligado a Cysero's Forge. Segundo a AQW Wiki:
 
+![Forge no jogo (imagem: AQW Wiki)](/assets/conteudo/forge-aqw-encantamentos-1.webp)
+
 - **Comando:** `/join forge`
 - **Limite da sala:** 7 jogadores
 - **Como chegar a pé:** em Battleon Town, ande para o oeste de Cysero's Forge (Entrance)

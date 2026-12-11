@@ -15,7 +15,6 @@ faq: [{"p":"Até quando vai o Frostval Gifting 2026 no AQW?","r":"De 4 de dezemb
 
 O Natal de Lore chegou com tudo: o **Frostval Gifting Event 2026** já está no ar em AdventureQuest Worlds. É só falar com o **Chilly em Battleon** para doar AdventureCoins a outros heróis e, quanto mais você doa, mais recompensas libera. O evento vai de **4 de dezembro até 8 de janeiro**, e os prêmios dos tiers caem na semana de 11 de janeiro.
 
-
 ## Como funciona a doação
 
 Antes de tudo, complete a quest de participação do Chilly. Sem ela, você não doa nem recebe nada.
@@ -49,7 +48,7 @@ Os valores são cumulativos, somando tudo que você doou no evento. Cada tier in
 - **Tier 6 (75.000 ACs):** set **Red Viper**, animado, também do Rare.
 - **Tier 7 (100.000 ACs):** set **Eldritch Forest King** (do Crulon, ainda em produção), um pet companheiro extra especial e mais dois pets. Cada pet terá uma função: banco, cabelo ou customizador de armadura.
 
-![Set Red Viper, recompensa do Tier 6](http://www.aq.com/cms/images/Rare_-__RedViper_ALLfile.png)
+![Set Red Viper, recompensa do Tier 6](/assets/conteudo/2026-12-09-aqw-frostval-gifting-2026-recompensas-1.webp)
 
 Do Tier 2 em diante, todos os itens da Generosity Shop de 2026 são liberados automaticamente. Depois do evento, quem doou pelo menos 5.000 ACs ainda consegue pegar tudo da merge na loja de badges do Book of Lore. Os prêmios dos tiers **viram rare** quando o evento acabar.
 

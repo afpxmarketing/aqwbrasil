@@ -30,6 +30,8 @@ O **Rogue** é uma classe baseada em velocidade, esperteza e venenos, feita para
 
 A Wiki lista estes locais para a classe:
 
+![Rogue no jogo (imagem: AQW Wiki)](/assets/conteudo/classe-rogue-1.webp)
+
 - Character creation
 - Metrea's Shop
 - 8-Bit Trainers

@@ -15,20 +15,25 @@ faq: [{"p":"Qualquer pessoa pode baixar AQWorlds: Infinity no Android?","r":"Ain
 
 A **Artix** liberou a build **Alpha 0.0.270** de **AQWorlds: Infinity** para Android, publicada em 8 de dezembro. A atualização mexe em **asset bundles e websockets**, a parte técnica de como o jogo carrega conteúdo e se conecta aos servidores.
 
-
 ## Quem pode jogar agora
 
 Por enquanto, a build é só para **apoiadores do Kickstarter** com acesso antecipado. O download do APK fica em infinity.aq.com.
 
+![Gifting 2026 BEGINS](/assets/conteudo/2026-12-09-aqworlds-infinity-android-alpha-apk-1.webp)
+
 ## Como instalar
 
 Não é pela Play Store: você baixa o APK e instala manualmente no celular, o famoso **sideload**. As próximas atualizações do Alpha também vão chegar assim. Por isso, a Artix recomenda essa fase para quem já tem alguma experiência técnica. O passo a passo completo está no anúncio original no AQ2D.
+
+![AQW-FrostvalGifting2026-4Dec26](/assets/conteudo/2026-12-09-aqworlds-infinity-android-alpha-apk-2.webp)
 
 Se instalar APK na mão te dá medo, relaxa: isso vale só para o Alpha. A Artix confirmou que o jogo vai sair nas **lojas oficiais de apps** mais adiante.
 
 ## Mogloid ou Droidlin?
 
 No fim do post, o Artix deixou uma pergunta para a comunidade: o Moglin do Android deve se chamar **"Mogloid"** ou **"Droidlin"**? A gente vota em Droidlin.
+
+![AQW-FrostvalGiftingRewardPoll-4Dec26](/assets/conteudo/2026-12-09-aqworlds-infinity-android-alpha-apk-3.webp)
 
 ## O que isso muda pra você
 

@@ -19,9 +19,11 @@ A Artix anunciou em 4 de dezembro que o **Frostval** voltou ao **AdventureQuest 
 
 Segundo a história, o Nanurluk nunca deveria ter chegado tão perto da beira da Tundra. Por tempo incontável, a besta-deus das lendas dos povos Ursine dominou o mar mais ao norte, vindo à superfície apenas para receber oferendas. Agora ela segue rumo ao sul, os Tribes vão atrás, e só um aventureiro tem coragem de rastreá-la. É você, ao lado da **LoreMaster Ahbleza**.
 
+![Nanurluk no jogo (imagem: AQW Wiki)](/assets/conteudo/2026-12-10-aqw-frostval-2026-nanurluk-eventos-recompensas-1.webp)
+
 Para entrar, use **/join Nanurluk**.
 
-![Arte do boss Polar Bear Deity, o Nanurluk, no Frostval 2026](https://www.aq.com/cms/images/DN-Frostval2026PolarBoss.jpg)
+![Arte do boss Polar Bear Deity, o Nanurluk, no Frostval 2026](/assets/conteudo/2026-12-10-aqw-frostval-2026-nanurluk-eventos-recompensas-2.webp)
 
 ### Merge shop do Nanurluk
 
@@ -38,7 +40,7 @@ Para entrar, use **/join Nanurluk**.
 - Nanurluk's Will Bows, Bow and Arrow
 - Nanurluk House Guard
 
-![Visual dos itens de recompensa do boss Nanurluk](https://www.aq.com/cms/images/DN-Frostval2026PolarBoss-Gear.jpg)
+![Visual dos itens de recompensa do boss Nanurluk](/assets/conteudo/2026-12-10-aqw-frostval-2026-nanurluk-eventos-recompensas-3.webp)
 
 ## Boosts e drops especiais do fim de semana
 
@@ -57,7 +59,7 @@ Em **/join skadespass** você enfrenta o **PermaFrost Dracolich**, resultado do 
 
 Já em **/wolflake** a luta é contra **Amarok, the North Wind**, o lendário lobo das Northlands que persegue Valencia sobre um lago congelado de almas.
 
-![Arte do evento Wolf of the North Wind](https://www.aq.com/cms/images/DN-WolfOfTheNorthWind.jpg)
+![Arte do evento Wolf of the North Wind](/assets/conteudo/2026-12-10-aqw-frostval-2026-nanurluk-eventos-recompensas-4.webp)
 
 ## Journey to Frostvale: 15 anos de aventuras para jogar
 

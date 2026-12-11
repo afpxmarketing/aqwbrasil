@@ -75,6 +75,8 @@ Também dá para obter o Totem por merge: **Unidentified 10 (x50)** + **Receipt 
 
 O Totem é muito usado. A Wiki lista dezenas de quests que pedem Totem, como 'Evolved Void Gear', 'Shadow Orb', 'Blood Orb', 'Primal Orb', 'Empowered Oblivion Blade', 'Weapon Mastery (AC)', 'Weapon Mastery (Mem)', 'Nulgath's Messenger' e 'Navigating Tercessuinotlim'. Ele também entra em merges de itens como Blood Star of the Archfiend, Sin of the Abyss, Void Crystal B e Void of NOOOO-Gasp!. Além disso, é usado nestas shops:
 
+![Tercessuinotlim no jogo (imagem: AQW Wiki)](/assets/conteudo/nulgath-aqw-1.webp)
+
 - ArchFiend Warlord Merge
 - Dirtlicker's Shop
 - FiendVoid Shop
@@ -123,3 +125,5 @@ Esta parte é opinião do Ldonator, baseada nos dados da Wiki:
 ## Dica do Ldonator
 
 Antes de farmar, escolha a loja ou quest que você quer completar e confira quantos Totems e Gems ela pede. Os limites são 100 Totems e 1.000 Gems, então planeje o gasto em vez de acumular sem rumo. Como a Wiki fala em boosts periódicos de drop, vale olhar se há alguma quest com bônus antes de começar. E, se você está perdido sobre o caminho até um local, procure o nome dele (Tercessuinotlim, Originul, Yulgar's Inn) na própria AQW Wiki.
+
+![Originul no jogo (imagem: AQW Wiki)](/assets/conteudo/nulgath-aqw-2.webp)

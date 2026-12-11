@@ -49,6 +49,8 @@ Há uma Enhancement Shop para cada pattern:
 
 A Wiki também lista as versões em faixas de nível, como **Adventurer's Weapon Enhancement Lvl 1 até Lvl 17**, **Weapon Enhancement Lvl 1, 2 e 3**, e os conjuntos **Lvl 50+** para Fighter, Healer, Hybrid, Lucky, Spellbreaker, Thief e Wizard. Existem ainda **Adventurer's Cape Enhancement**, **Adventurer's Class Enhancement**, **Adventurer's Helm Enhancement**, **Adventurer's Pet Enhancement** e a **Adventurer's Enhancement Shop**.
 
+![Adventurer's Enhancement Shop no jogo (imagem: AQW Wiki)](/assets/conteudo/enhancements-aqw-1.webp)
+
 ### Enhancements especiais
 
 - **Awe Enhancements**: Fighter, Healer, Hybrid, Lucky, Thief e Wizard Awe Enh.

@@ -30,6 +30,8 @@ O **Healer** é a classe de suporte clássica do AdventureQuest Worlds. Ele usa 
 
 A Wiki lista estes locais:
 
+![Healer no jogo (imagem: AQW Wiki)](/assets/conteudo/classe-healer-1.webp)
+
 - Character Creation
 - Juvania's Shop
 - 8-Bit Trainers

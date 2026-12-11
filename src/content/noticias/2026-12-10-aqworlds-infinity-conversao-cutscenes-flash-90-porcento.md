@@ -18,11 +18,15 @@ A equipe do **AQWorlds: Infinity** deu um passo importante para resolver o probl
 
 Segundo o anúncio, o time vinha trabalhando nas duas abordagens em paralelo, e as duas chegaram ao mesmo ponto: 90% de funcionamento.
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aqworlds-infinity-conversao-cutscenes-flash-90-porcento-1.webp)
+
 O grande destaque foi a **versão Flash** de uma cutscene, trabalhada por **Ghost**. Ela foi totalmente convertida e ficou com **cerca de 20 megabytes**, rodando de forma bem suave. O pessoal do chat de desenvolvedores comemorou na hora, e o post ainda deixou um elogio na hashtag #NiceWorkSpider.
 
 ## O que falta para fechar a conversão
 
 O próximo passo é pegar o código da **outra solução** e aplicá-lo à primeira. A ideia é:
+
+![Adventure Quest 3D](/assets/conteudo/2026-12-10-aqworlds-infinity-conversao-cutscenes-flash-90-porcento-2.webp)
 
 - remover os balões de fala feitos em Flash;
 - converter esses balões para o formato padronizado do **dialog editor** do Infinity.

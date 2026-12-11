@@ -18,11 +18,15 @@ Quem apoiou o **AQWorlds: Infinity** com um pledge alto ganhou um novo motivo pa
 
 Tutulio está trabalhando em **20 possíveis Special FX de fundo** para as estátuas. O post oficial trouxe um GIF com três dos favoritos, que é a prévia que a gente tem por enquanto.
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-11-aqworlds-infinity-statue-fx-efeitos-estatuas-founders-tower-1.webp)
+
 A escolha será do dono da estátua: quem tiver uma poderá **selecionar o FX da sua estátua dentro do Founder's Tower**.
 
 ## Quem tem direito a uma estátua
 
 Os backers que apoiaram no tier **Immortal Statue ou acima** têm a própria estátua, e o anúncio diz que muitos já a possuem. Ou seja, se você está nesse grupo, não precisa esperar para ter a sua. O que vem agora é a camada extra de efeitos.
+
+![Adventure Quest 3D](/assets/conteudo/2026-12-11-aqworlds-infinity-statue-fx-efeitos-estatuas-founders-tower-2.webp)
 
 ## Onde as estátuas aparecem
 

@@ -19,6 +19,8 @@ A Artix Entertainment abriu o **Creative Cookie Contest 2026**, um concurso de c
 
 A regra de tema é simples: a sobremesa precisa ser **caseira, comestível e inspirada em qualquer jogo da Artix Entertainment**. Biscoitos são bem-vindos, mas não são obrigatórios. Bolos, cupcakes, cake pops, brownies, macarons, doces, gingerbread e outras criações açucaradas também valem.
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aq3d-cookie-contest-2026-artix-points-gingerbread-cookie-sword-1.webp)
+
 A Artix sugeriu algumas linhas de inspiração:
 
 - **Character Cakes**: heróis, NPCs ou vilões transformados em doce.
@@ -46,6 +48,8 @@ Todo mundo pode participar, de confeiteiro experiente a quem só sabe tostar mar
 
 Os prêmios valem para o personagem do jogador em **AQ, DF, AQW, ED, AQ3D ou Infinity**:
 
+![Available on the AppStore](/assets/conteudo/2026-12-10-aq3d-cookie-contest-2026-artix-points-gingerbread-cookie-sword-2.webp)
+
 - 🥇 **1º lugar:** 10,000 Artix Points + Gingerbread Cookie Sword
 - 🥈 **2º lugar:** 5,000 Artix Points + Gingerbread Cookie Sword
 - 🥉 **3º lugar:** 2,500 Artix Points + Gingerbread Cookie Sword
@@ -70,6 +74,8 @@ A Artix também se reserva o direito de dar **prêmios extras** a criações exc
 ## Bônus por compartilhar nas redes
 
 Cada rede social diferente em que você publicar a inscrição vale **+1 ponto** na pontuação final, até o máximo de **+5 pontos**. As plataformas citadas são Facebook, X (Twitter), Instagram, YouTube e TikTok.
+
+![Play on Steam](/assets/conteudo/2026-12-10-aq3d-cookie-contest-2026-artix-points-gingerbread-cookie-sword-3.webp)
 
 Os links precisam ser enviados no Google Form, porque o bônus só vale se a Artix conseguir verificar as postagens. Também dá para enviar a inscrição nos comentários do post oficial ou no canal de concursos do Discord, mas **essas opções não dão pontos extras**.
 

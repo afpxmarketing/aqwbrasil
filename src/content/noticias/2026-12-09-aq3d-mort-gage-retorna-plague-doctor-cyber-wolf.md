@@ -19,9 +19,11 @@ O lich do mercado imobiliário está de volta. Na atualização semanal de **Adv
 
 O chefe-peru deixou novos drops, incluindo um cosmético que transforma a cabeça do seu personagem num **peru assado**. Sim, é isso mesmo.
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-09-aq3d-mort-gage-retorna-plague-doctor-cyber-wolf-1.webp)
+
 ## Plague Doctor finalmente chegou
 
-![Cosmético Plague Doctor no AQ3D](https://aq3d.com/media/o2pdq32z/plaguedoctor.png?width=926&height=521&format=webp)
+![Cosmético Plague Doctor no AQ3D](/assets/conteudo/2026-12-09-aq3d-mort-gage-retorna-plague-doctor-cyber-wolf-2.webp)
 
 Um dos pedidos mais antigos da comunidade: o **Plague Doctor** nasceu de um conceito que o Dage the Evil postou no X. Ele está na **Premium Armor shop**, e você escolhe a versão que preferir.
 
@@ -30,7 +32,7 @@ Um dos pedidos mais antigos da comunidade: o **Plague Doctor** nasceu de um conc
 - **Black Sanctified Set:** o Sanctified Radiant foi eleito o set free-to-play favorito do ano e ganhou uma versão preta temporária. Fica **um mês** na Mote of Wandering Light Rewards Shop.
 - **Cyber Wolf:** o Salty Dog venceu a enquete de montaria favorita e virou uma versão toda preta com faixas de luz. Internamente, a equipe chamava de "RGB Dog".
 
-![Montaria Cyber Wolf](https://aq3d.com/media/ubkaitz2/cyberwolf.png?width=926&height=521&format=webp)
+![Montaria Cyber Wolf](/assets/conteudo/2026-12-09-aq3d-mort-gage-retorna-plague-doctor-cyber-wolf-3.webp)
 
 ## Shadow Priest e Black Regal Halo
 
@@ -46,3 +48,5 @@ Um dos pedidos mais antigos da comunidade: o **Plague Doctor** nasceu de um conc
 ## O que isso muda pra você
 
 Se for gastar com Dragon Crystals este mês, o pacote de US$ 99,99 é o melhor custo-benefício, e ainda garante a Glacial Greatsword. Para quem joga de graça, a prioridade é o **Black Sanctified Set**: ele só fica um mês na loja.
+
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-09-aq3d-mort-gage-retorna-plague-doctor-cyber-wolf-4.webp)

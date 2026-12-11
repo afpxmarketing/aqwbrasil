@@ -29,6 +29,8 @@ As quests ficam no mapa Revenant (`/join revenant`).
 
 A **Legion Fealty 4** é a que entrega a classe, e ela pede três itens que vêm das quests anteriores:
 
+![Legion Revenant (Class) no jogo (imagem: AQW Wiki)](/assets/conteudo/legion-revenant-como-conseguir-1.webp)
+
 - 20x **Revenant's Spellscroll**, que vem da Legion Fealty 1
 - 6x **Conquest Wreath**, que vem da Legion Fealty 2
 - 10x **Exalted Crown**, que vem da Legion Fealty 3
@@ -38,6 +40,8 @@ Ou seja: você vai entregar a **Fealty 1 vinte vezes**, a **Fealty 2 seis vezes*
 ## Legion Fealty 1: o farm de almas
 
 Cada entrega pede:
+
+![AQWorlds Wiki no jogo (imagem: AQW Wiki)](/assets/conteudo/legion-revenant-como-conseguir-2.webp)
 
 - 50x **Aeacus Empowered**: dropa do **Ultra Aeacus**, nos mapas Judgement e Revenant.
 - 300x **Tethered Soul**: dropa da **Forgotten Soul**, no mapa Revenant.
@@ -103,3 +107,5 @@ Passivas: **Shadow Step** (+20% de Wisdom), **Dark Scholar** (+40% de dano mági
 ## O que isso muda pra você
 
 A Legion Revenant é um investimento de semanas, então organize o farm por etapa. Como você vai repetir a Fealty 1 vinte vezes, vale juntar os itens dela em lotes grandes em vez de entregar um por um. Faça os mapas com grupo sempre que puder, principalmente o Ultra Aeacus e a Necropolis Dungeon. E confira sua reputação Evil antes de tudo, para não descobrir no fim que falta o Rank 10.
+
+![Evil no jogo (imagem: AQW Wiki)](/assets/conteudo/legion-revenant-como-conseguir-3.webp)

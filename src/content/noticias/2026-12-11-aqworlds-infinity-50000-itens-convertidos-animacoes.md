@@ -18,6 +18,8 @@ A Artix Entertainment anunciou em 10 de dezembro um marco importante para o **AQ
 
 O post oficial chama a conversão de "Major Achievement" (grande conquista). Os números divulgados são:
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-11-aqworlds-infinity-50000-itens-convertidos-animacoes-1.webp)
+
 - **50.000** itens já convertidos com animações completas;
 - **75.000+** itens no total, entre weapons, armors e outros tipos de equipamento;
 - ou seja, ainda falta converter uma parte do catálogo.
@@ -27,6 +29,8 @@ A Artix convida a galera a entrar no jogo e conferir o resultado. O post não li
 ## Nova versão do client, inclusive no Android
 
 Uma nova versão do client do AQWorlds: Infinity acabou de ser lançada, e o anúncio destaca que ela vale também para Android. Quem joga no celular deve atualizar o app para ver as mudanças. O número da versão e a lista completa de alterações não foram divulgados no post.
+
+![Adventure Quest 3D](/assets/conteudo/2026-12-11-aqworlds-infinity-50000-itens-convertidos-animacoes-2.webp)
 
 ## Servidores de teste de volta e conexão melhorada
 

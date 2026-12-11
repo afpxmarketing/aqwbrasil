@@ -28,7 +28,7 @@ O destaque é o pacote maior. Durante o bônus, por **$99.95** você leva **60.0
 - **boosts de servidor 15x** de Rep, Gold, Class Points e XP;
 - o **Mythic Item of Digital Awesomeness** (MIoDA).
 
-![Pacotes de AC e Membership com bônus de festas no AQW](https://www.aq.com/cms/images/DN-ACBonus50-MemPacks2.png)
+![Pacotes de AC e Membership com bônus de festas no AQW](/assets/conteudo/2026-12-10-aqw-holiday-adventurecoin-bonus-50-por-cento-60000-acs-1.webp)
 
 ## O que é o Mythic Item of Digital Awesomeness (MIoDA)
 
@@ -45,7 +45,7 @@ Primeiro, confirme que a sua conta tem um **e-mail confirmado**. Depois siga est
 5. Escolha o item na lista de todas as recompensas elegíveis.
 6. Confirme a escolha na página de verificação.
 
-![Tabela de preços dos pacotes de AC](https://www.aq.com/cms/images/DN-ACBonus50-Prices2020.jpg)
+![Tabela de preços dos pacotes de AC](/assets/conteudo/2026-12-10-aqw-holiday-adventurecoin-bonus-50-por-cento-60000-acs-2.webp)
 
 ## Esse bônus vai voltar?
 

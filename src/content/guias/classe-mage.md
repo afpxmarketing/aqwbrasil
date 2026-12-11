@@ -21,6 +21,8 @@ A **Mage** é uma das classes básicas do AdventureQuest Worlds. Ela é de conju
 
 A Mage custa **0 AC**, e o sellback também é 0 AC. A Wiki lista estes locais:
 
+![Mage no jogo (imagem: AQW Wiki)](/assets/conteudo/classe-mage-1.webp)
+
 - Character creation
 - Arcana's Shop
 - 8-Bit Trainers

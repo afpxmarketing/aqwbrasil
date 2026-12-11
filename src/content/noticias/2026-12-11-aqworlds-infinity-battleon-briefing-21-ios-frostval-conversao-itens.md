@@ -19,6 +19,8 @@ A equipe de **AQWorlds: Infinity** publicou em 8 de dezembro o **Battleon Briefi
 
 O novo conversor do Spider tenta levar **75.000 itens** do AQW para o Infinity. Até o post, cerca de **50.000** já tinham sido convertidos com animações e cores preservadas. Outros **3%** caíram na pilha de "rejeitados".
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-11-aqworlds-infinity-battleon-briefing-21-ios-frostval-conversao-itens-1.webp)
+
 Isso não significa item perdido. Segundo o Zhoom, esses itens vão "cair para flat" (ficar sem a animação completa) até serem reconvertidos com animações otimizadas. Quem tem um PC ou um Android bem potente pode ativar os itens rejeitados e ver as animações completas, mas o hardware pode sofrer.
 
 Alguns números do post:
@@ -27,15 +29,19 @@ Alguns números do post:
 - Os novos asset bundles foram para o ar no build de sexta-feira.
 - A equipe está atualizando os cloud builders, reenviando projetos e sincronizando as pastas de build.
 
-![Mapa de Frostval 2026 em AQWorlds: Infinity](https://aq2d.com/media/10649/frostval-aqw-infinity-2026-map.jpg)
+![Mapa de Frostval 2026 em AQWorlds: Infinity](/assets/conteudo/2026-12-11-aqworlds-infinity-battleon-briefing-21-ios-frostval-conversao-itens-2.webp)
 
 ## Rares não voltam, mas ganham versões novas
 
 O Sir Fanal perguntou o que acontece com os Rares nostálgicos. A resposta é que eles **não serão trazidos de volta**. O Aranx vai melhorar itens elegíveis e lançar versões novas com tag **2026** ou **Infinity**. Assim, quem coleciona Rares mantém os originais e os jogadores novos ganham uma versão atualizada.
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-11-aqworlds-infinity-battleon-briefing-21-ios-frostval-conversao-itens-3.webp)
+
 ## Cutscenes: duas abordagens em teste
 
 O Spider testou na sexta-feira a conversão de cutscenes feita pelo Ghost, inclusive o funcionamento com o **Dialoguer**, e o resultado foi elogiado (o Ghost chamou de "STELLAR"). Nesta semana, o Spider vai subir o conversor para 50.
+
+![Adventure Quest 3D](/assets/conteudo/2026-12-11-aqworlds-infinity-battleon-briefing-21-ios-frostval-conversao-itens-4.webp)
 
 Outras novidades da área:
 
@@ -78,7 +84,7 @@ Quem está por trás do evento:
 
 O Aranx também criou um set de **Frost Scythe** inspirado na versão do AQ3D. O **ClawSuit** foi citado na reunião, mas sem detalhes.
 
-![Itens de Frostval 2026 criados por Aranx para AQWorlds: Infinity](https://aq2d.com/media/10651/aranx-frostval-items-frost-born-dragon-infinity.jpg)
+![Itens de Frostval 2026 criados por Aranx para AQWorlds: Infinity](/assets/conteudo/2026-12-11-aqworlds-infinity-battleon-briefing-21-ios-frostval-conversao-itens-5.webp)
 
 ## App para iOS está em desenvolvimento
 

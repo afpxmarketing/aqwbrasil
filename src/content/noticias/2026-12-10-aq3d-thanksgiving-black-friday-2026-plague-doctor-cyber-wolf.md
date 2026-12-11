@@ -19,28 +19,32 @@ A equipe do **AdventureQuest 3D** publicou hoje, 10 de dezembro, uma atualizaç�
 
 Para comemorar o Thanksgiving, o Turdricken retornou para você caçar. O post mostra uma prévia dos itens que ele solta, incluindo um visual que transforma a sua cabeça em um peru assado. A Artix não detalhou aqui as chances de drop, então vale conferir no jogo o que cai de cada item.
 
-![Prévia dos novos drops do Wild Turdricken no AQ3D](https://aq3d.com/media/l4nbr14q/newwildturdrickendrops.png?width=926&height=521&format=webp)
+![Prévia dos novos drops do Wild Turdricken no AQ3D](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-1.webp)
 
 ## Plague Doctor chega à Premium Armor shop
 
 O **Plague Doctor** era um pedido antigo da comunidade. Ele nasceu de um conceito que Dage the Evil postou no X e agora virou armadura de verdade. Você encontra o set na **Premium Armor shop**, com mais de uma versão para escolher a que combina mais com o seu estilo.
 
-![Armadura Plague Doctor do AQ3D](https://aq3d.com/media/o2pdq32z/plaguedoctor.png?width=926&height=521&format=webp)
+![Armadura Plague Doctor do AQ3D](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-2.webp)
 
 ## Black Friday: Black Sanctified Set e Cyber Wolf
 
 - **Black Sanctified Set:** o **Sanctified Radiant** foi eleito o set free-to-play favorito do ano. Por isso, ganhou uma variante temporária de Black Friday na **Mote of Wandering Light Rewards Shop**. Ela fica disponível por um mês e depois some até o ano que vem.
 - **Cyber Wolf:** a enquete da comunidade definiu qual montaria ganharia o tratamento Black Friday. O **Salty Dog** venceu, e a equipe esperava a vitória do **Lore-Formed Ram**. O resultado é um lobo preto com faixas de luz, chamado internamente de "RGB Dog". O post não informa preço nem onde comprar, e a Artix ainda não confirmou esses detalhes aqui.
 
-![Montaria Cyber Wolf no AQ3D](https://aq3d.com/media/ubkaitz2/cyberwolf.png?width=926&height=521&format=webp)
+![Montaria Cyber Wolf no AQ3D](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-3.webp)
 
 ## RAW Shadow Priest e a nova variante Dark Priest
 
 O **RAW Shadow Priest** finalmente saiu, depois de um atraso. O bundle ganhou uma variante extra com partículas brilhantes, a **Dark Priest**, que a própria equipe admite lembrar um pouco o visual da Undead Legion. O **Shadow Priest** foi o set de Premium Armor mais votado do ano pela comunidade.
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-4.webp)
+
 ## Mogloween 2026: montarias, pets e travel forms
 
 A loja **Mogloween 2026 Mounts, Pets, and Travel Forms** completa a lista de itens do evento deste ano. Ela traz dois gatos, e cada um existe como montaria, pet e travel form (forma de viagem), além de uma variante com cabeça de abóbora:
+
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-5.webp)
 
 - um gato preto fofo, de origem bruxesca;
 - um gato das sombras adornado com ossos.
@@ -49,7 +53,7 @@ A loja **Mogloween 2026 Mounts, Pets, and Travel Forms** completa a lista de ite
 
 O **Priest** ganhou uma class skin nova, a **Shadow Priest**. O tema é o de um sacerdote tocado pela luz divina e corrompido pela escuridão, com brilhos dourados que lembram o que ele já foi.
 
-![Class skin Shadow Priest para a classe Priest](https://aq3d.com/media/gutjalnc/shadowpriestclassskin.png?width=926&height=521&format=webp)
+![Class skin Shadow Priest para a classe Priest](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-6.webp)
 
 ## Axe of the Fall-en: loja permanente, Limited Time Shop e promo mensal
 
@@ -61,13 +65,15 @@ O **Priest** ganhou uma class skin nova, a **Shadow Priest**. O tema é o de um 
 
 A comunidade pediu um **Regal Halo** que combinasse com as novas wings promocionais, e o **Black Regal Halo** já está na loja de Regal Halo dos **Daily Bosses**.
 
+![Imagem do post oficial da Artix](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-7.webp)
+
 O **Umbral Ascendant Package** custa **US$ 99,99** e inclui:
 
 - **35.000 Dragon Crystals + 17.500 de bônus**, somando **52.500 Dragon Crystals**. Segundo o post, isso rende mais que o dobro do valor de comprar o pacote de US$ 49,99 duas vezes;
 - as **Umbral Ascendant Wings**, cosmético premium;
 - o título exclusivo **"Umbral Ascendant"**.
 
-![Umbral Ascendant Wings, asas premium do AQ3D](https://www.aq3d.com/media/fnvdpftu/umbralascendantwings.png?width=926&height=521&format=webp)
+![Umbral Ascendant Wings, asas premium do AQ3D](/assets/conteudo/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf-8.webp)
 
 ## Mais Bag Space para comprar
 
