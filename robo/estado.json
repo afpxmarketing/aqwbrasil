@@ -58,9 +58,8 @@
     "https://aq2d.com/quick-posts/battleon-briefing-vol-16/": "ignorado-backfill",
     "https://aq2d.com/quick-posts/mogloween_2026/": "ignorado-backfill",
     "https://aq2d.com/quick-posts/battleon-briefing-vol-20/": "antigo",
-    "https://aq2d.com/quick-posts/major_cutscene_victory/": "2026-12-10T22:40:11.333Z"
+    "https://aq2d.com/quick-posts/major_cutscene_victory/": "2026-12-10T22:40:11.333Z",
+    "https://aq2d.com/quick-posts/battleon-briefing-vol-21/": "2026-12-11T00:00:57.679Z"
   },
-  "falhas": {
-    "https://aq2d.com/quick-posts/battleon-briefing-vol-21/": 1
-  }
+  "falhas": {}
 }
