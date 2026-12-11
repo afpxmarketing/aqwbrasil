@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist --output-subdir busca-indice",
     "preview": "astro preview",
     "robo": "node robo/coletar.mjs",
     "avisar": "node robo/avisar.mjs"
@@ -23,5 +23,8 @@
     "sharp": "^0.35.6"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  }
 }

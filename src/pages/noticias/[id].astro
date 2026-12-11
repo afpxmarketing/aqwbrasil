@@ -68,7 +68,10 @@ const jsonLd = [
   </TopoCena>
   <div class="wrap">
     <div class="layout">
-      <article class="materia">
+      <article class="materia" data-pagefind-body data-pagefind-filter="tipo:Notícias">
+        <span hidden data-pagefind-meta="title">{d.titulo}</span>
+        <span hidden data-pagefind-meta="tipo">Notícia</span>
+        {d.imagem && <span hidden data-pagefind-meta="image">{d.imagem}</span>}
         {d.imagem && (
           <figure class="capa-materia">
             <div class="capa-moldura cena" style={`--cena:url(${j.cena}.webp);--cena-sm:url(${j.cena}-960.webp)`}>

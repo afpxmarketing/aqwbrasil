@@ -40,7 +40,13 @@ const jsonLd = [{
       <span>publicado em <time datetime={d.data.toISOString()}>{dataLonga(d.data)}</time></span>
     </p>
     <div class="vidro video-moldura"><YouTube id={d.videoId} titulo={d.titulo} /></div>
-    {d.resumo && <p class="video-resumo">{d.resumo}</p>}
+    <div data-pagefind-body data-pagefind-filter="tipo:Vídeos">
+      <span hidden data-pagefind-meta="title">{d.titulo}</span>
+      <span hidden data-pagefind-meta="tipo">Vídeo de {d.canal}</span>
+      <span hidden data-pagefind-meta="image">{miniatura(d.videoId)}</span>
+      <p hidden>{d.titulo} — {d.canal}</p>
+      {d.resumo && <p class="video-resumo">{d.resumo}</p>}
+    </div>
     <p class="muted video-credito">Vídeo de <a href={`https://www.youtube.com/@${d.canalHandle}`} rel="noopener" target="_blank">{d.canal}</a>, exibido pelo player oficial do YouTube. Curtiu? Inscreva-se no canal.</p>
 
     {maisDoCanal.length > 0 && (

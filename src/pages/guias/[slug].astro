@@ -52,7 +52,10 @@ const jsonLd = [
   </TopoCena>
   <div class="wrap">
     <div class="layout">
-      <article class="materia">
+      <article class="materia" data-pagefind-body data-pagefind-filter="tipo:Guias">
+        <span hidden data-pagefind-meta="title">{d.titulo}</span>
+        <span hidden data-pagefind-meta="tipo">Guia</span>
+        {d.capa && <span hidden data-pagefind-meta="image">{d.capa}</span>}
         <div class="corpo"><Content /></div>
         {d.faq.length > 0 && (
           <section class="vidro painel faq" aria-labelledby="t-faq">
