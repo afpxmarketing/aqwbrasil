@@ -595,3 +595,82 @@ img{max-width:100%}
 .corpo .figura img{margin:0;width:auto;max-width:100%;max-height:520px;object-fit:contain;background:rgba(0,0,0,.25)}
 .corpo .figura figcaption{font-size:13px;color:var(--silver);text-align:center;max-width:60ch;line-height:1.45}
 .corpo img.icone-skill{display:inline-block;width:32px;height:32px;margin:0 8px 0 0;vertical-align:middle;border-radius:6px;box-shadow:none;background:#0c0b12}
+.topo-acoes{position:relative}
+.topo-icone.ativo{color:var(--gold-light);border-color:var(--gold)}
+.topo-ponto{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:#FF7135;box-shadow:0 0 0 2px #15121c}
+.topo-conta.logado{background:var(--cor-conta,#E4B94E);color:#1a1208;font-weight:800;font-size:17px;border-color:transparent}
+.push-painel{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,92vw);padding:18px;border-radius:var(--r-g);z-index:50;display:flex;flex-direction:column;gap:10px;background:rgba(18,16,25,.96)}
+.push-painel[hidden]{display:none}
+.push-titulo{margin:0;font-weight:700;color:var(--gold-light)}
+.push-texto,.push-status{margin:0;font-size:14px;color:var(--silver);line-height:1.45}
+.push-prefs{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.push-prefs label{display:flex;gap:8px;align-items:center;color:#f3ead6;font-size:15px}
+.push-acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== Conta (entrar, cadastro, minha conta) ===== */
+.conta-caixa{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.conta-painel{padding:26px;border-radius:var(--r-g)}
+.conta-painel h2{margin:0 0 6px;color:var(--gold-light);font-size:24px}
+.conta-abas{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--vidro-borda)}
+.conta-abas button{all:unset;cursor:pointer;padding:10px 16px;color:var(--silver);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.conta-abas button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+.conta-form{display:flex;flex-direction:column;gap:14px}
+.conta-form label{display:flex;flex-direction:column;gap:6px;color:#f3ead6;font-weight:600;font-size:15px}
+.conta-form small{font-weight:400;color:var(--silver);font-size:13px}
+.conta-form input[type=text],.conta-form input[type=email],.conta-form input[type=password],.conta-form input[type=tel],.conta-form textarea,.conta-form select{padding:12px 14px;border-radius:12px;border:1px solid var(--vidro-borda);background:rgba(8,7,12,.7);color:#fff;font:inherit;font-weight:400}
+.conta-form input:focus,.conta-form textarea:focus,.conta-form select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.conta-form input:disabled{opacity:.6}
+.conta-form [aria-invalid="true"]{border-color:#ff7a6b}
+.conta-form .btn{align-self:flex-start}
+.campo-duplo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.campo-duplo{grid-template-columns:1fr}}
+.jogos-escolha{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.jogos-escolha legend{font-weight:600;margin-bottom:8px;color:#f3ead6}
+.conta-form .jogo-opcao{flex-direction:row;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--vidro-borda);background:rgba(255,255,255,.04);cursor:pointer;font-weight:500}
+.jogo-opcao:has(input:checked){border-color:var(--gold);background:rgba(228,185,78,.12)}
+.nicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.nicks [hidden]{display:none}
+.conta-form .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;line-height:1.45}
+.conta-form .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}
+.armadilha{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-erro{margin:0;min-height:1.3em;color:#ff9d8f;font-size:14px}
+.link-botao{all:unset;cursor:pointer;color:var(--gold-light);font-size:14px;text-decoration:underline;align-self:flex-start}
+.aviso-conta{margin:0;padding:14px 18px;border-radius:14px;background:rgba(228,185,78,.14);border:1px solid var(--gold);color:#fff}
+.trocar-senha,.excluir-conta{border-top:1px solid var(--vidro-borda);padding-top:12px}
+.trocar-senha summary,.excluir-conta summary{cursor:pointer;color:var(--gold-light);font-weight:600}
+.trocar-senha .campo-duplo{margin-top:12px}
+.texto-legal{max-width:760px;margin:0 auto}
+
+/* ===== Bate-papo ===== */
+.chat-portao{max-width:620px;margin:0 auto;padding:30px;border-radius:var(--r-g);text-align:center}
+.chat-portao h3{margin:0 0 8px;color:var(--gold-light);font-size:24px}
+.chat-portao .actions{justify-content:center}
+.chat{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:'salas salas' 'janela regras';gap:16px}
+.chat-salas{grid-area:salas;display:flex;gap:8px;flex-wrap:wrap}
+.chat-salas button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;border:1px solid var(--vidro-borda);background:rgba(255,255,255,.04);color:var(--silver);font-weight:600}
+.chat-salas button[aria-selected="true"]{background:rgba(228,185,78,.18);border-color:var(--gold);color:#fff}
+.chat-janela{grid-area:janela;border-radius:var(--r-g);padding:12px;display:flex;flex-direction:column;min-width:0}
+.chat-mensagens{list-style:none;margin:0;padding:6px;height:min(62vh,560px);overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.chat-msg{padding:8px 12px;border-radius:12px;position:relative}
+.chat-msg:hover{background:rgba(255,255,255,.04)}
+.chat-msg.minha{background:rgba(228,185,78,.07)}
+.chat-msg-topo{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.chat-msg-topo strong{font-size:14px}
+.chat-msg-topo time{color:var(--silver);font-size:12px;margin-left:auto}
+.selo-mod{font-size:11px;padding:1px 7px;border-radius:999px;background:#FF7135;color:#1a1208;font-weight:700}
+.selo-jogo{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--vidro-borda);color:var(--silver)}
+.selo-aqw{border-color:#FF7135;color:#ffb08f}.selo-aq3d{border-color:#39D8FF;color:#9be9ff}.selo-infinity{border-color:#FFCF57;color:#ffe29a}
+.chat-msg-texto{margin:3px 0 0;color:#f3ead6;line-height:1.45;word-break:break-word;white-space:pre-wrap}
+.chat-msg-texto.removida{color:var(--silver);font-style:italic}
+.chat-msg-acoes{position:absolute;right:8px;top:6px;display:none;gap:6px}
+.chat-msg:hover .chat-msg-acoes,.chat-msg:focus-within .chat-msg-acoes{display:flex}
+.chat-msg-acoes button{all:unset;cursor:pointer;font-size:12px;padding:2px 8px;border-radius:6px;background:#1d1926;border:1px solid var(--vidro-borda);color:var(--silver)}
+.chat-vazio{color:var(--silver);text-align:center;padding:40px 10px}
+.chat-form{display:flex;gap:10px;padding-top:10px;border-top:1px solid var(--vidro-borda)}
+.chat-form input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--vidro-borda);background:rgba(8,7,12,.7);color:#fff;font:inherit}
+.chat-status{margin:6px 0 0;min-height:1.2em;font-size:13px;color:#ff9d8f}
+.chat-regras{grid-area:regras;border-radius:var(--r-g);padding:20px;align-self:start}
+.chat-regras h3{margin:0 0 10px;color:var(--gold-light)}
+.chat-regras ul{margin:0;padding-left:18px;color:#f3ead6;line-height:1.5;font-size:14px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:900px){.chat{grid-template-columns:1fr;grid-template-areas:'salas' 'janela' 'regras'}.chat-msg-acoes{display:flex;position:static;margin-top:4px}}
+[hidden]{display:none !important}

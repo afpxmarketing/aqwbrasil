@@ -9,7 +9,10 @@ import Enquete from '../components/Enquete.astro';
 import { SITE, JOGOS, AUTOR } from '../../site.config.mjs';
 import { todasNoticias, todosVideos, todosGuias, urlNoticia, urlGuia, urlVideo, dataLonga, dataCurta, hora } from '../lib/util.js';
 
-const lista = await todasNoticias();
+const todas = await todasNoticias();
+// Notícia marcada como destaque no painel (últimos 7 dias) vira a manchete.
+const fixada = todas.find((n) => n.data.destaque && Date.now() - n.data.data.getTime() < 7 * 864e5);
+const lista = fixada ? [fixada, ...todas.filter((n) => n !== fixada)] : todas;
 const [manchete, ...resto] = lista;
 const jm = manchete ? JOGOS[manchete.data.jogo] : JOGOS.aqw;
 const contagem = (slug) => lista.filter((n) => n.data.jogo === slug).length;

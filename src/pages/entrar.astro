@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
+---
+<Base titulo="Entrar ou criar conta" descricao="Crie sua conta na comunidade brasileira de AQW, AQ3D e AQWorlds Infinity e entre no bate-papo." jogoAtivo="comunidade" capa noindex>
+  <TopoCena cenario="ldonator" cor="#E4B94E">
+    <p class="capa-tags"><span class="pill pill-jogo">Comunidade</span></p>
+    <h1>Entre para a comunidade</h1>
+    <p>Com uma conta você conversa no bate-papo com outros jogadores brasileiros de AQWorlds, AQ3D e AQWorlds Infinity. É grátis.</p>
+  </TopoCena>
+
+  <div class="wrap">
+    <section class="secao conta-caixa">
+      <p class="aviso-conta" data-aviso role="status" hidden></p>
+      <div class="vidro conta-painel">
+        <div class="conta-abas" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-aba="entrar">Entrar</button>
+          <button type="button" role="tab" aria-selected="false" data-aba="criar">Criar conta</button>
+        </div>
+
+        <form class="conta-form" data-form="entrar" novalidate>
+          <label>Usuário ou e-mail<input name="login" type="text" autocomplete="username" required /></label>
+          <label>Senha<input name="senha" type="password" autocomplete="current-password" required /></label>
+          <button class="btn primary" type="submit">Entrar</button>
+          <button type="button" class="link-botao" data-abrir-esqueci>Esqueci a senha</button>
+          <p class="form-erro" role="alert"></p>
+        </form>
+
+        <form class="conta-form" data-form="esqueci" novalidate hidden>
+          <p class="muted">Digite o e-mail da sua conta. Se ele estiver cadastrado, enviamos um link para criar uma senha nova.</p>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+          <button class="btn primary" type="submit">Enviar link</button>
+          <button type="button" class="link-botao" data-voltar>Voltar para entrar</button>
+          <p class="form-erro" role="alert"></p>
+        </form>
+
+        <form class="conta-form" data-form="criar" novalidate hidden>
+          <div class="campo-duplo">
+            <label>Usuário<input name="usuario" type="text" autocomplete="username" maxlength="20" pattern="[a-z0-9_]{3,20}" required />
+              <small>3 a 20 letras minúsculas, números ou _. Aparece no bate-papo.</small></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" required />
+              <small>Enviamos um link para confirmar.</small></label>
+          </div>
+          <div class="campo-duplo">
+            <label>Senha<input name="senha" type="password" autocomplete="new-password" minlength="8" required /><small>Pelo menos 8 caracteres.</small></label>
+            <label>Telefone (opcional)<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(17) 99999-9999" /><small>Não aparece para ninguém.</small></label>
+          </div>
+          <fieldset class="jogos-escolha">
+            <legend>Quais jogos você joga?</legend>
+            <label class="jogo-opcao"><input type="checkbox" name="jogos" value="aqw" /> <span>AQWorlds</span></label>
+            <label class="jogo-opcao"><input type="checkbox" name="jogos" value="aq3d" /> <span>AQ3D</span></label>
+            <label class="jogo-opcao"><input type="checkbox" name="jogos" value="infinity" /> <span>AQW Infinity</span></label>
+          </fieldset>
+          <div class="nicks" data-nicks>
+            <label data-nick="aqw" hidden>Seu nome no AQWorlds<input name="nick_aqw" type="text" maxlength="30" /></label>
+            <label data-nick="aq3d" hidden>Seu nome no AQ3D<input name="nick_aq3d" type="text" maxlength="30" /></label>
+            <label data-nick="infinity" hidden>Seu nome no AQW Infinity<input name="nick_infinity" type="text" maxlength="30" /></label>
+          </div>
+          <input class="armadilha" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="check"><input type="checkbox" name="maior13" /><span>Tenho 13 anos ou mais.</span></label>
+          <label class="check"><input type="checkbox" name="termos" /><span>Li e aceito os <a href="/termos/" target="_blank">termos de uso</a> e a <a href="/privacidade/" target="_blank">política de privacidade</a>.</span></label>
+          <button class="btn primary" type="submit">Criar minha conta</button>
+          <p class="form-erro" role="alert"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var formas = {}; document.querySelectorAll('[data-form]').forEach(function (f) { formas[f.dataset.form] = f; });
+      var aviso = document.querySelector('[data-aviso]');
+      function mostrar(nome) {
+        Object.keys(formas).forEach(function (k) { formas[k].hidden = k !== nome; });
+        document.querySelectorAll('[data-aba]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.aba === nome || (nome === 'esqueci' && b.dataset.aba === 'entrar'))); });
+        var c = formas[nome].querySelector('input'); if (c) c.focus();
+      }
+      function avisar(t) { aviso.textContent = t; aviso.hidden = false; }
+      document.querySelectorAll('[data-aba]').forEach(function (b) { b.addEventListener('click', function () { mostrar(b.dataset.aba); }); });
+      document.querySelector('[data-abrir-esqueci]').addEventListener('click', function () { mostrar('esqueci'); });
+      document.querySelector('[data-voltar]').addEventListener('click', function () { mostrar('entrar'); });
+      var q = new URLSearchParams(location.search);
+      if (q.get('confirmado')) avisar('E-mail confirmado! Agora é só entrar e ir para o bate-papo.');
+      if (q.get('confirmacao') === 'invalida') avisar('Esse link de confirmação não vale mais. Entre na conta e peça um novo.');
+      if (q.get('criar') !== null || location.hash === '#criar') mostrar('criar');
+
+      // nomes no jogo aparecem conforme os jogos marcados
+      formas.criar.querySelectorAll('input[name="jogos"]').forEach(function (c) {
+        c.addEventListener('change', function () { formas.criar.querySelector('[data-nick="' + c.value + '"]').hidden = !c.checked; });
+      });
+      var tel = formas.criar.telefone;
+      tel.addEventListener('input', function () {
+        var d = tel.value.replace(/\D/g, '').slice(0, 11);
+        tel.value = d.length > 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7) : d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+      });
+
+      function enviar(form, url, dados, ok) {
+        var erro = form.querySelector('.form-erro'), botao = form.querySelector('button[type="submit"]');
+        erro.textContent = ''; botao.disabled = true;
+        form.querySelectorAll('[aria-invalid]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
+        window.aqwbrApi(url, dados).then(ok).catch(function (e) {
+          erro.textContent = e.message;
+          var campo = e.dados && e.dados.campo && form.querySelector('[name="' + e.dados.campo + '"]');
+          if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+        }).finally(function () { botao.disabled = false; });
+      }
+      var destino = q.get('voltar') && q.get('voltar').startsWith('/') ? q.get('voltar') : '/comunidade/';
+      formas.entrar.addEventListener('submit', function (e) {
+        e.preventDefault();
+        enviar(formas.entrar, '/api/conta.php?acao=entrar', { login: formas.entrar.login.value, senha: formas.entrar.senha.value }, function () { location.href = destino; });
+      });
+      formas.esqueci.addEventListener('submit', function (e) {
+        e.preventDefault();
+        enviar(formas.esqueci, '/api/conta.php?acao=esqueci', { email: formas.esqueci.email.value }, function () {
+          mostrar('entrar'); avisar('Se esse e-mail tiver conta, o link para criar uma senha nova chega em alguns minutos. Olhe também o spam.');
+        });
+      });
+      formas.criar.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = formas.criar;
+        var jogos = Array.prototype.map.call(f.querySelectorAll('input[name="jogos"]:checked'), function (c) { return c.value; });
+        enviar(f, '/api/conta.php?acao=cadastrar', {
+          usuario: f.usuario.value, email: f.email.value, senha: f.senha.value, telefone: f.telefone.value, jogos: jogos,
+          nicks: { aqw: f.nick_aqw.value, aq3d: f.nick_aq3d.value, infinity: f.nick_infinity.value },
+          maior13: f.maior13.checked, termos: f.termos.checked, site: f.site.value,
+        }, function (d) { location.href = '/conta/?novo=1' + (d.emailEnviado ? '' : '&semEmail=1'); });
+      });
+    })();
+  </script>
+</Base>

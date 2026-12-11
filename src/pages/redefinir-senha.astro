@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
+---
+<Base titulo="Criar nova senha" descricao="Crie uma nova senha para a sua conta do AQWBRASIL." jogoAtivo="comunidade" capa noindex>
+  <TopoCena cenario="ldonator" cor="#E4B94E">
+    <h1>Criar nova senha</h1>
+    <p>Escolha uma senha nova com pelo menos 8 caracteres.</p>
+  </TopoCena>
+  <div class="wrap">
+    <section class="secao conta-caixa">
+      <form class="vidro conta-painel conta-form" data-redefinir novalidate>
+        <label>Nova senha<input name="senha" type="password" autocomplete="new-password" minlength="8" required /></label>
+        <label>Repita a nova senha<input name="senha2" type="password" autocomplete="new-password" minlength="8" required /></label>
+        <button class="btn primary" type="submit">Salvar nova senha</button>
+        <p class="form-erro" role="alert"></p>
+      </form>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var f = document.querySelector('[data-redefinir]'), erro = f.querySelector('.form-erro');
+      var token = new URLSearchParams(location.search).get('token') || '';
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); erro.textContent = '';
+        if (f.senha.value !== f.senha2.value) { erro.textContent = 'As duas senhas não são iguais.'; return; }
+        window.aqwbrApi('/api/conta.php?acao=redefinir', { token: token, senha: f.senha.value }).then(function () { location.href = '/conta/'; })
+          .catch(function (e) { erro.textContent = e.message; });
+      });
+    })();
+  </script>
+</Base>

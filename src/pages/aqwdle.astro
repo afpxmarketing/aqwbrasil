@@ -141,6 +141,7 @@ import TopoCena from '../components/TopoCena.astro';
       }
       function terminar(venceu) {
         estado.fim = true; estado.venceu = venceu;
+        if (window.aqwbrEvento) { window.aqwbrEvento('aqwdle_jogo', String(numero)); if (venceu) window.aqwbrEvento('aqwdle_vitoria', String(estado.palpites.length)); }
         var s = ler('aqwdle:stats', { jogos: 0, vitorias: 0, seq: 0, melhor: 0, dist: [0, 0, 0, 0, 0, 0], ultimo: 0 });
         s.jogos++;
         if (venceu) { s.vitorias++; s.dist[estado.palpites.length - 1]++; s.seq = s.ultimo === numero - 1 ? s.seq + 1 : 1; s.melhor = Math.max(s.melhor, s.seq); }

@@ -1,0 +1,25 @@
+---
+// Botões do topo: notificações (sino) e conta (entrar / minha conta).
+---
+<button type="button" class="topo-icone" data-push-botao aria-label="Ativar notificações de novidades" title="Notificações" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19.5a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <span class="topo-ponto" data-push-ponto hidden></span>
+</button>
+<a class="topo-icone topo-conta" href="/entrar/" data-conta-botao aria-label="Entrar ou criar conta" title="Entrar">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</a>
+<div class="push-painel vidro" data-push-painel hidden role="dialog" aria-label="Notificações do AQWBRASIL">
+  <p class="push-titulo">Receber novidades no navegador</p>
+  <p class="push-texto" data-push-texto>Avisamos quando sair notícia, guia ou vídeo novo da comunidade. Você pode desligar quando quiser.</p>
+  <fieldset class="push-prefs">
+    <legend class="sr-only">O que você quer receber</legend>
+    <label><input type="checkbox" value="noticias" checked /> Notícias</label>
+    <label><input type="checkbox" value="guias" checked /> Guias</label>
+    <label><input type="checkbox" value="videos" checked /> Vídeos da comunidade</label>
+  </fieldset>
+  <div class="push-acoes">
+    <button type="button" class="btn primary" data-push-ativar>Ativar notificações</button>
+    <button type="button" class="btn" data-push-desativar hidden>Desativar</button>
+  </div>
+  <p class="push-status" data-push-status role="status"></p>
+</div>

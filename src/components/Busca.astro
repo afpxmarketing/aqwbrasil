@@ -69,6 +69,7 @@
         if (minha !== vez || !res) return;
         if (!res.results.length) { lista.replaceChildren(); status.textContent = 'Nada encontrado para "' + q + '". Tente outra palavra, como o nome da classe ou do evento.'; return; }
         status.textContent = res.results.length === 1 ? '1 resultado' : res.results.length + ' resultados';
+        clearTimeout(buscar.t); buscar.t = setTimeout(function () { if (window.aqwbrEvento) window.aqwbrEvento('busca', q.toLowerCase().slice(0, 60)); }, 1500);
         return Promise.all(res.results.slice(0, 12).map(function (r) { return r.data(); })).then(function (dados) {
           if (minha !== vez) return;
           lista.replaceChildren.apply(lista, dados.map(item));

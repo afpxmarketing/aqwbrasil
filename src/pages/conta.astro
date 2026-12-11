@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
+---
+<Base titulo="Minha conta" descricao="Sua conta na comunidade do AQWBRASIL." jogoAtivo="comunidade" capa noindex>
+  <TopoCena cenario="ldonator" cor="#E4B94E">
+    <p class="capa-tags"><span class="pill pill-jogo">Comunidade</span></p>
+    <h1 data-ola>Minha conta</h1>
+    <p>Seus dados, seus jogos e seus nomes dentro de cada jogo.</p>
+    <div class="actions"><a class="btn primary" href="/comunidade/">Ir para o bate-papo</a></div>
+  </TopoCena>
+
+  <div class="wrap">
+    <section class="secao conta-caixa">
+      <p class="aviso-conta" data-aviso role="status" hidden></p>
+      <div class="vidro conta-painel" data-carregando><p class="muted">Carregando…</p></div>
+
+      <form class="vidro conta-painel conta-form" data-perfil novalidate hidden>
+        <h2>Seus dados</h2>
+        <div class="campo-duplo">
+          <label>Usuário<input name="usuario" type="text" disabled /><small>O nome de usuário não muda.</small></label>
+          <label>E-mail<input name="email" type="email" disabled /><small data-status-email></small></label>
+        </div>
+        <label>Telefone (opcional)<input name="telefone" type="tel" inputmode="tel" placeholder="(17) 99999-9999" /><small>Não aparece para ninguém.</small></label>
+        <fieldset class="jogos-escolha">
+          <legend>Quais jogos você joga?</legend>
+          <label class="jogo-opcao"><input type="checkbox" name="jogos" value="aqw" /> <span>AQWorlds</span></label>
+          <label class="jogo-opcao"><input type="checkbox" name="jogos" value="aq3d" /> <span>AQ3D</span></label>
+          <label class="jogo-opcao"><input type="checkbox" name="jogos" value="infinity" /> <span>AQW Infinity</span></label>
+        </fieldset>
+        <div class="nicks">
+          <label data-nick="aqw" hidden>Seu nome no AQWorlds<input name="nick_aqw" type="text" maxlength="30" /></label>
+          <label data-nick="aq3d" hidden>Seu nome no AQ3D<input name="nick_aq3d" type="text" maxlength="30" /></label>
+          <label data-nick="infinity" hidden>Seu nome no AQW Infinity<input name="nick_infinity" type="text" maxlength="30" /></label>
+        </div>
+        <details class="trocar-senha">
+          <summary>Trocar senha</summary>
+          <div class="campo-duplo">
+            <label>Senha atual<input name="senhaAtual" type="password" autocomplete="current-password" /></label>
+            <label>Nova senha<input name="novaSenha" type="password" autocomplete="new-password" minlength="8" /></label>
+          </div>
+        </details>
+        <button class="btn primary" type="submit">Salvar</button>
+        <p class="form-erro" role="alert"></p>
+      </form>
+
+      <div class="vidro conta-painel" data-extras hidden>
+        <h2>Sessão e dados</h2>
+        <div class="actions">
+          <button type="button" class="btn" data-sair>Sair da conta</button>
+          <button type="button" class="btn" data-reenviar hidden>Reenviar e-mail de confirmação</button>
+        </div>
+        <details class="excluir-conta">
+          <summary>Excluir minha conta</summary>
+          <p class="muted">Apaga seus dados de cadastro e esconde suas mensagens do bate-papo. Não dá para desfazer.</p>
+          <form class="conta-form" data-excluir novalidate>
+            <label>Digite sua senha para confirmar<input name="senha" type="password" autocomplete="current-password" /></label>
+            <button class="btn" type="submit">Excluir conta para sempre</button>
+            <p class="form-erro" role="alert"></p>
+          </form>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var api = window.aqwbrApi || function () {};
+      var form = document.querySelector('[data-perfil]');
+      var aviso = document.querySelector('[data-aviso]');
+      function avisar(t) { aviso.textContent = t; aviso.hidden = false; }
+      var q = new URLSearchParams(location.search);
+      function preencher(u) {
+        document.querySelector('[data-carregando]').hidden = true;
+        form.hidden = false; document.querySelector('[data-extras]').hidden = false;
+        document.querySelector('[data-ola]').textContent = 'Olá, ' + u.usuario;
+        form.usuario.value = u.usuario; form.email.value = u.email; form.telefone.value = u.telefone || '';
+        document.querySelector('[data-status-email]').textContent = u.confirmado ? 'E-mail confirmado.' : 'Falta confirmar o e-mail.';
+        document.querySelector('[data-reenviar]').hidden = u.confirmado;
+        form.querySelectorAll('input[name="jogos"]').forEach(function (c) {
+          c.checked = u.jogos.indexOf(c.value) >= 0;
+          form.querySelector('[data-nick="' + c.value + '"]').hidden = !c.checked;
+          form['nick_' + c.value].value = u.nicks[c.value] || '';
+        });
+        if (q.get('novo')) avisar(q.get('semEmail') ? 'Conta criada! Não conseguimos mandar o e-mail de confirmação agora: use o botão "Reenviar e-mail de confirmação" daqui a pouco.' : 'Conta criada! Mandamos um link para ' + u.email + '. Confirme o e-mail para entrar no bate-papo (olhe também o spam).');
+        else if (!u.confirmado) avisar('Confirme seu e-mail para usar o bate-papo. Não chegou? Use o botão "Reenviar e-mail de confirmação".');
+      }
+      function carregar() {
+        fetch('/api/conta.php?acao=eu', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.usuario) { location.href = '/entrar/?voltar=/conta/'; return; }
+          preencher(d.usuario);
+        }).catch(function () { document.querySelector('[data-carregando]').textContent = 'Não foi possível carregar sua conta. Recarregue a página.'; });
+      }
+      form.querySelectorAll('input[name="jogos"]').forEach(function (c) { c.addEventListener('change', function () { form.querySelector('[data-nick="' + c.value + '"]').hidden = !c.checked; }); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var erro = form.querySelector('.form-erro'); erro.textContent = '';
+        var jogos = Array.prototype.map.call(form.querySelectorAll('input[name="jogos"]:checked'), function (c) { return c.value; });
+        window.aqwbrApi('/api/conta.php?acao=atualizar', {
+          telefone: form.telefone.value, jogos: jogos, nicks: { aqw: form.nick_aqw.value, aq3d: form.nick_aq3d.value, infinity: form.nick_infinity.value },
+          senhaAtual: form.senhaAtual.value, novaSenha: form.novaSenha.value,
+        }).then(function (d) { form.senhaAtual.value = ''; form.novaSenha.value = ''; preencher(d.usuario); avisar('Dados salvos.'); })
+          .catch(function (e) { erro.textContent = e.message; });
+      });
+      document.querySelector('[data-sair]').addEventListener('click', function () {
+        window.aqwbrApi('/api/conta.php?acao=sair', {}).finally(function () { location.href = '/'; });
+      });
+      document.querySelector('[data-reenviar]').addEventListener('click', function () {
+        window.aqwbrApi('/api/conta.php?acao=reenviar', {}).then(function (d) { avisar(d.jaConfirmado ? 'Seu e-mail já está confirmado.' : d.ok ? 'Enviamos um novo link. Olhe também o spam.' : 'Não conseguimos enviar agora. Tente mais tarde.'); })
+          .catch(function (e) { avisar(e.message); });
+      });
+      var ex = document.querySelector('[data-excluir]');
+      ex.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!confirm('Excluir sua conta para sempre?')) return;
+        window.aqwbrApi('/api/conta.php?acao=excluir', { senha: ex.senha.value }).then(function () { location.href = '/?conta=excluida'; })
+          .catch(function (e) { ex.querySelector('.form-erro').textContent = e.message; });
+      });
+      var tel = form.telefone;
+      tel.addEventListener('input', function () {
+        var d = tel.value.replace(/\D/g, '').slice(0, 11);
+        tel.value = d.length > 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7) : d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+      });
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', carregar); else carregar();
+    })();
+  </script>
+</Base>

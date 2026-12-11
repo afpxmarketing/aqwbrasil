@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
+---
+<Base titulo="Bate-papo da comunidade brasileira de AQW" descricao="Converse com jogadores brasileiros de AQWorlds, AQ3D e AQWorlds Infinity: sala geral e uma sala para cada jogo." jogoAtivo="comunidade" capa>
+  <TopoCena cenario="ranking" cor="#E4B94E">
+    <p class="capa-tags"><span class="pill pill-jogo">Comunidade</span><span class="pill" data-online hidden></span></p>
+    <h1>Bate-papo da comunidade</h1>
+    <p>Converse com jogadores brasileiros de AQWorlds, AQ3D e AQWorlds Infinity. Uma sala geral e uma sala para cada jogo.</p>
+  </TopoCena>
+
+  <div class="wrap">
+    <section class="secao chat-area" aria-labelledby="t-chat">
+      <h2 id="t-chat" class="sr-only">Salas</h2>
+
+      <div class="vidro chat-portao" data-portao hidden>
+        <h3 data-portao-titulo>Entre para conversar</h3>
+        <p data-portao-texto>O bate-papo é só para quem tem conta. Leva um minuto e é grátis.</p>
+        <div class="actions" data-portao-acoes>
+          <a class="btn primary" href="/entrar/?criar&voltar=/comunidade/">Criar conta</a>
+          <a class="btn" href="/entrar/?voltar=/comunidade/">Já tenho conta</a>
+        </div>
+      </div>
+
+      <div class="chat" data-chat hidden>
+        <div class="chat-salas" role="tablist" aria-label="Salas do bate-papo">
+          <button type="button" role="tab" aria-selected="true" data-sala="geral"># geral</button>
+          <button type="button" role="tab" aria-selected="false" data-sala="aqw"># aqworlds</button>
+          <button type="button" role="tab" aria-selected="false" data-sala="aq3d"># aq3d</button>
+          <button type="button" role="tab" aria-selected="false" data-sala="infinity"># infinity</button>
+        </div>
+        <div class="vidro chat-janela">
+          <ol class="chat-mensagens" data-mensagens aria-live="polite" aria-relevant="additions"></ol>
+          <form class="chat-form" data-form-chat autocomplete="off">
+            <label class="sr-only" for="chat-texto">Mensagem</label>
+            <input id="chat-texto" type="text" maxlength="500" placeholder="Escreva uma mensagem…" />
+            <button class="btn primary" type="submit">Enviar</button>
+          </form>
+          <p class="chat-status" data-status role="status"></p>
+        </div>
+        <aside class="vidro chat-regras">
+          <h3>Regras rápidas</h3>
+          <ul>
+            <li>Respeito sempre. Ofensa, preconceito e assédio dão suspensão.</li>
+            <li>Não peça nem passe telefone, e-mail, endereço ou senha. O sistema remove contatos e links automaticamente.</li>
+            <li>Nada de venda de contas, bots ou servidores piratas.</li>
+            <li>Viu algo errado? Use o botão "Denunciar" na mensagem.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var chat = document.querySelector('[data-chat]'), portao = document.querySelector('[data-portao]');
+      var lista = document.querySelector('[data-mensagens]'), form = document.querySelector('[data-form-chat]');
+      var campo = document.getElementById('chat-texto'), status = document.querySelector('[data-status]'), online = document.querySelector('[data-online]');
+      var sala = 'geral', ultimo = 0, timer = null, carregando = false, eu = null;
+      var NOMES = { aqw: 'AQW', aq3d: 'AQ3D', infinity: 'Infinity' };
+      var fmt = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      function portaoMostrar(titulo, texto, semAcoes) {
+        portao.hidden = false; chat.hidden = true;
+        document.querySelector('[data-portao-titulo]').textContent = titulo;
+        document.querySelector('[data-portao-texto]').textContent = texto;
+        if (semAcoes) document.querySelector('[data-portao-acoes]').innerHTML = '<a class="btn primary" href="/conta/">Abrir minha conta</a>';
+      }
+      function linha(m) {
+        var li = document.createElement('li'); li.className = 'chat-msg' + (m.meu ? ' minha' : ''); li.dataset.id = m.id;
+        var topo = document.createElement('div'); topo.className = 'chat-msg-topo';
+        var nome = document.createElement('strong'); nome.textContent = m.usuario; nome.style.color = m.cor;
+        topo.appendChild(nome);
+        if (m.papel === 'admin' || m.papel === 'mod') { var s = document.createElement('span'); s.className = 'selo-mod'; s.textContent = m.papel === 'admin' ? 'admin' : 'mod'; topo.appendChild(s); }
+        m.jogos.forEach(function (j) { var t = document.createElement('span'); t.className = 'selo-jogo selo-' + j; t.textContent = NOMES[j]; topo.appendChild(t); });
+        var h = document.createElement('time'); h.dateTime = m.criado; h.textContent = fmt.format(new Date(m.criado)); topo.appendChild(h);
+        var texto = document.createElement('p'); texto.className = 'chat-msg-texto';
+        if (m.oculto) { texto.textContent = 'Mensagem removida pela moderação.'; texto.classList.add('removida'); } else texto.textContent = m.texto;
+        li.append(topo, texto);
+        if (!m.meu && !m.oculto) {
+          var acoes = document.createElement('div'); acoes.className = 'chat-msg-acoes';
+          var den = document.createElement('button'); den.type = 'button'; den.textContent = 'Denunciar';
+          den.addEventListener('click', function () {
+            var motivo = prompt('Por que você está denunciando esta mensagem? (opcional)');
+            if (motivo === null) return;
+            window.aqwbrApi('/api/chat.php?acao=denunciar', { id: m.id, motivo: motivo }).then(function () { den.textContent = 'Denunciada'; den.disabled = true; });
+          });
+          acoes.appendChild(den);
+          if (eu && (eu.papel === 'admin' || eu.papel === 'mod')) {
+            var oc = document.createElement('button'); oc.type = 'button'; oc.textContent = 'Remover';
+            oc.addEventListener('click', function () { window.aqwbrApi('/api/chat.php?acao=ocultar', { id: m.id }).then(function () { texto.textContent = 'Mensagem removida pela moderação.'; texto.classList.add('removida'); acoes.remove(); }); });
+            acoes.appendChild(oc);
+          }
+          li.appendChild(acoes);
+        }
+        return li;
+      }
+      function noFundo() { return lista.scrollHeight - lista.scrollTop - lista.clientHeight < 80; }
+      function buscar() {
+        if (carregando || document.hidden) return;
+        carregando = true;
+        fetch('/api/chat.php?sala=' + sala + '&depois=' + ultimo, { credentials: 'same-origin' }).then(function (r) {
+          return r.json().then(function (d) { if (!r.ok) { var e = new Error(d.erro || 'Erro'); e.status = r.status; e.dados = d; throw e; } return d; });
+        }).then(function (d) {
+          portao.hidden = true; chat.hidden = false; eu = d.eu;
+          var descer = ultimo === 0 || noFundo();
+          if (ultimo === 0) lista.replaceChildren();
+          if (!d.mensagens.length && ultimo === 0) { var v = document.createElement('li'); v.className = 'chat-vazio'; v.textContent = 'Ninguém falou nesta sala ainda. Comece a conversa!'; lista.appendChild(v); }
+          d.mensagens.forEach(function (m) { var vazio = lista.querySelector('.chat-vazio'); if (vazio) vazio.remove(); if (!lista.querySelector('[data-id="' + m.id + '"]')) lista.appendChild(linha(m)); ultimo = Math.max(ultimo, m.id); });
+          d.ocultas.forEach(function (id) { var li = lista.querySelector('[data-id="' + id + '"] .chat-msg-texto'); if (li && !li.classList.contains('removida')) { li.textContent = 'Mensagem removida pela moderação.'; li.classList.add('removida'); } });
+          online.hidden = false; online.textContent = d.online === 1 ? '1 pessoa online' : d.online + ' pessoas online';
+          if (descer) lista.scrollTop = lista.scrollHeight;
+        }).catch(function (e) {
+          clearInterval(timer);
+          if (e.status === 401) portaoMostrar('Entre para conversar', 'O bate-papo é só para quem tem conta. Leva um minuto e é grátis.');
+          else if (e.status === 403) portaoMostrar('Quase lá', e.message, true);
+          else status.textContent = 'Sem conexão com o bate-papo. Tentando de novo…';
+        }).finally(function () { carregando = false; });
+      }
+      function trocarSala(s) {
+        sala = s; ultimo = 0;
+        document.querySelectorAll('[data-sala]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.sala === s)); });
+        lista.replaceChildren(); buscar(); campo.focus();
+      }
+      document.querySelectorAll('[data-sala]').forEach(function (b) { b.addEventListener('click', function () { trocarSala(b.dataset.sala); }); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = campo.value.trim(); if (!t) return;
+        var botao = form.querySelector('button'); botao.disabled = true; status.textContent = '';
+        window.aqwbrApi('/api/chat.php?acao=enviar', { sala: sala, texto: t }).then(function () { campo.value = ''; buscar(); })
+          .catch(function (e) { status.textContent = e.message; }).finally(function () { botao.disabled = false; campo.focus(); });
+      });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) buscar(); });
+      if (!/(^|;\s*)aqwbr_logado=1/.test(document.cookie)) { portao.hidden = false; return; }
+      buscar(); timer = setInterval(buscar, 3500);
+    })();
+  </script>
+</Base>

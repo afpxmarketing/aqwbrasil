@@ -1,0 +1,29 @@
+# Instala as bibliotecas PHP da API (web-push e PHPMailer) em public/api/vendor
+# e guarda no repositório, para irem junto com o site para a Hostinger.
+name: Bibliotecas PHP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['public/api/composer.json']
+permissions:
+  contents: write
+jobs:
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: gmp, bcmath, mbstring, openssl, curl
+          tools: composer
+      - name: Instalar
+        working-directory: public/api
+        run: composer install --no-dev --no-interaction --optimize-autoloader
+      - name: Salvar
+        run: |
+          git config user.name "robo-aqwbrasil"
+          git config user.email "robo@users.noreply.github.com"
+          git add -A public/api/vendor public/api/composer.lock
+          git diff --cached --quiet || (git commit -m "Bibliotecas PHP da API" && git pull --rebase && git push)

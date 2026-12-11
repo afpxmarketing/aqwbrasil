@@ -1,12 +1,13 @@
 ---
 import Busca from '../components/Busca.astro';
+import AcoesTopo from '../components/AcoesTopo.astro';
 import '@fontsource/eagle-lake/latin-400.css';
 import '../styles/tokens.css';
 import '../styles/imagery.css';
 import '../styles/portal.css';
 import { SITE, JOGOS, PROVISORIO } from '../../site.config.mjs';
 
-const { titulo, descricao = SITE.slogan, imagem, tipo = 'website', jsonLd = [], jogoAtivo, capa = false } = Astro.props;
+const { titulo, descricao = SITE.slogan, imagem, tipo = 'website', jsonLd = [], jogoAtivo, capa = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: notícias de AQWorlds, AQ3D e Infinity em português`;
 const ogImagem = imagem || `${SITE.url}/og-padrao.jpg`;
@@ -22,12 +23,12 @@ const site = {
 };
 const inicio = Astro.url.pathname === '/';
 const nav = [
-  { href: '/', nome: 'Início', ativo: inicio },
   ...Object.values(JOGOS).map((j) => ({ href: `/jogo/${j.slug}/`, nome: j.nome, ativo: jogoAtivo === j.slug })),
   { href: '/guias/', nome: 'Guias', ativo: jogoAtivo === 'guias' },
   { href: '/videos/', nome: 'Vídeos', ativo: jogoAtivo === 'videos' },
   { href: '/aqwdle/', nome: 'AQWdle', ativo: jogoAtivo === 'aqwdle' },
   { href: '/ranking/', nome: 'Ranking', ativo: jogoAtivo === 'ranking' },
+  { href: '/comunidade/', nome: 'Chat', ativo: jogoAtivo === 'comunidade' },
 ];
 ---
 <!doctype html>
@@ -47,7 +48,7 @@ const nav = [
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content={PROVISORIO ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="robots" content={PROVISORIO || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta name="theme-color" content="#0B0B0D" />
     <link rel="icon" href="/favicon-48.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -77,6 +78,7 @@ const nav = [
         </nav>
         <div class="topo-acoes">
           <Busca />
+          <AcoesTopo />
         </div>
       </div>
     </header>
@@ -96,7 +98,11 @@ const nav = [
           <a href="/videos/">Vídeos da comunidade</a>
           <a href="/aqwdle/">AQWdle, o jogo diário</a>
           <a href="/ranking/">Ranking da comunidade</a>
+          <a href="/comunidade/">Bate-papo da comunidade</a>
+          <a href="/entrar/">Criar conta</a>
           <a href="/autor/ldonator/">Sobre o Ldonator</a>
+          <a href="/termos/">Termos de uso</a>
+          <a href="/privacidade/">Política de privacidade</a>
           <a href="/rss.xml">Feed RSS</a>
         </nav>
         <p class="rodape-aviso">Portal de fãs, sem vínculo com a Artix Entertainment. AdventureQuest, AQWorlds, AQ3D e marcas relacionadas pertencem à Artix Entertainment, LLC. Imagens oficiais usadas nas matérias pertencem à Artix; cada matéria leva ao anúncio original.</p>
@@ -120,5 +126,6 @@ const nav = [
         if (i.complete && !i.naturalWidth) f(); else i.addEventListener('error', f);
       });
     </script>
+    <script is:inline src="/assets/site.js" defer></script>
   </body>
 </html>

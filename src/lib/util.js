@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
 export async function todasNoticias() {
-  const lista = await getCollection('noticias');
+  const lista = (await getCollection('noticias')).filter((n) => !n.data.oculto);
   return lista.sort((a, b) => b.data.data - a.data.data);
 }
 
@@ -25,7 +25,7 @@ export async function todosVideos() {
 }
 
 export async function todosGuias() {
-  const lista = await getCollection('guias');
+  const lista = (await getCollection('guias')).filter((g) => !g.data.oculto);
   return lista.sort((a, b) => b.data.atualizado - a.data.atualizado);
 }
 

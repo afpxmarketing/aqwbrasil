@@ -8,6 +8,11 @@ export function GET() {
   }
   return new Response(`User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /conta/
+Disallow: /entrar/
+Disallow: /redefinir-senha/
 
 User-agent: GPTBot
 Allow: /
