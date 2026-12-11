@@ -1,12 +1,22 @@
 ---
-// Topo de página com cenário pintado em tela cheia e painel de vidro.
-const { cena = '/assets/cenarios/capa', arte, arteAlt = '', cor = '#E4B94E', classe = '' } = Astro.props;
+import { TOPOS, ARTES_TOPO } from '../data/topos.mjs';
+import '../styles/topos.css';
+
+const { cenario = 'noticias', cor = '#E4B94E', classe = '' } = Astro.props;
+const topo = TOPOS[cenario] || TOPOS.noticias;
+const principal = ARTES_TOPO[topo.principal];
+const apoio = topo.apoio ? ARTES_TOPO[topo.apoio] : null;
+const bob = ARTES_TOPO.bob;
 ---
-<section class={`topo-cena cena cena-topo ${classe}`} style={`--cor:${cor};--cena:url(${cena}.webp);--cena-sm:url(${cena}-960.webp)`}>
+<section class={`topo-cena topo-cena-classico topo-cena--${cenario} cena cena-topo ${classe}`} style={`--cor:${cor};--cena:url(${topo.fundo}.webp);--cena-sm:url(${topo.fundo}-960.webp);--cena-pos:${topo.posicao};--cena-pos-sm:${topo.posicaoMobile}`}>
   <div class="wrap topo-cena-grade">
     <div class="vidro topo-cena-texto">
       <slot />
     </div>
-    {arte && <img class="topo-cena-arte" src={arte} alt={arteAlt} decoding="async" fetchpriority="high" />}
+    <div class={`topo-cena-elenco topo-elenco--${topo.formacao}`} aria-hidden="true">
+      <img class="topo-personagem topo-personagem--principal" src={principal.src} alt="" width={principal.width} height={principal.height} decoding="async" fetchpriority="high" />
+      {apoio && <img class="topo-personagem topo-personagem--apoio" src={apoio.src} alt="" width={apoio.width} height={apoio.height} decoding="async" />}
+      {topo.bob && <img class="topo-personagem topo-personagem--bob" src={bob.src} alt="" width={bob.width} height={bob.height} decoding="async" />}
+    </div>
   </div>
 </section>

@@ -18,7 +18,7 @@ const jsonLd = [{
 }];
 ---
 <Base titulo={`${AUTOR.nome}, ${AUTOR.cargo}`} descricao={AUTOR.bio} imagem={SITE.url + AUTOR.retrato} jsonLd={jsonLd} capa>
-  <TopoCena cena="/assets/cenarios/arcane" arte={AUTOR.retrato} arteAlt={`${AUTOR.nome}, personagem do autor`} cor="#39D8FF" classe="topo-autor">
+  <TopoCena cenario="ldonator" cor="#39D8FF" classe="topo-autor">
     <p class="capa-tags"><span class="pill pill-jogo">{AUTOR.cargo}</span></p>
     <h1>{AUTOR.nome}</h1>
     <p>{AUTOR.bio}</p>

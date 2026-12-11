@@ -17,7 +17,7 @@ const jsonLd = [{
 }];
 ---
 <Base titulo={`Notícias de ${j.nomeLongo} em português`} descricao={j.descricao} jogoAtivo={j.slug} jsonLd={jsonLd} capa>
-  <TopoCena cena={j.cena} arte={j.arteHero} cor={j.cor} classe="topo-jogo">
+  <TopoCena cenario={j.slug} cor={j.cor} classe="topo-jogo">
     <p class="capa-tags"><span class="pill pill-jogo">Notícias em português</span></p>
     <h1>{j.nomeLongo}</h1>
     <p>{j.descricao}</p>

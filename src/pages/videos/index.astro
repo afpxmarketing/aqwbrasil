@@ -8,7 +8,7 @@ const lista = await todosVideos();
 const porCanal = CANAIS.map((c) => ({ ...c, total: lista.filter((v) => v.data.canalHandle === c.handle).length }));
 ---
 <Base titulo="Vídeos de AQW dos youtubers brasileiros" descricao="Os vídeos mais recentes de AQWorlds, AQ3D e AQWorlds: Infinity dos criadores brasileiros, reunidos no AQWBRASIL." jogoAtivo="videos" capa>
-  <TopoCena cena="/assets/cenarios/arcane" arte="/assets/artix-strike.webp" cor="#39D8FF">
+  <TopoCena cenario="videos" cor="#39D8FF">
     <p class="capa-tags"><span class="pill pill-jogo">Comunidade</span></p>
     <h1>Vídeos da comunidade</h1>
     <p>Guias, gameplays e novidades dos youtubers brasileiros de AQW, AQ3D e Infinity, em um só lugar.</p>

@@ -9,7 +9,7 @@ const cats = Object.entries(CATEGORIAS_GUIA).map(([slug, c]) => ({ slug, ...c, t
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Guias de AQW em português', url: `${SITE.url}/guias/`, inLanguage: 'pt-BR', description: 'Acervo de guias de classes, missões, achievements, badges e farm de AdventureQuest Worlds.' }];
 ---
 <Base titulo="Guias de AQW em português: classes, missões, badges e farm" descricao="Acervo de guias de AdventureQuest Worlds em português: como conseguir classes, passo a passo de missões, achievements, badges e onde farmar." jogoAtivo="guias" jsonLd={jsonLd} capa>
-  <TopoCena cena="/assets/cenarios/holy" arte="/assets/artix-guard.webp" cor="#FFCF57">
+  <TopoCena cenario="guias" cor="#FFCF57">
     <p class="capa-tags"><span class="pill pill-jogo">Acervo</span></p>
     <h1>Guias de AQW</h1>
     <p>Classes, missões, achievements, badges e farm, explicados em português pelo Ldonator. Conteúdo que não vence: volte sempre que precisar.</p>

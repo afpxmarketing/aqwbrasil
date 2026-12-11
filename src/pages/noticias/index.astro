@@ -6,7 +6,7 @@ import { todasNoticias } from '../../lib/util.js';
 const lista = await todasNoticias();
 ---
 <Base titulo="Todas as notícias" descricao="Todas as notícias de AdventureQuest Worlds, AQ3D e AQWorlds: Infinity publicadas no AQWBRASIL, da mais recente para a mais antiga." capa>
-  <TopoCena cena="/assets/cenarios/capa" arte="/assets/necromancer-dragon.webp">
+  <TopoCena cenario="noticias">
     <p class="capa-tags"><span class="pill pill-jogo">Arquivo</span></p>
     <h1>Todas as notícias</h1>
     <p>{lista.length} {lista.length === 1 ? 'matéria' : 'matérias'}, da mais recente para a mais antiga.</p>

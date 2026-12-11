@@ -54,7 +54,7 @@ const jsonLd = [
 ];
 ---
 <Base titulo={d.titulo} descricao={d.descricao} imagem={d.imagem} tipo="article" jogoAtivo={j.slug} jsonLd={jsonLd} capa>
-  <TopoCena cena={j.cena} arte={j.arteCard} cor={j.cor} classe="topo-materia">
+  <TopoCena cenario={j.slug} cor={j.cor} classe="topo-materia">
     <p class="capa-tags"><a class="pill pill-jogo" href={`/jogo/${j.slug}/`}>{j.nomeLongo}</a><span class="pill">{minutosLeitura(n.body)} min de leitura</span></p>
     <h1>{d.titulo}</h1>
     <p>{d.descricao}</p>

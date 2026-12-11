@@ -1,0 +1,90 @@
+/* Composições dos mapas clássicos e personagens dos topos internos. */
+.topo-cena.topo-cena-classico{
+  min-height:560px;
+  background-position:var(--cena-pos);
+}
+.topo-cena-classico::after{
+  background:linear-gradient(180deg,rgba(8,8,12,.52),transparent 28%,transparent 65%,rgba(11,11,13,.84) 96%,var(--obsidian));
+}
+.topo-cena-classico .topo-cena-grade{
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:24px;
+  padding-top:20px;
+  align-items:end;
+}
+.topo-cena-classico .topo-cena-texto{
+  position:relative;
+  z-index:2;
+  min-width:0;
+  background:rgba(12,14,19,.88);
+  border-color:rgba(232,211,164,.29);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  box-shadow:0 18px 35px rgba(0,0,0,.24);
+}
+.topo-cena-classico .topo-cena-texto h1{overflow-wrap:anywhere}
+.topo-cena-elenco{
+  position:relative;
+  isolation:isolate;
+  align-self:end;
+  min-width:0;
+  width:100%;
+  height:420px;
+  margin-bottom:18px;
+  pointer-events:none;
+  user-select:none;
+}
+.topo-personagem{
+  position:absolute;
+  display:block;
+  width:auto;
+  max-width:none;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 12px 12px rgba(0,0,0,.42));
+}
+.topo-personagem--principal{height:95%;left:5%;bottom:0;z-index:1}
+.topo-personagem--bob{height:auto;width:44%;right:0;bottom:0;z-index:3;transform:scaleX(-1)}
+.topo-personagem--apoio{height:100%;right:0;bottom:0;z-index:2}
+.topo-elenco--biblioteca .topo-personagem--principal{height:84%;left:12%}
+.topo-elenco--biblioteca .topo-personagem--bob{width:36%;right:1%}
+.topo-elenco--mascote .topo-personagem--principal{height:auto;width:94%;left:3%;bottom:2%;transform:scaleX(-1)}
+.topo-elenco--trio .topo-personagem--principal{height:85%;left:0}
+.topo-elenco--trio .topo-personagem--apoio{height:98%;right:0}
+.topo-elenco--trio .topo-personagem--bob{width:38%;right:27%;bottom:-1%}
+.topo-cena--aqw .topo-personagem--principal{height:94%;left:0}
+.topo-cena--infinity .topo-personagem--principal{height:100%;left:13%;bottom:3%}
+.topo-cena--ldonator .topo-cena-elenco{height:440px}
+.topo-cena-classico.topo-materia .topo-cena-elenco{height:320px;margin-bottom:26px}
+.topo-cena-classico.topo-materia .topo-cena-texto{margin-bottom:32px}
+
+@media(max-width:1100px) and (min-width:641px){
+  .topo-cena-classico .topo-cena-grade{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+  .topo-cena-classico .topo-cena-texto{padding:24px}
+  .topo-cena-classico .topo-cena-elenco{height:340px}
+  .topo-cena-classico.topo-materia .topo-cena-elenco{height:280px}
+  .topo-cena-classico .topo-personagem--principal{max-width:100%;object-position:center bottom}
+  .topo-elenco--trio .topo-personagem--principal{height:70%;left:-5%}
+  .topo-elenco--trio .topo-personagem--apoio{height:82%;right:-5%}
+}
+@media(max-width:760px) and (min-width:641px){
+  .topo-cena-classico .topo-cena-elenco{height:290px}
+  .topo-cena-classico .topo-personagem--principal{left:0}
+}
+@media(max-width:640px){
+  .topo-cena.topo-cena-classico{min-height:0;background-position:var(--cena-pos-sm)}
+  .topo-cena-classico .topo-cena-grade{grid-template-columns:1fr;gap:12px;padding-top:10px;width:calc(100% - 32px)}
+  .topo-cena-classico .topo-cena-texto{margin:16px 0 0;padding:22px 18px}
+  .topo-cena-classico .topo-cena-elenco{height:280px;width:min(420px,100%);justify-self:center;margin:0 0 12px}
+  .topo-cena-classico .topo-personagem--principal{left:8%;height:96%}
+  .topo-cena-classico .topo-personagem--bob{width:43%;right:0}
+  .topo-cena--aqw .topo-personagem--principal{left:0;height:93%}
+  .topo-cena--infinity .topo-personagem--principal{left:12%;height:97%}
+  .topo-elenco--biblioteca .topo-personagem--principal{height:89%;left:7%}
+  .topo-elenco--mascote .topo-personagem--principal{height:auto;width:92%;left:4%;bottom:0}
+  .topo-elenco--trio .topo-personagem--principal{height:82%;left:0}
+  .topo-elenco--trio .topo-personagem--apoio{height:96%;right:0}
+  .topo-elenco--trio .topo-personagem--bob{width:38%;right:27%}
+  .topo-cena-classico.topo-materia .topo-cena-elenco{height:230px;margin:0 0 12px}
+  .topo-cena-classico.topo-materia .topo-cena-texto{margin-bottom:0}
+}
