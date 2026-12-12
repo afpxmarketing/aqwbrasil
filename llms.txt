@@ -1,0 +1,57 @@
+# AQWBRASIL
+
+> Notícias de AdventureQuest Worlds, AQ3D e AQWorlds: Infinity em português, assim que saem. Cada matéria é escrita em português a partir do anúncio oficial da Artix Entertainment e leva o link da fonte original.
+
+Feed RSS: https://aqwbrasil.com.br/rss.xml
+
+## Guias (acervo atemporal)
+
+- [AQW Infinity: como baixar e jogar o AQWorlds Infinity (AQ2D)](https://aqwbrasil.com.br/guias/aqw-infinity-como-jogar/): AQW Infinity (AQ2D): veja o que é, em que fase está, como baixar o APK de Android e se dá para jogar no celular. Só com informações oficiais da Artix.
+- [Reputação AQW: facções, ranks e como farmar rep mais rápido](https://aqwbrasil.com.br/guias/faccoes-reputacao-aqw/): Entenda a reputação no AQW: como funcionam as facções, quanto rep cada rank exige até o rank 10 e como farmar rep mais rápido com quests diárias.
+- [AQW como virar Legion: passo a passo e Legion Tokens](https://aqwbrasil.com.br/guias/como-virar-legion-aqw/): AQW como virar Legion: requisito para entrar na Undead Legion, onde conseguir Legion Tokens, quests para farmar e lojas onde gastar os tokens.
+- [AQW como ir no Nulgath: mapas e farm de Totem e Gem](https://aqwbrasil.com.br/guias/nulgath-aqw/): Aqw como ir no Nulgath: descubra quem é Nulgath, os locais ligados a ele e as quests para farmar Totem of Nulgath e Gem of Nulgath.
+- [AQW Design Notes: o que são e como acompanhar as releases](https://aqwbrasil.com.br/guias/design-notes-aqw/): Entenda o que são os AQW Design Notes, o ritmo das releases e como acompanhar novidades, eventos, bônus e o calendário da Artix, inclusive pelo AQWBRASIL.
+- [AQW Character Page: como ver seu personagem e o de outros](https://aqwbrasil.com.br/guias/character-page-aqw/): Guia da AQW character page (charpage): abra a página oficial do seu personagem ou de outro jogador em account.aq.com e veja o que cada campo mostra.
+- [AQW como upar rápido: XP, classes e boosts](https://aqwbrasil.com.br/guias/como-upar-rapido-aqw/): AQW como upar rápido: veja onde farmar XP, como ranquear classe mais depressa e como empilhar boosts de XP e Class Points sem perder tempo no jogo.
+- [Enhancements AQW: tipos, traits e como escolher](https://aqwbrasil.com.br/guias/enhancements-aqw/): Enhancements AQW: entenda padrões, lojas e enhancement traits (Awe, Forge, Spitfire), veja o que cada trait faz e como escolher com segurança.
+- [Melhor classe AQW 2026: farm, solo e suporte (ranking Ldonator)](https://aqwbrasil.com.br/guias/melhor-classe-aqw/): Melhor classe AQW 2026 por função: farm, solo/boss e suporte. Veja como conseguir Legion Revenant, Void Highlord, Verus DoomKnight e Arcana Invoker.
+- [AQW Forge Enhancements: o que são e como desbloquear](https://aqwbrasil.com.br/guias/forge-aqw-encantamentos/): Guia do AQW Forge Enhancements: veja onde fica a Forge, todos os encantamentos de arma, capa e capacete e o que a Wiki diz sobre desbloqueá-los.
+- [Como jogar AQW: guia para iniciantes do primeiro dia](https://aqwbrasil.com.br/guias/como-jogar-aqw-guia-iniciante/): Como jogar AQW do zero: o que fazer depois do tutorial, quais mapas visitar por nível e onde aprender interface, batalha, enhancements e quests.
+- [AQW no celular: o que existe de oficial (Android e Infinity)](https://aqwbrasil.com.br/guias/aqw-no-celular/): AQW no celular: veja o que a Artix confirma sobre o AQWorlds Infinity para Android, o que ainda é alpha e o que não existe oficialmente por enquanto.
+- [Rogue: como conseguir e jogar a classe no AQW](https://aqwbrasil.com.br/guias/classe-rogue/): Guia da classe Rogue no AQW: como pegar de graça, skills, enhancement Thief recomendado e como ela libera o Helmet enhancement Vim, Ether na Forge.
+- [Mage: como conseguir a classe e jogar no AQW](https://aqwbrasil.com.br/guias/classe-mage/): Guia completo da classe Mage no AQW: onde pegar de graça, skills, combos de Fireball e Ice Shard, enhancement Wizard e as quests que exigem a classe.
+- [Healer: como conseguir e jogar com a classe no AQW](https://aqwbrasil.com.br/guias/classe-healer/): Guia da classe Healer no AQW: onde pegar de graça, skills, como recuperar mana, enhancement recomendado e para que serve o Rank 10 em outras classes e quests.
+- [Legion Revenant: como conseguir a classe passo a passo](https://aqwbrasil.com.br/guias/legion-revenant-como-conseguir/): Guia completo da Legion Revenant no AQW: requisitos, as 4 quests Legion Fealty, itens e quantidades, onde farmar cada um e como a classe joga.
+
+## AdventureQuest Worlds
+
+Design Notes, eventos, lançamentos semanais e novidades de AdventureQuest Worlds explicados em português.
+Seção: https://aqwbrasil.com.br/jogo/aqw/
+
+- [AQW: votação define NPCs e mapa das recompensas de Frostval Gifting](https://aqwbrasil.com.br/noticias/2026-12-10-aqw-votacao-npcs-mapa-recompensas-frostval-gifting-2026/): A Artix abriu votação para escolher o mapa e os NPCs das recompensas do Frostval Gifting 2026 no AQW. Veja prazo, tiers e como votar até 11 de dezembro.
+- [AQW: bônus de 50% em ACs nas festas dá 60.000 ACs por $99.95](https://aqwbrasil.com.br/noticias/2026-12-10-aqw-holiday-adventurecoin-bonus-50-por-cento-60000-acs/): AQW tem bônus de 50% em AdventureCoins até o ano novo: 60.000 ACs por $99.95, boosts 15x e o Mythic Item of Digital Awesomeness (MIoDA). Veja como resgatar.
+- [AQW: Frostval 2026 volta com boss Nanurluk e eventos de inverno](https://aqwbrasil.com.br/noticias/2026-12-10-aqw-frostval-2026-nanurluk-eventos-recompensas/): Frostval 2026 chegou ao AQW com o boss Nanurluk, eventos de fim de ano no /eventhub, drops de pets e house guards e boosts de double EXP no fim de semana.
+- [AQW: Drakath x Dage abre a 2ª rodada da votação de NPC favorito](https://aqwbrasil.com.br/noticias/2026-12-09-aqw-vote-npc-favorito-heros-heart-day-2027/): A votação que escolhe os NPCs do Arcadia 2.0 no Hero's Heart Day 2027 está na 2ª rodada, com confrontos como Drakath x Dage. Vote até 11 de dezembro.
+- [AQW: Frostval Gifting 2026 começou com 7 tiers de recompensas](https://aqwbrasil.com.br/noticias/2026-12-09-aqw-frostval-gifting-2026-recompensas/): O evento de doação de AC do Chilly vai até 8 de janeiro. Veja os tiers, os sets rare, as Generosity Coins e os requisitos para doar e receber.
+
+## AdventureQuest 3D
+
+Atualizações, classes, itens e eventos de AdventureQuest 3D em português, direto das notícias oficiais.
+Seção: https://aqwbrasil.com.br/jogo/aq3d/
+
+- [AQ3D: Frostval 2026 traz bundles Frost Owl e novo Daily Boss](https://aqwbrasil.com.br/noticias/2026-12-10-aq3d-frostval-2026-bundles-frost-owl-novo-daily-boss/): AdventureQuest 3D lança bundles Frost Owl Knight e Assassin, novo Daily Boss, 13 Days of Frostval a partir de 13 de dezembro e mais novidades.
+- [AQ3D: Cookie Contest 2026 premia com 10,000 Artix Points](https://aqwbrasil.com.br/noticias/2026-12-10-aq3d-cookie-contest-2026-artix-points-gingerbread-cookie-sword/): Artix Cookie Contest 2026 no AQ3D: asse sobremesas inspiradas em jogos da AE, ganhe até 10,000 Artix Points e a Gingerbread Cookie Sword até 3 de janeiro.
+- [AQ3D: Thanksgiving e Black Friday trazem Plague Doctor e Cyber Wolf](https://aqwbrasil.com.br/noticias/2026-12-10-aq3d-thanksgiving-black-friday-2026-plague-doctor-cyber-wolf/): AQ3D traz Turdricken de volta, Plague Doctor, Cyber Wolf, RAW Shadow Priest, Dark Priest, Umbral Ascendant Wings e mais bag space. Veja tudo da atualização.
+- [AQ3D: Mort Gage volta e traz Plague Doctor, Cyber Wolf e mais](https://aqwbrasil.com.br/noticias/2026-12-09-aq3d-mort-gage-retorna-plague-doctor-cyber-wolf/): Atualização do AQ3D traz a volta do lich Mort Gage, o cosmético Plague Doctor, a montaria Cyber Wolf, o set Black Sanctified e a Glacial Greatsword.
+
+## AQWorlds: Infinity
+
+Tudo sobre AQWorlds: Infinity (AQ2D): builds alpha, testes, guias de classes e novidades do desenvolvimento.
+Seção: https://aqwbrasil.com.br/jogo/infinity/
+
+- [AQWorlds Infinity: 50.000 itens já foram convertidos com animações](https://aqwbrasil.com.br/noticias/2026-12-11-aqworlds-infinity-50000-itens-convertidos-animacoes/): AQWorlds: Infinity chega a 50.000 de mais de 75.000 itens convertidos com animações, com novo client (inclusive Android) e servidores de teste de volta.
+- [AQWorlds Infinity: Statue FX prepara 20 efeitos para estátuas](https://aqwbrasil.com.br/noticias/2026-12-11-aqworlds-infinity-statue-fx-efeitos-estatuas-founders-tower/): AQWorlds Infinity: Tutulio prepara 20 Special FX de fundo para as estátuas dos backers Immortal Statue ou superior. Veja como escolher no Founder's Tower.
+- [AQWorlds Infinity: Battleon Briefing 21 traz iOS e Frostval](https://aqwbrasil.com.br/noticias/2026-12-11-aqworlds-infinity-battleon-briefing-21-ios-frostval-conversao-itens/): Battleon Briefing Vol. 21: conversão de 75.000 itens, app iOS com 10 mil vagas de teste, Frostval 2026, Enforcer Class e Closed Beta a caminho.
+- [AQWorlds Infinity: conversão de cutscenes do Flash chega a 90%](https://aqwbrasil.com.br/noticias/2026-12-10-aqworlds-infinity-conversao-cutscenes-flash-90-porcento/): Artix anunciou em 2 de dezembro que as duas soluções para converter cutscenes do AQWorlds para o Infinity estão 90% prontas. Veja o que muda.
+- [AQWorlds Infinity: KS Alpha Pirate Class entra em teste](https://aqwbrasil.com.br/noticias/2026-12-10-aqworlds-infinity-pirate-class-ks-alpha-teste-skills/): A Pirate Class remasterizada chegou ao AQWorlds: Infinity em teste para Legendary Founders. Veja skills, passivas, Mana e como funciona o Buried Treasure.
+- [AQWorlds: Infinity ganha build Alpha 0.0.270 para Android](https://aqwbrasil.com.br/noticias/2026-12-09-aqworlds-infinity-android-alpha-apk/): A versão Alpha 0.0.270 de AQWorlds: Infinity para Android saiu para apoiadores do Kickstarter. Veja quem pode baixar, como instalar e o que mudou.
