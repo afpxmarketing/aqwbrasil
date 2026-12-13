@@ -24,10 +24,16 @@
     "historia-aqw-ordem": "2026-12-12T12:01:53.299Z",
     "codigos-aqw": "2026-12-12T12:02:21.478Z",
     "aqw-infinity-classe-pirata": "2026-12-12T12:02:44.689Z",
-    "aq3d-guia-iniciante": "2026-12-12T12:03:13.554Z"
+    "aq3d-guia-iniciante": "2026-12-12T12:03:13.554Z",
+    "classe-archpaladin": "desistiu: nenhuma fonte encontrada",
+    "classe-blaze-binder": "desistiu: nenhuma fonte encontrada",
+    "classe-lord-of-order": "pulado: A página da AQW Wiki é só uma página de desambiguação: lista três versões da classe Lord Of Order (0 AC, AC e Quest), sem requisitos, skills, localização, quests, preços ou enhancement. Não há fatos suficientes para um guia útil. Convém reprocessar com as páginas individuais de cada versão.",
+    "classe-void-highlord": "2026-12-13T12:02:14.277Z",
+    "classe-archfiend": "2026-12-13T12:02:35.863Z"
   },
   "falhas": {
-    "classe-archpaladin": 1,
-    "classe-blaze-binder": 1
+    "classe-dragon-of-time": 1,
+    "classe-stonecrusher": 1,
+    "classe-verus-doomknight": 1
   }
 }
