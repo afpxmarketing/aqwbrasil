@@ -85,6 +85,8 @@ export const CANAIS = [
   { handle: 'Guiisz10', nome: 'Gs ツ', id: 'UCorgx0kX_LLYdVFV1nb80bQ' },
   { handle: 'Dshark_', nome: 'Dshark', id: 'UCIr3ptWAFpaw5PGXoumoBVA' },
   { handle: 'AhizAE', nome: 'Ahiz', id: 'UCru9xGf8zfqRntMgKKuxk2w' },
+  // ID descoberto sozinho pelo robô a partir do @handle na primeira leitura.
+  { handle: 'maicompdrae', nome: 'Maicompdr' },
 ];
 
 // Categorias do acervo de guias (/guias/<slug>/).
