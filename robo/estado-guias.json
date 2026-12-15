@@ -37,7 +37,16 @@
     "classe-archmage": "2026-12-14T12:03:21.870Z",
     "classe-kings-echo": "2026-12-14T12:03:43.260Z",
     "classe-chaos-avenger": "2026-12-14T12:04:14.792Z",
-    "classe-warrior": "2026-12-14T12:04:50.262Z"
+    "classe-warrior": "2026-12-14T12:04:50.262Z",
+    "classe-chrono-assassin": "pulado: A página fornecida é apenas uma página de desambiguação da AQW Wiki: só informa que \"Chrono Assassin\" pode se referir a Chrono Assassin (AC) ou Chrono Assassin (Merge). Não há dados sobre requisitos, como obter, skills, enhancement ou preços, então não sustenta um guia útil.",
+    "classe-doomknight": "pulado: A página da AQW Wiki sobre DoomKnight é só uma página de desambiguação. Ela lista as versões DoomKnight (0 AC), DoomKnight (AC) e o NPC DoomKnight, mas não traz requisitos, skills, localização, preço nem enhancement. Isso não sustenta um guia útil. Para escrever, seria preciso o material de cada página de classe separadamente.",
+    "classe-dragonslayer-general": "2026-12-15T12:01:16.562Z",
+    "classe-frost-spiritreaver": "2026-12-15T12:02:08.186Z",
+    "classe-lightcaster": "2026-12-15T12:02:43.084Z",
+    "classe-paladin": "2026-12-15T12:03:42.867Z",
+    "classe-yami-no-ronin": "2026-12-15T12:04:15.243Z"
   },
-  "falhas": {}
+  "falhas": {
+    "saga-prologue": 1
+  }
 }
