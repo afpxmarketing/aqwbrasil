@@ -1,0 +1,43 @@
+# Retratos do Avaliador de conta: tira o "print" da charpage de quem foi
+# avaliado (player oficial via Ruffle) e envia ao site. Disparado pelo
+# próprio site (api/_avaliador.php) com um bilhete de uso único.
+name: Retratos
+
+on:
+  workflow_dispatch:
+    inputs:
+      bilhete:
+        description: 'Bilhete de envio (gerado pelo site)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retratos
+  cancel-in-progress: false
+
+jobs:
+  retratos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Esconder o bilhete nos logs
+        run: echo "::add-mask::${{ inputs.bilhete }}"
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: robo/retrato.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preparar o navegador
+        run: |
+          mkdir -p /tmp/r && cp robo/retrato.mjs /tmp/r/ && cd /tmp/r
+          echo '{"type":"module","private":true}' > package.json
+          npm i -s playwright@1 sharp@0.35 && npx playwright install --with-deps chromium
+      - name: Tirar e enviar os prints
+        working-directory: /tmp/r
+        env:
+          BILHETE: ${{ inputs.bilhete }}
+        run: node retrato.mjs
