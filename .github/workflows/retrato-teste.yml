@@ -1,0 +1,20 @@
+name: Retrato (teste)
+on:
+  workflow_dispatch:
+    inputs:
+      nicks:
+        default: 'Ldonator,Cysero,Yorumi'
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node robo/retrato.mjs "${{ inputs.nicks }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retratos
+          path: retratos/
