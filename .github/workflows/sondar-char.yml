@@ -4,37 +4,22 @@ on:
   workflow_dispatch:
     inputs:
       nick:
-        description: 'Nick'
+        description: 'Nicks separados por espaço'
         default: 'Ldonator'
 jobs:
   s:
     runs-on: ubuntu-latest
     steps:
       - env:
-          NICK: ${{ inputs.nick }}
+          NICKS: ${{ inputs.nick }}
         run: |
           UA="AQWBRASIL-avaliador/1.0 (+https://aqwbrasil.com.br)"
-          curl -sL -m 20 -A "$UA" "https://account.aq.com/CharPage?id=$NICK" -o p.html -w "PAGE %{http_code}\n"
-          wc -c p.html
-          CCID=$(grep -oiE "ccid\s*[=:]\s*['\"]?[0-9]+" p.html | grep -oE "[0-9]+" | head -1)
-          echo "CCID=$CCID"
-          grep -oiE "CharPage/[A-Za-z]+[^\"' ]*" p.html | sort -u | head -30
-          grep -oiE "[^\n]{0,120}(Inventory|Badges|Achievement)[^\n]{0,160}" p.html | head -20
-          for ep in Inventory Badges Achievements; do
-            curl -sL -m 20 -A "$UA" -H "accept: application/json" "https://account.aq.com/CharPage/$ep?ccid=$CCID" -o $ep.json -w "$ep %{http_code} %{content_type}\n"
-            wc -c $ep.json; head -c 1500 $ep.json; echo; echo ----
+          for NICK in $NICKS; do
+            curl -sL -m 20 -A "$UA" "https://account.aq.com/CharPage?id=$NICK" -o p.html
+            CCID=$(grep -oiE "ccid\s*[=:]\s*['\"]?[0-9]+" p.html | grep -oE "[0-9]+" | head -1)
+            echo "== $NICK ccid=$CCID"
+            [ -z "$CCID" ] && continue
+            echo "INV>>$(curl -sL -m 20 -A "$UA" "https://account.aq.com/CharPage/Inventory?ccid=$CCID")"
+            echo "BAD>>$(curl -sL -m 20 -A "$UA" "https://account.aq.com/CharPage/Badges?ccid=$CCID")"
+            sleep 2
           done
-          python3 - <<'PY'
-          import json,collections
-          try:
-            inv=json.load(open('Inventory.json'))
-            print('ITENS',len(inv)); print('CAMPOS',list(inv[0].keys()))
-            for k in inv[0]:
-              vals=collections.Counter(str(i.get(k))[:30] for i in inv)
-              print(k, vals.most_common(8))
-          except Exception as e: print('inv err',e)
-          try:
-            b=json.load(open('Badges.json')); print('BADGES',len(b)); print(b[0])
-            print(collections.Counter(x.get('sCategory') for x in b))
-          except Exception as e: print('badge err',e)
-          PY
