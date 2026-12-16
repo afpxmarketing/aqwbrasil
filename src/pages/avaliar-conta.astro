@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoCena from '../components/TopoCena.astro';
+---
+<Base titulo="Avaliação de conta de AQW: quanto vale a sua conta?" descricao="Digite o nome do seu personagem de AdventureQuest Worlds e receba uma nota de 0 a 10 para a conta, os itens raros e as badges. Grátis, pela character page oficial." jogoAtivo="avaliar" capa>
+  <TopoCena cenario="avaliar" cor="#E4B94E">
+    <p class="capa-tags"><span class="pill pill-novo">Novo</span><span class="pill pill-jogo">AQWorlds</span></p>
+    <h1>Avaliação de conta</h1>
+    <p>Digite o nome do seu personagem. O avaliador lê a character page oficial, confere cada item e badge e dá uma nota de 0 a 10 para a sua conta.</p>
+    <form class="ranking-form" data-av-form action="/avaliar-conta/" method="get">
+      <label class="sr-only" for="av-nick">Nome do personagem</label>
+      <input id="av-nick" name="nick" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required />
+      <button class="btn primary" type="submit">Avaliar minha conta</button>
+    </form>
+    <p class="ranking-aviso" data-av-aviso role="status" aria-live="polite"></p>
+  </TopoCena>
+
+  <div class="wrap">
+    <section class="secao av-resultado" data-av-resultado hidden aria-labelledby="av-nome">
+      <div class="av-painel vidro">
+        <div class="av-nota-geral">
+          <svg class="av-anel" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="av-anel-fundo" />
+            <circle cx="60" cy="60" r="52" class="av-anel-valor" data-av-anel />
+          </svg>
+          <div class="av-nota-numero"><strong data-av-overall>0</strong><span>Overall</span></div>
+        </div>
+        <div class="av-cabeca">
+          <p class="rotulo" data-av-titulo>Conta</p>
+          <h2 id="av-nome" data-av-nome></h2>
+          <p class="muted" data-av-info></p>
+          <div class="av-subnotas">
+            <div class="av-sub"><span>Itens</span><div class="av-barra"><i data-av-barra-itens></i></div><strong data-av-itens>—</strong></div>
+            <div class="av-sub"><span>Badges e conquistas</span><div class="av-barra"><i data-av-barra-badges></i></div><strong data-av-badges>—</strong></div>
+          </div>
+          <p class="av-comparacao" data-av-comparacao></p>
+          <p class="av-alerta" data-av-privado hidden>O inventário deste personagem não aparece na character page (pode estar oculto). A nota overall usa só as badges e conquistas.</p>
+          <div class="actions av-acoes">
+            <button class="btn primary" type="button" data-av-ranking>Entrar no ranking</button>
+            <button class="btn" type="button" data-av-baixar>Baixar card</button>
+            <button class="btn" type="button" data-av-compartilhar>Compartilhar</button>
+          </div>
+          <p class="muted av-ranking-aviso" data-av-ranking-aviso role="status"></p>
+        </div>
+      </div>
+
+      <div class="av-detalhes">
+        <section class="vidro av-bloco" aria-labelledby="av-t-itens">
+          <h3 id="av-t-itens">Itens que mais pesaram</h3>
+          <ul class="av-contagem" data-av-cont-itens></ul>
+          <ol class="av-itens" data-av-lista-itens></ol>
+        </section>
+        <section class="vidro av-bloco" aria-labelledby="av-t-badges">
+          <h3 id="av-t-badges">Badges que mais pesaram</h3>
+          <ul class="av-contagem" data-av-cont-badges></ul>
+          <ul class="av-badges" data-av-lista-badges></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="secao" id="ranking" aria-labelledby="t-av-ranking">
+      <div class="secao-topo"><h2 id="t-av-ranking">Contas mais lendárias do AQWBRASIL</h2><span class="muted" data-av-total></span></div>
+      <div class="vidro ranking-tabela-caixa">
+        <table class="ranking-tabela">
+          <thead><tr><th scope="col">#</th><th scope="col">Conta</th><th scope="col">Overall</th><th scope="col">Itens</th><th scope="col">Badges</th><th scope="col" class="so-largo">Raros</th><th scope="col" class="so-largo">Nível</th></tr></thead>
+          <tbody data-av-ranking-lista><tr><td colspan="7" class="muted">Carregando o ranking…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="muted ranking-nota">Só aparece aqui quem avaliou a conta e clicou em "Entrar no ranking". As contas do ranking são reavaliadas sozinhas a cada poucos dias.</p>
+    </section>
+
+    <section class="secao av-metodo" aria-labelledby="t-av-metodo">
+      <div class="vidro av-bloco">
+        <h2 id="t-av-metodo">Como a nota é calculada</h2>
+        <p>O avaliador lê só o que é público na <a href="https://account.aq.com/" rel="noopener" target="_blank">character page oficial</a>: os itens que aparecem no inventário (o banco não aparece lá) e as badges, que são onde a charpage mostra as conquistas.</p>
+        <ul>
+          <li><strong>Itens (60% do overall):</strong> cada equipamento vale pontos. Item raro (que não volta mais à loja) vale muito mais. Sazonal, pseudo-raro, item de membro (Legend) e item de AC somam um pouco. Classes ganham um extra. Materiais, itens de missão e de casa contam pouco.</li>
+          <li><strong>Badges e conquistas (40%):</strong> cada badge soma pontos conforme a categoria. Exclusivas e Legendary valem mais, e badges históricas como a de Founder e a de Beta Tester valem bem mais.</li>
+          <li>Os pontos viram uma nota de 0 a 10 numa curva: os primeiros raros sobem a nota rápido, e chegar perto do 10 exige uma coleção enorme.</li>
+        </ul>
+        <p class="muted">A raridade de cada item vem das tags da <a href="http://aqwwiki.wikidot.com/" rel="noopener" target="_blank">AQW Wiki</a> (CC BY-SA 3.0), atualizadas toda semana. A nota mede raridade e prestígio dentro do jogo. Ela não é um preço: vender conta vai contra os termos de uso da Artix Entertainment.</p>
+      </div>
+    </section>
+  </div>
+
+  <canvas data-av-canvas width="1080" height="1350" hidden></canvas>
+
+  <script is:inline>
+    (function () {
+      var $ = function (s) { return document.querySelector(s); };
+      var form = $('[data-av-form]'), aviso = $('[data-av-aviso]'), caixa = $('[data-av-resultado]');
+      var atual = null;
+      var aqwbrApi = function (url, dados) {
+        return fetch(url, dados === undefined ? { credentials: 'same-origin' } : {
+          method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'x-aqwbr': '1' }, body: JSON.stringify(dados),
+        }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.erro || 'Não deu certo agora. Tente de novo.'); return d; }); });
+      };
+      var fmt = function (n) { return n == null ? '—' : (Math.round(n * 10) / 10).toLocaleString('pt-BR', { minimumFractionDigits: n >= 10 ? 0 : 1, maximumFractionDigits: 1 }); };
+      var el = function (tag, classe, texto) { var e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; };
+      var cor = function (n) { return n >= 9 ? '#ff9a3c' : n >= 7.5 ? '#E4B94E' : n >= 6 ? '#c18bff' : n >= 4 ? '#39D8FF' : n >= 2 ? '#7ddc7a' : '#b9b4a6'; };
+
+      function desenhar(d) {
+        atual = d;
+        caixa.hidden = false;
+        var n = d.notas;
+        $('[data-av-nome]').textContent = d.nome;
+        $('[data-av-titulo]').textContent = 'Conta ' + d.titulo;
+        $('[data-av-info]').textContent = ['Nível ' + d.nivel, d.classe].filter(Boolean).join(' · ');
+        $('[data-av-overall]').textContent = fmt(n.overall);
+        caixa.style.setProperty('--av-cor', cor(n.overall));
+        var anel = $('[data-av-anel]'), c = 2 * Math.PI * 52;
+        anel.style.strokeDasharray = c; anel.style.strokeDashoffset = c * (1 - n.overall / 10);
+        $('[data-av-itens]').textContent = fmt(n.itens);
+        $('[data-av-badges]').textContent = fmt(n.badges);
+        $('[data-av-barra-itens]').style.width = ((n.itens || 0) * 10) + '%';
+        $('[data-av-barra-badges]').style.width = (n.badges * 10) + '%';
+        var cmp = d.comparacao || {};
+        $('[data-av-comparacao]').textContent = cmp.melhorQue != null && cmp.avaliadas > 5
+          ? 'Melhor que ' + cmp.melhorQue + '% das ' + cmp.avaliadas.toLocaleString('pt-BR') + ' contas já avaliadas no AQWBRASIL.' : '';
+        $('[data-av-privado]').hidden = !d.inventarioPrivado;
+        var bRank = $('[data-av-ranking]');
+        bRank.disabled = !!d.noRanking;
+        bRank.textContent = d.noRanking ? 'Está no ranking' + (d.posicaoRanking ? ' (' + d.posicaoRanking + 'º)' : '') : 'Entrar no ranking';
+
+        var ci = d.itens.contagem, ul = $('[data-av-cont-itens]');
+        ul.replaceChildren();
+        [[ci.total, 'itens'], [ci.raros, 'raros'], [ci.sazonais, 'sazonais'], [ci.pseudo, 'pseudo-raros'], [ci.ac, 'de AC'], [ci.classes, 'classes']].forEach(function (p) {
+          var li = el('li'); li.appendChild(el('strong', null, (p[0] || 0).toLocaleString('pt-BR'))); li.appendChild(document.createTextNode(' ' + p[1])); ul.appendChild(li);
+        });
+        var ol = $('[data-av-lista-itens]');
+        ol.replaceChildren();
+        if (!d.itens.destaques.length) ol.appendChild(el('li', 'muted', 'Nenhum item visível na character page.'));
+        d.itens.destaques.forEach(function (i) {
+          var li = el('li'), a = el('a', null, i.nome);
+          a.href = i.wiki; a.target = '_blank'; a.rel = 'noopener';
+          li.appendChild(a); li.appendChild(el('span', 'muted av-tipo', i.tipo));
+          var tags = el('span', 'av-tags');
+          i.tags.forEach(function (t) { tags.appendChild(el('span', 'av-tag av-tag-' + t.toLowerCase().replace(/[^a-z]/g, ''), t)); });
+          li.appendChild(tags); ol.appendChild(li);
+        });
+        var ub = $('[data-av-cont-badges]');
+        ub.replaceChildren();
+        var li0 = el('li'); li0.appendChild(el('strong', null, d.badges.total.toLocaleString('pt-BR'))); li0.appendChild(document.createTextNode(' badges')); ub.appendChild(li0);
+        Object.keys(d.badges.categorias || {}).slice(0, 5).forEach(function (k) {
+          var li = el('li'); li.appendChild(el('strong', null, d.badges.categorias[k])); li.appendChild(document.createTextNode(' ' + k)); ub.appendChild(li);
+        });
+        var lb = $('[data-av-lista-badges]');
+        lb.replaceChildren();
+        if (!d.badges.destaques.length) lb.appendChild(el('li', 'muted', 'Nenhuma badge ainda.'));
+        d.badges.destaques.forEach(function (b) {
+          var li = el('li');
+          if (b.imagem) { var img = el('img'); img.src = b.imagem; img.alt = ''; img.loading = 'lazy'; img.width = 45; img.height = 41; img.referrerPolicy = 'no-referrer'; li.appendChild(img); }
+          var t = el('span'); t.appendChild(el('strong', null, b.titulo)); t.appendChild(el('small', 'muted', b.categoria)); li.appendChild(t);
+          li.title = b.descricao || ''; lb.appendChild(li);
+        });
+      }
+
+      function avaliar(nick, rolar) {
+        var botao = form.querySelector('button'); botao.disabled = true;
+        aviso.textContent = 'Lendo a character page de ' + nick + ' e conferindo cada item…';
+        return aqwbrApi('/api/avaliar.php?nick=' + encodeURIComponent(nick))
+          .then(function (d) {
+            aviso.textContent = '';
+            desenhar(d);
+            history.replaceState(null, '', '/avaliar-conta/?nick=' + encodeURIComponent(d.nome));
+            try { localStorage.setItem('aqwbr:personagem', d.nome); } catch (e) {}
+            if (window.aqwbrEvento) aqwbrEvento('avaliacao', d.nome);
+            if (rolar) caixa.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+          })
+          .catch(function (e) { aviso.textContent = e.message || 'Não deu para avaliar agora. Tente de novo.'; })
+          .finally(function () { botao.disabled = false; });
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var nick = form.nick.value.trim();
+        if (nick) avaliar(nick, true);
+      });
+
+      $('[data-av-ranking]').addEventListener('click', function () {
+        if (!atual) return;
+        var b = this; b.disabled = true;
+        aqwbrApi('/api/avaliar.php', { nick: atual.nome })
+          .then(function (d) { desenhar(d); $('[data-av-ranking-aviso]').textContent = d.nome + ' entrou no ranking em ' + d.posicaoRanking + 'º lugar.'; carregarRanking(); })
+          .catch(function (e) { b.disabled = false; $('[data-av-ranking-aviso]').textContent = e.message; });
+      });
+
+      // ---------- Card para compartilhar (1080 x 1350) ----------
+      function gerarCard() {
+        var d = atual, cv = $('[data-av-canvas]'), g = cv.getContext('2d'), W = 1080, H = 1350, n = d.notas, k = cor(n.overall);
+        var fundo = g.createLinearGradient(0, 0, 0, H); fundo.addColorStop(0, '#1b1420'); fundo.addColorStop(1, '#07060b');
+        g.fillStyle = fundo; g.fillRect(0, 0, W, H);
+        var brilho = g.createRadialGradient(W / 2, 520, 40, W / 2, 520, 620); brilho.addColorStop(0, k + '55'); brilho.addColorStop(1, 'transparent');
+        g.fillStyle = brilho; g.fillRect(0, 0, W, H);
+        g.strokeStyle = '#E4B94E66'; g.lineWidth = 4; g.strokeRect(36, 36, W - 72, H - 72);
+        g.textAlign = 'center'; g.fillStyle = '#E4B94E'; g.font = '700 34px system-ui, sans-serif';
+        g.fillText('AVALIAÇÃO DE CONTA · AQWORLDS', W / 2, 130);
+        g.fillStyle = '#fff7e6'; g.font = '84px "Eagle Lake", Georgia, serif';
+        g.fillText(d.nome, W / 2, 250, W - 160);
+        g.fillStyle = '#cfc6b3'; g.font = '36px system-ui, sans-serif';
+        g.fillText(['Nível ' + d.nivel, d.classe].filter(Boolean).join(' · '), W / 2, 312, W - 160);
+        g.lineWidth = 30; g.strokeStyle = '#ffffff1a'; g.beginPath(); g.arc(W / 2, 560, 190, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = k; g.lineCap = 'round'; g.beginPath(); g.arc(W / 2, 560, 190, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * n.overall / 10); g.stroke();
+        g.fillStyle = '#fff'; g.font = '170px "Eagle Lake", Georgia, serif'; g.fillText(fmt(n.overall), W / 2, 615);
+        g.fillStyle = k; g.font = '700 38px system-ui, sans-serif'; g.fillText('CONTA ' + d.titulo.toUpperCase(), W / 2, 845);
+        [['Itens', n.itens, 940], ['Badges e conquistas', n.badges, 1030]].forEach(function (s) {
+          g.textAlign = 'left'; g.fillStyle = '#e8dfcc'; g.font = '36px system-ui, sans-serif'; g.fillText(s[0], 150, s[2]);
+          g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = '700 40px system-ui, sans-serif'; g.fillText(fmt(s[1]), W - 150, s[2]);
+          g.fillStyle = '#ffffff22'; g.fillRect(150, s[2] + 18, W - 300, 14);
+          g.fillStyle = '#E4B94E'; g.fillRect(150, s[2] + 18, (W - 300) * (s[1] || 0) / 10, 14);
+        });
+        g.textAlign = 'center'; g.fillStyle = '#cfc6b3'; g.font = '32px system-ui, sans-serif';
+        g.fillText(d.itens.contagem.raros + ' itens raros · ' + d.badges.total + ' badges', W / 2, 1150);
+        g.fillStyle = '#E4B94E'; g.font = '44px "Eagle Lake", Georgia, serif'; g.fillText('aqwbrasil.com.br/avaliar-conta', W / 2, 1250);
+        return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+      }
+      var nomeArq = function () { return 'avaliacao-' + atual.nome.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png'; };
+      $('[data-av-baixar]').addEventListener('click', function () {
+        if (!atual) return;
+        (document.fonts ? document.fonts.load('84px "Eagle Lake"') : Promise.resolve()).then(gerarCard).then(function (blob) {
+          var a = el('a'); a.href = URL.createObjectURL(blob); a.download = nomeArq(); document.body.appendChild(a); a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+          if (window.aqwbrEvento) aqwbrEvento('compartilhar', 'avaliacao-card');
+        });
+      });
+      $('[data-av-compartilhar]').addEventListener('click', function () {
+        if (!atual) return;
+        var url = location.origin + '/avaliar-conta/?nick=' + encodeURIComponent(atual.nome);
+        var texto = 'Minha conta de AQW tirou ' + fmt(atual.notas.overall) + ' no avaliador do AQWBRASIL. E a sua?';
+        if (window.aqwbrEvento) aqwbrEvento('compartilhar', 'avaliacao');
+        gerarCard().then(function (blob) {
+          var arq = new File([blob], nomeArq(), { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [arq] })) return navigator.share({ files: [arq], text: texto + ' ' + url });
+          if (navigator.share) return navigator.share({ title: 'Avaliação de conta', text: texto, url: url });
+          return navigator.clipboard.writeText(texto + ' ' + url).then(function () { $('[data-av-ranking-aviso]').textContent = 'Link copiado. É só colar no WhatsApp ou no Discord.'; });
+        }).catch(function () {});
+      });
+
+      // ---------- Ranking ----------
+      function celula(tr, texto, classe) { var td = el('td', classe, texto == null || texto === '' ? '—' : texto); tr.appendChild(td); return td; }
+      function carregarRanking() {
+        var corpo = $('[data-av-ranking-lista]');
+        return aqwbrApi('/api/avaliar.php?ranking=1').then(function (d) {
+          $('[data-av-total]').textContent = d.total === 1 ? '1 conta' : d.total.toLocaleString('pt-BR') + ' contas';
+          corpo.replaceChildren();
+          if (!d.contas.length) { var tr = el('tr'); celula(tr, 'Ninguém entrou ainda. Avalie sua conta e seja o primeiro!').colSpan = 7; corpo.appendChild(tr); return; }
+          var meu = (atual && atual.nome || '').toLowerCase();
+          d.contas.forEach(function (c) {
+            var tr = el('tr');
+            if (c.pos <= 3) tr.className = 'top top' + c.pos;
+            if (meu && c.nome.toLowerCase() === meu) tr.classList.add('meu');
+            celula(tr, c.pos, 'pos');
+            var td = el('td'), a = el('a', null, c.nome);
+            a.href = '/avaliar-conta/?nick=' + encodeURIComponent(c.nome);
+            td.appendChild(a); if (c.titulo) td.appendChild(el('small', 'muted av-rank-titulo', ' ' + c.titulo)); tr.appendChild(td);
+            celula(tr, fmt(c.nota), 'num av-rank-nota');
+            celula(tr, fmt(c.itens), 'num'); celula(tr, fmt(c.badges), 'num');
+            celula(tr, c.raros, 'num so-largo'); celula(tr, c.nivel, 'num so-largo');
+            corpo.appendChild(tr);
+          });
+        }).catch(function () { corpo.replaceChildren(); var tr = el('tr'); celula(tr, 'O ranking não carregou agora. Tente recarregar a página.').colSpan = 7; corpo.appendChild(tr); });
+      }
+
+      var nickUrl = new URLSearchParams(location.search).get('nick');
+      if (nickUrl) { form.nick.value = nickUrl; avaliar(nickUrl, true).then(carregarRanking); } else carregarRanking();
+    })();
+  </script>
+</Base>

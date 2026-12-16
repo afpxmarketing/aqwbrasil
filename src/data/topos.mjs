@@ -25,6 +25,7 @@ export const TOPOS = {
   videos: cena('06-videos-yulgar', 'bob', { formacao: 'mascote', bob: false, posicao: '50% 40%' }),
   aqwdle: cena('07-aqwdle-arcangrove', 'ldonator', { posicao: '50% 52%' }),
   ranking: cena('08-ranking-salao', 'ldonator', { formacao: 'trio', apoio: 'artix', posicaoMobile: '67% center' }),
+  avaliar: cena('08-ranking-salao', 'artixGuarda', { formacao: 'trio', apoio: 'ldonator', posicaoMobile: '67% center' }),
   ldonator: cena('09-ldonator-lair', 'ldonator', { posicao: '45% 43%', posicaoMobile: '40% center' }),
   perdido: cena('02-aq3d-greenguard', 'bob', { formacao: 'mascote', bob: false }),
 };

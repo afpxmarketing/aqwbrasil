@@ -6,6 +6,7 @@
 declare(strict_types=1);
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_push_envio.php';
+require __DIR__ . '/_avaliador.php';
 
 if (PHP_SAPI !== 'cli' && !hash_equals((string)cfg('cron_token'), (string)($_GET['token'] ?? ''))) responder(['erro' => 'Acesso restrito.'], 403);
 
@@ -41,10 +42,27 @@ foreach (array_slice($novos, 3) as $i) {
   $pdo->prepare('INSERT IGNORE INTO push_envios (chave, tipo, titulo, url, criado) VALUES (?, ?, ?, ?, ?)')->execute([$i['chave'], $i['tipo'], mb_substr($i['titulo'], 0, 200), $i['url'], agora()]);
 }
 
+// Avaliador: reavalia as 3 contas do ranking mais desatualizadas (mais de 3 dias).
+$reav = 0;
+try {
+  $q = $pdo->query("SELECT chave FROM avaliacoes WHERE no_ranking = 1 AND atualizado < NOW() - INTERVAL 3 DAY ORDER BY atualizado ASC LIMIT 3");
+  foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $ch) {
+    $r = avaliarPersonagem($ch);
+    if (isset($r['erro'])) {
+      if (($r['status'] ?? 0) === 404) $pdo->prepare('UPDATE avaliacoes SET no_ranking = 0 WHERE chave = ?')->execute([$ch]);
+      else $pdo->prepare('UPDATE avaliacoes SET atualizado = NOW() WHERE chave = ?')->execute([$ch]);
+      continue;
+    }
+    salvarAvaliacao($ch, $r);
+    $reav++;
+    sleep(1);
+  }
+} catch (Throwable $e) { $log[] = 'avaliador: ' . $e->getMessage(); }
+
 // Faxina
 $pdo->exec('DELETE FROM sessoes WHERE expira < NOW()');
 if (random_int(1, 12) === 1) $pdo->exec('DELETE FROM acessos WHERE dia < CURDATE() - INTERVAL 400 DAY');
 $pdo->prepare('DELETE FROM limites WHERE janela < ?')->execute([time() - 86400]);
 
-$saida = ['ok' => true, 'primeira' => $primeira, 'novos' => count($novos), 'log' => $log];
+$saida = ['ok' => true, 'primeira' => $primeira, 'novos' => count($novos), 'reavaliadas' => $reav, 'log' => $log];
 if (PHP_SAPI === 'cli') echo json_encode($saida, JSON_UNESCAPED_UNICODE) . "\n"; else responder($saida);

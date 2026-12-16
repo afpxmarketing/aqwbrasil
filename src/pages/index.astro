@@ -29,6 +29,12 @@ const guias = (await todosGuias()).slice(0, 4);
       <img class="capa-heroi capa-esq" src="/assets/ldonator-espada-20261210.webp" alt={`${AUTOR.nome}, editor do AQWBRASIL`} width="1122" height="1402" decoding="async" fetchpriority="high" />
       <div class="capa-centro">
         <h1 class="sr-only">{SITE.nome}: notícias, guias e vídeos de AdventureQuest Worlds, AQ3D e Infinity em português</h1>
+        <form class="vidro capa-avaliar" action="/avaliar-conta/" method="get" aria-label="Avaliar minha conta de AQW">
+          <span class="capa-avaliar-texto"><span class="rotulo">Novo · Avaliador de conta</span><strong>Quanto vale sua conta?</strong></span>
+          <label class="sr-only" for="capa-nick">Nome do personagem</label>
+          <input id="capa-nick" name="nick" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required />
+          <button class="btn primary" type="submit">Avaliar</button>
+        </form>
         {videoTopo ? (
           <article class="vidro capa-video" style={`--cor:${jv.cor}`} aria-labelledby="titulo-video">
             <p class="capa-tags"><span class="pill pill-novo">Vídeo novo da comunidade</span><span class="pill pill-jogo">{jv.nome}</span></p>
