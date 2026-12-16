@@ -4,6 +4,8 @@ on:
     inputs:
       nicks:
         default: 'Ldonator,Cysero,Yorumi'
+permissions:
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -14,7 +16,6 @@ jobs:
           node-version: 22
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node robo/retrato.mjs "${{ inputs.nicks }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: retratos
-          path: retratos/
+      - run: |
+          cd retratos && git init -q && git checkout -q -b teste-retratos && git add . && git -c user.name=afpxmarketing -c user.email=282408788+afpxmarketing@users.noreply.github.com commit -qm retratos
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" teste-retratos
