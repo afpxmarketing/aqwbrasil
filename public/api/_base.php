@@ -16,7 +16,7 @@ date_default_timezone_set('America/Sao_Paulo');
 
 const UA_ROBO = 'AQWBRASIL-ranking/1.0 (+https://aqwbrasil.com.br)';
 const SITE_URL = 'https://aqwbrasil.com.br';
-const SCHEMA_VERSAO = 4;
+const SCHEMA_VERSAO = 5;
 const COOKIE_SESSAO = 'aqwbr_sessao';
 
 // As bibliotecas (web-push, PHPMailer) pedem PHP 8.2+; sem elas o site segue funcionando, só sem push/SMTP.
@@ -101,6 +101,9 @@ function migrar(PDO $pdo): void {
         classe VARCHAR(60) NULL, nota DECIMAL(3,1) NOT NULL, nota_itens DECIMAL(3,1) NULL, nota_badges DECIMAL(3,1) NOT NULL,
         dados MEDIUMTEXT NOT NULL, no_ranking TINYINT NOT NULL DEFAULT 0, criado DATETIME NOT NULL, atualizado DATETIME NOT NULL,
         INDEX (no_ranking, nota), INDEX (nota), INDEX (atualizado)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+    ],
+    5 => [
+      "ALTER TABLE avaliacoes ADD COLUMN retrato_em DATETIME NULL, ADD COLUMN retrato_pedido DATETIME NULL, ADD INDEX (retrato_pedido)",
     ],
   ];
   for ($i = $v + 1; $i <= SCHEMA_VERSAO; $i++) foreach ($sql[$i] ?? [] as $q) $pdo->exec($q);

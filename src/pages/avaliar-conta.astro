@@ -18,17 +18,29 @@ import TopoCena from '../components/TopoCena.astro';
   <div class="wrap">
     <section class="secao av-resultado" data-av-resultado hidden aria-labelledby="av-nome">
       <div class="av-painel vidro">
-        <div class="av-nota-geral">
-          <svg class="av-anel" viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="52" class="av-anel-fundo" />
-            <circle cx="60" cy="60" r="52" class="av-anel-valor" data-av-anel />
-          </svg>
-          <div class="av-nota-numero"><strong data-av-overall>0</strong><span>Overall</span></div>
-        </div>
-        <div class="av-cabeca">
-          <p class="rotulo" data-av-titulo>Conta</p>
-          <h2 id="av-nome" data-av-nome></h2>
-          <p class="muted" data-av-info></p>
+        <figure class="av-retrato" data-av-retrato>
+          <img data-av-retrato-img alt="" hidden decoding="async" />
+          <div class="av-retrato-espera" data-av-retrato-espera>
+            <span class="av-girando" aria-hidden="true"></span>
+            <p data-av-retrato-msg>Tirando o print da character page…</p>
+          </div>
+          <figcaption class="muted">Print da character page oficial · <a data-av-charpage href="https://account.aq.com/" rel="noopener" target="_blank">abrir a charpage</a></figcaption>
+        </figure>
+        <div class="av-lado">
+          <div class="av-topo-nota">
+            <div class="av-nota-geral">
+              <svg class="av-anel" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" class="av-anel-fundo" />
+                <circle cx="60" cy="60" r="52" class="av-anel-valor" data-av-anel />
+              </svg>
+              <div class="av-nota-numero"><strong data-av-overall>0</strong><span>Overall</span></div>
+            </div>
+            <div class="av-cabeca">
+              <p class="rotulo" data-av-titulo>Conta</p>
+              <h2 id="av-nome" data-av-nome></h2>
+              <p class="muted" data-av-info></p>
+            </div>
+          </div>
           <div class="av-subnotas">
             <div class="av-sub"><span>Itens</span><div class="av-barra"><i data-av-barra-itens></i></div><strong data-av-itens>—</strong></div>
             <div class="av-sub"><span>Badges e conquistas</span><div class="av-barra"><i data-av-barra-badges></i></div><strong data-av-badges>—</strong></div>
@@ -122,6 +134,8 @@ import TopoCena from '../components/TopoCena.astro';
         bRank.disabled = !!d.noRanking;
         bRank.textContent = d.noRanking ? 'Está no ranking' + (d.posicaoRanking ? ' (' + d.posicaoRanking + 'º)' : '') : 'Entrar no ranking';
 
+        mostrarRetrato(d);
+
         var ci = d.itens.contagem, ul = $('[data-av-cont-itens]');
         ul.replaceChildren();
         [[ci.total, 'itens'], [ci.raros, 'raros'], [ci.sazonais, 'sazonais'], [ci.pseudo, 'pseudo-raros'], [ci.ac, 'de AC'], [ci.classes, 'classes']].forEach(function (p) {
@@ -153,6 +167,36 @@ import TopoCena from '../components/TopoCena.astro';
           var t = el('span'); t.appendChild(el('strong', null, b.titulo)); t.appendChild(el('small', 'muted', b.categoria)); li.appendChild(t);
           li.title = b.descricao || ''; lb.appendChild(li);
         });
+      }
+
+      // ---------- Retrato (print da charpage, tirado por um robô em 1–2 minutos) ----------
+      var esperaRetrato = null, retratoImg = null;
+      function mostrarRetrato(d) {
+        var img = $('[data-av-retrato-img]'), espera = $('[data-av-retrato-espera]'), msg = $('[data-av-retrato-msg]');
+        $('[data-av-charpage]').href = 'https://account.aq.com/CharPage?id=' + encodeURIComponent(d.nome);
+        clearTimeout(esperaRetrato); retratoImg = null;
+        function carregar(url) {
+          img.onload = function () { img.hidden = false; espera.hidden = true; retratoImg = img; };
+          img.onerror = function () { falhou(); };
+          img.alt = 'Personagem ' + d.nome + ' na character page oficial';
+          img.src = url;
+        }
+        function falhou() { img.hidden = true; espera.hidden = false; espera.classList.add('parado'); msg.textContent = 'O print não ficou pronto agora. Avalie de novo mais tarde ou veja o personagem na charpage oficial.'; }
+        img.hidden = true; espera.hidden = false; espera.classList.remove('parado');
+        if (d.retrato) { msg.textContent = 'Carregando o print…'; carregar(d.retrato); return; }
+        if (!d.retratoPendente) { falhou(); return; }
+        msg.textContent = 'Tirando o print da charpage de ' + d.nome + '. Leva 1 a 2 minutos; enquanto isso, veja as notas.';
+        var tentativas = 0, nome = d.nome;
+        (function checar() {
+          esperaRetrato = setTimeout(function () {
+            if (!atual || atual.nome !== nome) return;
+            aqwbrApi('/api/retrato.php?estado=1&nick=' + encodeURIComponent(nome) + '&t=' + Date.now()).then(function (e) {
+              if (e.pronto) { atual.retrato = e.url; carregar(e.url); }
+              else if (e.pendente && ++tentativas < 45) checar();
+              else falhou();
+            }).catch(function () { if (++tentativas < 45) checar(); else falhou(); });
+          }, tentativas ? 8000 : 15000);
+        })();
       }
 
       function avaliar(nick, rolar) {
@@ -194,6 +238,7 @@ import TopoCena from '../components/TopoCena.astro';
         g.fillStyle = brilho; g.fillRect(0, 0, W, H);
         g.strokeStyle = '#E4B94E66'; g.lineWidth = 4; g.strokeRect(36, 36, W - 72, H - 72);
         g.textAlign = 'center'; g.fillStyle = '#E4B94E'; g.font = '700 34px system-ui, sans-serif';
+        if (retratoImg) return cardComRetrato(g, W, H, d, n, k);
         g.fillText('AVALIAÇÃO DE CONTA · AQWORLDS', W / 2, 130);
         g.fillStyle = '#fff7e6'; g.font = '84px "Eagle Lake", Georgia, serif';
         g.fillText(d.nome, W / 2, 250, W - 160);
@@ -212,6 +257,32 @@ import TopoCena from '../components/TopoCena.astro';
         g.textAlign = 'center'; g.fillStyle = '#cfc6b3'; g.font = '32px system-ui, sans-serif';
         g.fillText(d.itens.contagem.raros + ' itens raros · ' + d.badges.total + ' badges', W / 2, 1150);
         g.fillStyle = '#E4B94E'; g.font = '44px "Eagle Lake", Georgia, serif'; g.fillText('aqwbrasil.com.br/avaliar-conta', W / 2, 1250);
+        return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+      }
+      function cardComRetrato(g, W, H, d, n, k) {
+        var cv = g.canvas;
+        g.fillText('AVALIAÇÃO DE CONTA · AQWORLDS', W / 2, 100);
+        var iw = retratoImg.naturalWidth, ih = retratoImg.naturalHeight, bw = W - 120, bh = 560;
+        var esc = Math.min(bw / iw, bh / ih), dw = iw * esc, dh = ih * esc, dx = (W - dw) / 2, dy = 130 + (bh - dh) / 2;
+        g.save(); g.beginPath(); g.roundRect ? g.roundRect(dx, dy, dw, dh, 24) : g.rect(dx, dy, dw, dh); g.clip();
+        g.drawImage(retratoImg, dx, dy, dw, dh); g.restore();
+        g.strokeStyle = '#E4B94E99'; g.lineWidth = 3; g.beginPath(); g.roundRect ? g.roundRect(dx, dy, dw, dh, 24) : g.rect(dx, dy, dw, dh); g.stroke();
+        g.fillStyle = '#fff7e6'; g.font = '72px "Eagle Lake", Georgia, serif'; g.fillText(d.nome, W / 2, 790, W - 160);
+        g.fillStyle = '#cfc6b3'; g.font = '32px system-ui, sans-serif'; g.fillText(['Nível ' + d.nivel, d.classe].filter(Boolean).join(' · '), W / 2, 840, W - 160);
+        var cx = 250, cy = 1010, r = 115;
+        g.lineWidth = 22; g.strokeStyle = '#ffffff1a'; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = k; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * n.overall / 10); g.stroke();
+        g.fillStyle = '#fff'; g.font = '96px "Eagle Lake", Georgia, serif'; g.fillText(fmt(n.overall), cx, cy + 32);
+        g.textAlign = 'left'; g.fillStyle = k; g.font = '700 34px system-ui, sans-serif'; g.fillText('CONTA ' + d.titulo.toUpperCase(), 420, 925);
+        [['Itens', n.itens, 1000], ['Badges e conquistas', n.badges, 1080]].forEach(function (s) {
+          g.textAlign = 'left'; g.fillStyle = '#e8dfcc'; g.font = '30px system-ui, sans-serif'; g.fillText(s[0], 420, s[2]);
+          g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = '700 34px system-ui, sans-serif'; g.fillText(fmt(s[1]), W - 90, s[2]);
+          g.fillStyle = '#ffffff22'; g.fillRect(420, s[2] + 14, W - 510, 12);
+          g.fillStyle = '#E4B94E'; g.fillRect(420, s[2] + 14, (W - 510) * (s[1] || 0) / 10, 12);
+        });
+        g.textAlign = 'center'; g.fillStyle = '#cfc6b3'; g.font = '30px system-ui, sans-serif';
+        g.fillText(d.itens.contagem.raros + ' itens raros · ' + d.badges.total + ' badges', W / 2, 1195);
+        g.fillStyle = '#E4B94E'; g.font = '42px "Eagle Lake", Georgia, serif'; g.fillText('aqwbrasil.com.br/avaliar-conta', W / 2, 1268);
         return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
       }
       var nomeArq = function () { return 'avaliacao-' + atual.nome.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png'; };
@@ -250,8 +321,9 @@ import TopoCena from '../components/TopoCena.astro';
             if (c.pos <= 3) tr.className = 'top top' + c.pos;
             if (meu && c.nome.toLowerCase() === meu) tr.classList.add('meu');
             celula(tr, c.pos, 'pos');
-            var td = el('td'), a = el('a', null, c.nome);
+            var td = el('td', 'av-rank-conta'), a = el('a', null, c.nome);
             a.href = '/avaliar-conta/?nick=' + encodeURIComponent(c.nome);
+            if (c.retrato) { var mini = el('img', 'av-rank-mini'); mini.src = c.retrato; mini.alt = ''; mini.loading = 'lazy'; mini.width = 64; mini.height = 41; td.appendChild(mini); }
             td.appendChild(a); if (c.titulo) td.appendChild(el('small', 'muted av-rank-titulo', ' ' + c.titulo)); tr.appendChild(td);
             celula(tr, fmt(c.nota), 'num av-rank-nota');
             celula(tr, fmt(c.itens), 'num'); celula(tr, fmt(c.badges), 'num');

@@ -677,16 +677,16 @@ img{max-width:100%}
 
 /* ---------- Avaliador de conta ---------- */
 .av-resultado{--av-cor:#E4B94E}
-.av-painel{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding:28px;border-radius:var(--r-g);border-color:color-mix(in srgb,var(--av-cor) 40%,transparent)}
-.av-nota-geral{position:relative;width:clamp(150px,18vw,210px);aspect-ratio:1}
+.av-painel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:24px;border-radius:var(--r-g);border-color:color-mix(in srgb,var(--av-cor) 40%,transparent)}
+.av-nota-geral{position:relative;width:clamp(120px,11vw,150px);aspect-ratio:1;flex:none}
 .av-anel{width:100%;height:100%;transform:rotate(-90deg)}
 .av-anel circle{fill:none;stroke-width:9}
 .av-anel-fundo{stroke:rgba(255,255,255,.1)}
 .av-anel-valor{stroke:var(--av-cor);stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px var(--av-cor))}
 .av-nota-numero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.av-nota-numero strong{font:400 clamp(46px,6vw,68px)/1 var(--display);color:#fff}
+.av-nota-numero strong{font:400 clamp(38px,4vw,50px)/1 var(--display);color:#fff}
 .av-nota-numero span{font-size:13px;color:var(--silver);margin-top:4px}
-.av-cabeca h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 4px;color:#fff7e6;overflow-wrap:anywhere}
+.av-cabeca h2{font-size:clamp(26px,2.8vw,38px);margin:0 0 4px;color:#fff7e6;overflow-wrap:anywhere}
 .av-cabeca .rotulo{color:var(--av-cor)}
 .av-subnotas{display:grid;gap:10px;margin:18px 0 8px;max-width:560px}
 .av-sub{display:grid;grid-template-columns:minmax(120px,170px) 1fr 44px;gap:12px;align-items:center;font-size:15px}
@@ -722,13 +722,30 @@ img{max-width:100%}
 .av-rank-titulo{font-size:12px}
 .av-metodo ul{padding-left:20px;display:grid;gap:8px}
 @media (max-width:860px){
-  .av-painel{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px}
+  .av-painel{grid-template-columns:1fr;padding:16px}
+  .av-topo-nota{gap:14px}
   .av-subnotas{margin-inline:auto;width:100%}
   .av-sub{grid-template-columns:1fr 2fr 40px;text-align:left}
   .av-acoes{justify-content:center}
   .av-detalhes{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.av-anel-valor,.av-barra i{transition:none}}
+
+/* retrato do personagem */
+.av-retrato{margin:0;display:flex;flex-direction:column;gap:8px}
+.av-retrato img,.av-retrato-espera{width:100%;aspect-ratio:715/455;border-radius:var(--r-m);border:1px solid rgba(228,185,78,.35);background:#FEF0C1;object-fit:contain}
+.av-retrato-espera{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;
+  background:radial-gradient(circle at 50% 40%,rgba(228,185,78,.16),transparent 60%),rgba(8,7,12,.6);color:var(--parchment)}
+.av-retrato-espera p{margin:0;max-width:34ch;font-size:15px}
+.av-girando{width:44px;height:44px;border-radius:50%;border:4px solid rgba(228,185,78,.2);border-top-color:var(--gold);animation:av-gira 1s linear infinite}
+.av-retrato-espera.parado .av-girando{display:none}
+@keyframes av-gira{to{transform:rotate(360deg)}}
+.av-retrato figcaption{font-size:12px}
+.av-retrato figcaption a{color:var(--gold-light)}
+.av-topo-nota{display:flex;gap:20px;align-items:center}
+.av-rank-conta{display:flex;align-items:center;gap:10px}
+.av-rank-mini{width:64px;height:41px;object-fit:cover;border-radius:6px;background:#FEF0C1;flex:none}
+@media (prefers-reduced-motion:reduce){.av-girando{animation-duration:3s}}
 
 /* Atalho do avaliador na capa */
 .capa-avaliar{display:grid;grid-template-columns:auto minmax(170px,1fr) auto;gap:12px;align-items:center;padding:10px 10px 10px 16px;border-radius:var(--r-g);

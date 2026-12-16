@@ -170,3 +170,63 @@ function salvarAvaliacao(string $chave, array $r): void {
 }
 
 function chaveNick(string $nick): string { return mb_strtolower(trim($nick)); }
+
+// ---------- Retrato (print da charpage) ----------
+// O print é tirado por um robô no GitHub Actions (robo/retrato.mjs), que abre o
+// player oficial do personagem com o Ruffle. O site pede o print disparando o
+// workflow com um bilhete de uso único (vale 25 minutos e só serve para enviar
+// os prints que estão na fila). As imagens ficam fora da pasta pública.
+const RETRATO_REPO = 'afpxmarketing/aqwbrasil';
+
+function pastaRetratos(): string {
+  $d = dirname(__DIR__, 2) . '/aqwbr-privado/retratos';
+  if (!is_dir($d)) @mkdir($d, 0750, true);
+  return $d;
+}
+function arquivoRetrato(string $chave): string { return pastaRetratos() . '/' . hash('sha1', $chave) . '.webp'; }
+
+// Marca o pedido de retrato (se ainda não há um recente) e garante um robô na fila.
+function pedirRetrato(string $chave): void {
+  $q = db()->prepare('SELECT retrato_em, retrato_pedido FROM avaliacoes WHERE chave = ?');
+  $q->execute([$chave]);
+  $l = $q->fetch(PDO::FETCH_ASSOC);
+  if (!$l) return;
+  $temNovo = $l['retrato_em'] && strtotime($l['retrato_em']) > time() - 7 * 86400 && is_file(arquivoRetrato($chave));
+  if ($temNovo) return;
+  if (!$l['retrato_pedido'] || strtotime($l['retrato_pedido']) < time() - 1800) {
+    db()->prepare('UPDATE avaliacoes SET retrato_pedido = ? WHERE chave = ?')->execute([date('Y-m-d H:i:s'), $chave]);
+  }
+  dispararRetratos();
+}
+
+function bilheteRetrato(): ?array {
+  $b = json_decode((string)configDb('retrato_bilhete'), true);
+  return is_array($b) && ($b['expira'] ?? 0) > time() ? $b : null;
+}
+
+// Dispara o workflow "Retratos" se não houver um rodando e houver fila.
+function dispararRetratos(): bool {
+  if (bilheteRetrato()) return false;
+  $n = (int)db()->query('SELECT COUNT(*) FROM avaliacoes WHERE retrato_pedido IS NOT NULL AND retrato_pedido > NOW() - INTERVAL 1 DAY')->fetchColumn();
+  if (!$n) return false;
+  $token = configDb('github_token');
+  if (!$token) return false;
+  $bilhete = bin2hex(random_bytes(20));
+  configDb('retrato_bilhete', json_encode(['hash' => hash('sha256', $bilhete), 'expira' => time() + 1500]));
+  $ch = curl_init('https://api.github.com/repos/' . RETRATO_REPO . '/actions/workflows/retratos.yml/dispatches');
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_TIMEOUT => 15,
+    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $token, 'Accept: application/vnd.github+json', 'X-GitHub-Api-Version: 2022-11-28', 'User-Agent: AQWBRASIL-avaliador', 'Content-Type: application/json'],
+    CURLOPT_POSTFIELDS => json_encode(['ref' => 'main', 'inputs' => ['bilhete' => $bilhete]]),
+  ]);
+  curl_exec($ch);
+  $st = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  curl_close($ch);
+  if ($st !== 204) { configDb('retrato_bilhete', null); return false; }
+  return true;
+}
+
+function bilheteValido(string $b): bool {
+  $atual = bilheteRetrato();
+  return $atual && $b !== '' && hash_equals($atual['hash'], hash('sha256', $b));
+}

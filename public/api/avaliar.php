@@ -23,6 +23,17 @@ function comPosicao(array $r, float $nota, int $noRanking): array {
   return $r;
 }
 
+function comRetrato(array $r, string $chave): array {
+  try { pedirRetrato($chave); } catch (Throwable $e) {}
+  $q = db()->prepare('SELECT retrato_em, retrato_pedido FROM avaliacoes WHERE chave = ?');
+  $q->execute([$chave]);
+  $l = $q->fetch(PDO::FETCH_ASSOC) ?: [];
+  $pronto = !empty($l['retrato_em']) && is_file(arquivoRetrato($chave));
+  $r['retrato'] = $pronto ? '/api/retrato.php?nick=' . rawurlencode($r['nome'] ?? $chave) . '&v=' . strtotime($l['retrato_em']) : null;
+  $r['retratoPendente'] = !empty($l['retrato_pedido']);
+  return $r;
+}
+
 function nickValido(string $nick): string {
   $nick = trim($nick);
   if (!preg_match('/^[A-Za-z0-9 _\-]{1,30}$/', $nick)) responder(['erro' => 'Digite o nome do personagem como aparece no jogo (letras, números, espaço, _ ou -).'], 400);
@@ -32,14 +43,15 @@ function nickValido(string $nick): string {
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($metodo === 'GET' && isset($_GET['ranking'])) {
-  $q = db()->query('SELECT nome, nivel, classe, nota, nota_itens, nota_badges, dados, atualizado FROM avaliacoes WHERE no_ranking = 1 ORDER BY nota DESC, nota_itens DESC, nota_badges DESC, criado ASC LIMIT 100');
+  $q = db()->query('SELECT nome, nivel, classe, nota, nota_itens, nota_badges, dados, atualizado, retrato_em FROM avaliacoes WHERE no_ranking = 1 ORDER BY nota DESC, nota_itens DESC, nota_badges DESC, criado ASC LIMIT 100');
   $lista = [];
   $pos = 0;
   foreach ($q as $l) {
     $d = json_decode((string)$l['dados'], true) ?: [];
     $lista[] = ['pos' => ++$pos, 'nome' => $l['nome'], 'nivel' => (int)$l['nivel'], 'classe' => $l['classe'], 'nota' => (float)$l['nota'],
       'itens' => $l['nota_itens'] === null ? null : (float)$l['nota_itens'], 'badges' => (float)$l['nota_badges'],
-      'titulo' => $d['titulo'] ?? null, 'raros' => $d['itens']['contagem']['raros'] ?? null];
+      'titulo' => $d['titulo'] ?? null, 'raros' => $d['itens']['contagem']['raros'] ?? null,
+      'retrato' => $l['retrato_em'] ? '/api/retrato.php?nick=' . rawurlencode($l['nome']) . '&v=' . strtotime($l['retrato_em']) : null];
   }
   $total = (int)db()->query('SELECT COUNT(*) FROM avaliacoes WHERE no_ranking = 1')->fetchColumn();
   responder(['total' => $total, 'contas' => $lista]);
@@ -54,7 +66,7 @@ if ($metodo === 'GET') {
   if ($l) {
     $d = json_decode((string)$l['dados'], true);
     if (is_array($d) && ($d['versao'] ?? 0) === AVALIADOR_VERSAO && strtotime($l['atualizado']) > time() - 86400) {
-      responder(comPosicao($d, (float)$l['nota'], (int)$l['no_ranking']) + ['doCache' => true]);
+      responder(comRetrato(comPosicao($d, (float)$l['nota'], (int)$l['no_ranking']), $chave) + ['doCache' => true]);
     }
   }
   limitar('avaliar', 12, 600);
@@ -63,7 +75,7 @@ if ($metodo === 'GET') {
   if (isset($r['erro'])) responder(['erro' => $r['erro']], $r['status']);
   salvarAvaliacao($chave, $r);
   evento('avaliacao', $r['nome'] . ' ' . $r['notas']['overall']);
-  responder(comPosicao($r, (float)$r['notas']['overall'], $l ? (int)$l['no_ranking'] : 0));
+  responder(comRetrato(comPosicao($r, (float)$r['notas']['overall'], $l ? (int)$l['no_ranking'] : 0), $chave));
 }
 
 if ($metodo === 'POST') {
@@ -77,7 +89,7 @@ if ($metodo === 'POST') {
   $q->execute([$chave]);
   $l = $q->fetch(PDO::FETCH_ASSOC);
   if (!$l) responder(['erro' => 'Avalie a conta primeiro.'], 404);
-  $r = comPosicao(json_decode((string)$l['dados'], true) ?: [], (float)$l['nota'], 1);
+  $r = comRetrato(comPosicao(json_decode((string)$l['dados'], true) ?: [], (float)$l['nota'], 1), $chave);
   evento('avaliacao_ranking', $r['nome'] ?? $chave);
   responder($r);
 }

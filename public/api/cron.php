@@ -59,6 +59,9 @@ try {
   }
 } catch (Throwable $e) { $log[] = 'avaliador: ' . $e->getMessage(); }
 
+// Retratos que ficaram na fila (por exemplo, se um robô falhou).
+try { dispararRetratos(); } catch (Throwable $e) {}
+
 // Faxina
 $pdo->exec('DELETE FROM sessoes WHERE expira < NOW()');
 if (random_int(1, 12) === 1) $pdo->exec('DELETE FROM acessos WHERE dia < CURDATE() - INTERVAL 400 DAY');
