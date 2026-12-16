@@ -44,9 +44,15 @@
     "classe-frost-spiritreaver": "2026-12-15T12:02:08.186Z",
     "classe-lightcaster": "2026-12-15T12:02:43.084Z",
     "classe-paladin": "2026-12-15T12:03:42.867Z",
-    "classe-yami-no-ronin": "2026-12-15T12:04:15.243Z"
+    "classe-yami-no-ronin": "2026-12-15T12:04:15.243Z",
+    "saga-prologue": "desistiu: nenhuma fonte encontrada",
+    "saga-swordhaven": "2026-12-16T12:01:14.346Z",
+    "saga-shadowfall-e-skullhome": "2026-12-16T12:01:43.398Z",
+    "saga-chiral-valley": "pulado: A página da AQW Wiki sobre Chiral Valley traz apenas uma frase de contexto, uma lista de nomes de mapas (Mobius, Faerie Forest, Cornelis Ruins, Relativity, Hydra Lake, Escherion's Tower) e títulos de abas recolhidas, sem conteúdo. Não há quests, ordem das partes, recompensas, requisitos nem comandos de mapa. Isso não basta para um guia de saga útil sem inventar fatos.",
+    "saga-dwarfhold": "pulado: A página da AQW Wiki sobre Dwarfhold só traz uma descrição curta (região dominada pelo Chaos Dragonlord Vath) e uma lista de sub-locais. Não há quests, ordem das partes, requisitos, recompensas nem comandos /join. Isso não sustenta um guia de saga útil sem inventar fatos.",
+    "saga-akiba": "pulado: O material é só a página do mapa Akiba da AQW Wiki (monstros, NPCs, lojas e pontos de acesso). Ele não cita a Chaos Saga, nem a ordem das partes, nem quests, requisitos ou recompensas da saga. Um guia da \"Chaos Saga: Akiba\" exigiria inventar fatos. Se quiserem, dá para fazer um guia do mapa Akiba, mas isso é outro tema.",
+    "saga-darkovia": "pulado: A página da Darkovia na AQW Wiki só traz uma descrição curta (vampiros contra lycans) e uma lista de locais e abas recolhidas. Não há quests, ordem das partes, requisitos, recompensas nem mapas da Chaos Storyline. Isso não basta para um guia útil da Chaos Saga: Darkovia sem inventar fatos.",
+    "saga-mythsong": "pulado: A página fornecida é só do mapa Mythsong: traz uma descrição curta e uma lista de sub-áreas (Mythsong City, Stairway to Haven, Beehive, Orkestra, Lead Zepellin, Lorestockapalooza). Não há nada sobre a Chaos Saga: Mythsong, como ordem das quests, requisitos, recompensas, monstros ou drops. Escrever um guia da saga exigiria inventar fatos."
   },
-  "falhas": {
-    "saga-prologue": 1
-  }
+  "falhas": {}
 }
