@@ -771,8 +771,3 @@ img{max-width:100%}
 .capa-avaliar input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .capa-avaliar .btn{white-space:nowrap}
 @media (max-width:640px){.capa-avaliar{grid-template-columns:1fr auto;padding:12px}.capa-avaliar-texto{grid-column:1/-1}}
-
-/* ===== Resposta rápida (topo dos guias) ===== */
-.resposta-rapida{margin:0 0 24px;padding:18px 20px;border-left:4px solid var(--gold);border-radius:12px}
-.resposta-rapida p{margin:0;font-size:17px;line-height:1.55;color:var(--parchment)}
-.resposta-rapida .resposta-rapida-rotulo{margin:0 0 6px;font:700 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
