@@ -14,6 +14,7 @@ import * as cheerio from 'cheerio';
 import { capaDoGuia } from './capas.mjs';
 import { imagensDaWiki, linksDaWiki, imagemDaEntidade, ilustrarPorEntidades, localizar } from './imagens.mjs';
 import { AUTOR, SITE } from '../site.config.mjs';
+import { ordenar } from './prioridade.mjs';
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ARQ_FILA = path.join(RAIZ, 'robo/guias-fila.json');
@@ -42,7 +43,8 @@ async function main() {
   const estado = await lerJson(ARQ_ESTADO, { feitos: {}, falhas: {} });
   const existentes = new Set((await fs.readdir(PASTA).catch(() => [])).map((f) => f.replace(/\.md$/, '')));
 
-  const pendentes = fila.filter((t) => !estado.feitos[t.id] && !existentes.has(t.id));
+  // Ordem: evento sazonal chegando > o que já aparece no Google > prioridade da pauta (robo/prioridade.mjs).
+  const pendentes = await ordenar(fila.filter((t) => !estado.feitos[t.id] && !existentes.has(t.id)));
   const lote = pendentes.slice(0, POR_RODADA);
   console.log(`${pendentes.length} guia(s) na fila; escrevendo ${lote.length} nesta rodada.\n`);
 

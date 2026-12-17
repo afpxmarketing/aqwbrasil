@@ -1,5 +1,237 @@
 [
  {
+  "id": "ravenous-aqw-como-pegar",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Ravenous AQW: como pegar o enhancement e quando usar",
+  "tipo": "pauta",
+  "palavraChave": "ravenous aqw",
+  "relacionadas": [
+   "como pegar ravenous aqw",
+   "ravenous forge aqw",
+   "ravenous vs dauntless aqw",
+   "ravenous quest aqw"
+  ],
+  "angulo": "Explique o que o Ravenous faz, a quest e os requisitos para desbloquear segundo a Wiki, e compare com Dauntless e Valiance só com o que o material confirma.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/forge-weapon-enhancements",
+   "http://aqwwiki.wikidot.com/ravenous"
+  ],
+  "consultas": [
+   "Ravenous",
+   "Forge Weapon Enhancements"
+  ],
+  "prioridade": 6
+ },
+ {
+  "id": "praxis-aqw-como-pegar",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Praxis AQW: como pegar o enhancement da Forge",
+  "tipo": "pauta",
+  "palavraChave": "praxis aqw",
+  "relacionadas": [
+   "praxis enhancement aqw",
+   "aqw praxis quest",
+   "forge praxis aqw"
+  ],
+  "angulo": "O que o Praxis faz, a quest de desbloqueio e para quais classes ele serve, só com o que a Wiki confirma.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/forge-weapon-enhancements",
+   "http://aqwwiki.wikidot.com/praxis"
+  ],
+  "consultas": [
+   "Praxis",
+   "Forge Weapon Enhancements"
+  ],
+  "prioridade": 5
+ },
+ {
+  "id": "forge-cape-enhancements-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Encantamentos de capa da Forge no AQW: Absolution, Vainglory, Penitence, Avarice e Lament",
+  "tipo": "pauta",
+  "palavraChave": "forge cape enhancement aqw",
+  "relacionadas": [
+   "penitence aqw",
+   "vainglory aqw",
+   "absolution enhancement aqw",
+   "aqw forge capes",
+   "lament aqw"
+  ],
+  "angulo": "Uma tabela com cada encantamento de capa, o efeito e a quest de desbloqueio, e qual escolher em cada situação, só com fatos da Wiki.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/forge-cape-enhancements"
+  ],
+  "consultas": [
+   "Forge Cape Enhancements",
+   "Penitence"
+  ],
+  "prioridade": 6
+ },
+ {
+  "id": "awe-enhancements-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Awe Enhancements no AQW: o que são e como conseguir",
+  "tipo": "pauta",
+  "palavraChave": "awe enhancements aqw",
+  "relacionadas": [
+   "aqw awe enhancements",
+   "awe blast aqw",
+   "armor of awe aqw",
+   "blade of awe aqw"
+  ],
+  "angulo": "Explique o que são os Awe Enhancements, como conseguir (Blade of Awe e Armor of Awe) e se ainda valem a pena hoje frente aos da Forge.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/awe-enhancements"
+  ],
+  "consultas": [
+   "Awe Enhancements",
+   "Blade of Awe"
+  ],
+  "prioridade": 4
+ },
+ {
+  "id": "time-emperor-aqw-classe",
+  "jogo": "aqw",
+  "categoria": "classes",
+  "tema": "Time Emperor AQW: a classe de calendário 2027",
+  "tipo": "pauta",
+  "palavraChave": "time emperor aqw",
+  "relacionadas": [
+   "chrysos time emperor aqw",
+   "time emperor class aqw",
+   "classe de calendario 2027 aqw"
+  ],
+  "angulo": "Classe nova muito comentada pelos criadores brasileiros: como conseguir, preço/pacote, skills e para que serve, só com o que a Wiki e as Design Notes confirmam.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/chrysos-time-emperor-class"
+  ],
+  "consultas": [
+   "Time Emperor",
+   "Chrysos Time Emperor"
+  ],
+  "prioridade": 7
+ },
+ {
+  "id": "frostval-aqw-guia-evento",
+  "jogo": "aqw",
+  "categoria": "eventos",
+  "tema": "Frostval no AQW: guia do evento, mapas e o que vale farmar",
+  "tipo": "pauta",
+  "palavraChave": "frostval aqw",
+  "relacionadas": [
+   "frostval 2026 aqw",
+   "frostval gifting aqw",
+   "nanurluk aqw",
+   "celestimas aqw",
+   "frostval rares aqw"
+  ],
+  "angulo": "Guia atemporal do Frostval: o que é, como chegar nos mapas (/join frostval), as quests e lojas principais, o Gifting e o que é raro, com destaque para o que voltou em 2026 segundo as fontes.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/frostval"
+  ],
+  "consultas": [
+   "Frostval",
+   "Nanurluk"
+  ],
+  "evento": "frostval",
+  "prioridade": 6
+ },
+ {
+  "id": "ano-novo-aqw-evento",
+  "jogo": "aqw",
+  "categoria": "eventos",
+  "tema": "Evento de Ano Novo no AQW: o que tem e como aproveitar",
+  "tipo": "pauta",
+  "palavraChave": "aqw ano novo",
+  "relacionadas": [
+   "aqw new year",
+   "new year aqw 2027",
+   "aqw new year event"
+  ],
+  "angulo": "O que o evento de virada de ano costuma trazer (mapas, itens, aniversário do Nulgath quando houver), só com o que a Wiki confirma.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/new-year-s"
+  ],
+  "consultas": [
+   "New Year",
+   "New Years"
+  ],
+  "evento": "ano-novo",
+  "prioridade": 5
+ },
+ {
+  "id": "heros-heart-day-aqw",
+  "jogo": "aqw",
+  "categoria": "eventos",
+  "tema": "Hero's Heart Day no AQW: guia do evento de fevereiro",
+  "tipo": "pauta",
+  "palavraChave": "heros heart day aqw",
+  "relacionadas": [
+   "hero's heart day aqw",
+   "heart day aqw 2027",
+   "aqw valentine"
+  ],
+  "angulo": "Guia do evento de Dia dos Namorados do AQW: mapas, quests, itens e o que é sazonal, com base na Wiki e nas Design Notes.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/hero-s-heart-day"
+  ],
+  "consultas": [
+   "Hero's Heart Day",
+   "Heart Day"
+  ],
+  "evento": "heros-heart-day",
+  "prioridade": 5
+ },
+ {
+  "id": "calendario-eventos-aqw",
+  "jogo": "aqw",
+  "categoria": "eventos",
+  "tema": "Calendário de eventos do AQW: o que acontece em cada mês",
+  "tipo": "pauta",
+  "palavraChave": "calendario de eventos aqw",
+  "relacionadas": [
+   "aqw calendar",
+   "eventos aqw 2027",
+   "eventos sazonais aqw",
+   "aqw seasonal events"
+  ],
+  "angulo": "Tabela mês a mês com os eventos sazonais fixos do AQW (Frostval, Hero's Heart Day, Grenwog, Friday the 13th, Mogloween, Black Friday e outros), o que cada um costuma trazer e o link para o guia do portal.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/seasonal-events",
+   "http://aqwwiki.wikidot.com/calendar-classes"
+  ],
+  "consultas": [
+   "Seasonal",
+   "Calendar Classes"
+  ],
+  "prioridade": 7
+ },
+ {
+  "id": "treasure-potion-aqw",
+  "jogo": "aqw",
+  "categoria": "dicas",
+  "tema": "Treasure Potion no AQW: o que faz e como conseguir",
+  "tipo": "pauta",
+  "palavraChave": "treasure potion aqw",
+  "relacionadas": [
+   "aqw treasure potion",
+   "treasure chest aqw",
+   "wheel of doom treasure potion"
+  ],
+  "angulo": "O que a Treasure Potion faz, como conseguir de graça (presentes e eventos) e como usar na Wheel of Doom, só com fatos da Wiki.",
+  "urls": [
+   "http://aqwwiki.wikidot.com/treasure-potion"
+  ],
+  "consultas": [
+   "Treasure Potion"
+  ],
+  "prioridade": 4
+ },
+ {
   "id": "aqw-no-celular",
   "jogo": "aqw",
   "categoria": "iniciantes",

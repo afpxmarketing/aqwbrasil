@@ -1,0 +1,11 @@
+[
+  { "id": "frostval", "nome": "Frostval", "inicio": "2026-11-27", "fim": "2027-01-08", "termos": ["frostval", "nanurluk", "celestimas", "quibble"], "obs": "Datas aproximadas; o robô de notícias confirma pelas Design Notes." },
+  { "id": "ano-novo", "nome": "Virada de ano (New Year)", "inicio": "2026-12-26", "fim": "2027-01-10", "termos": ["new year", "ano novo", "nulgath birthday"] },
+  { "id": "akiba-new-year", "nome": "Akiba New Year (Ano-Novo Lunar)", "inicio": "2027-02-05", "fim": "2027-02-19", "termos": ["akiba", "lunar new year"] },
+  { "id": "heros-heart-day", "nome": "Hero's Heart Day", "inicio": "2027-02-05", "fim": "2027-02-26", "termos": ["heart day", "heros heart", "valentine", "dia dos namorados"] },
+  { "id": "grenwog", "nome": "Grenwog (Páscoa)", "inicio": "2027-03-19", "fim": "2027-04-09", "termos": ["grenwog", "easter", "pascoa"] },
+  { "id": "pirata", "nome": "Talk Like a Pirate Day", "inicio": "2027-09-10", "fim": "2027-09-30", "termos": ["pirate day", "talk like a pirate"] },
+  { "id": "sexta-13", "nome": "Friday the 13th", "inicio": "2027-08-13", "fim": "2027-08-20", "termos": ["friday the 13th", "sexta feira 13"] },
+  { "id": "mogloween", "nome": "Mogloween", "inicio": "2027-10-01", "fim": "2027-11-05", "termos": ["mogloween", "halloween"] },
+  { "id": "black-friday", "nome": "Black Friday e Cyber Monday", "inicio": "2027-11-19", "fim": "2027-12-03", "termos": ["black friday", "cyber monday"] }
+]
