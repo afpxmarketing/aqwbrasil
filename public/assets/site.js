@@ -29,6 +29,31 @@
     if (q.get('utm_source') === 'push') window.aqwbrEvento('push_clique', location.pathname);
   } catch (e) {}
 
+  // ---------- Aviso do topo (definido no painel admin) ----------
+  if (!/^\/admin\b/.test(location.pathname)) {
+    fetch('/api/aviso.php').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var a = d && d.aviso;
+      if (!a) return;
+      try { if (localStorage.getItem('aqwbr_aviso_fechado') === a.id) return; } catch (e) {}
+      var cores = { info: ['#39D8FF', 'rgba(57,216,255,.14)'], evento: ['#E4B94E', 'rgba(228,185,78,.16)'], alerta: ['#FF7135', 'rgba(255,113,53,.16)'] }[a.tipo] || ['#39D8FF', 'rgba(57,216,255,.14)'];
+      var barra = document.createElement('div');
+      barra.setAttribute('role', 'region'); barra.setAttribute('aria-label', 'Aviso');
+      barra.style.cssText = 'position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 44px;font:600 14px/1.4 system-ui,sans-serif;color:#f4ecdc;text-align:center;background:linear-gradient(90deg,#120f18,' + cores[1] + ',#120f18);border-bottom:1px solid ' + cores[0] + ';';
+      var t = document.createElement('span'); t.textContent = a.texto; barra.appendChild(t);
+      if (a.link) {
+        var l = document.createElement('a'); l.href = a.link; l.textContent = a.botao || 'Ver mais';
+        l.style.cssText = 'color:#120f18;background:' + cores[0] + ';padding:3px 12px;border-radius:999px;text-decoration:none;font-weight:700';
+        if (/^https?:/.test(a.link)) { l.target = '_blank'; l.rel = 'noopener'; }
+        barra.appendChild(l);
+      }
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Fechar aviso');
+      x.style.cssText = 'position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#f4ecdc;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px';
+      x.addEventListener('click', function () { barra.remove(); try { localStorage.setItem('aqwbr_aviso_fechado', a.id); } catch (e) {} });
+      barra.appendChild(x);
+      document.body.insertBefore(barra, document.body.firstChild);
+    }).catch(function () {});
+  }
+
   // ---------- Botão da conta ----------
   var conta = document.querySelector('[data-conta-botao]');
   if (conta && /(^|;\s*)aqwbr_logado=1/.test(document.cookie)) {

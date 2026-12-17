@@ -8,7 +8,8 @@ use Minishlink\WebPush\WebPush;
 use Minishlink\WebPush\Subscription;
 
 // Envia para todos os inscritos que aceitam o tipo ($tipo = noticias|guias|videos|todos).
-function enviarPush(string $tipo, string $titulo, string $corpo, string $url, ?string $imagem = null): array {
+// $usuarioId: manda só para os navegadores dessa conta (teste do painel).
+function enviarPush(string $tipo, string $titulo, string $corpo, string $url, ?string $imagem = null, ?int $usuarioId = null): array {
   if (!class_exists(WebPush::class)) return ['enviados' => 0, 'falhas' => 0, 'erro' => 'biblioteca web-push não instalada'];
   $c = cfg();
   $webPush = new WebPush(['VAPID' => [
@@ -20,9 +21,11 @@ function enviarPush(string $tipo, string $titulo, string $corpo, string $url, ?s
     'titulo' => mb_substr($titulo, 0, 120), 'corpo' => mb_substr($corpo, 0, 180), 'url' => $url,
     'icone' => '/icone-192.png', 'imagem' => $imagem,
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-  $sql = 'SELECT id, endpoint, p256dh, auth FROM push WHERE falhas < 5' . ($tipo !== 'todos' ? ' AND FIND_IN_SET(?, prefs)' : '');
+  $sql = 'SELECT id, endpoint, p256dh, auth FROM push WHERE falhas < 5' . ($tipo !== 'todos' ? ' AND FIND_IN_SET(?, prefs)' : '') . ($usuarioId ? ' AND usuario_id = ?' : '');
+  $par = $tipo !== 'todos' ? [$tipo] : [];
+  if ($usuarioId) $par[] = $usuarioId;
   $q = db()->prepare($sql);
-  $q->execute($tipo !== 'todos' ? [$tipo] : []);
+  $q->execute($par);
   $ids = [];
   foreach ($q->fetchAll() as $s) {
     $ids[$s['endpoint']] = (int)$s['id'];
