@@ -12,6 +12,8 @@ faq: [{"p":"Como abrir a character page de um personagem no AQW?","r":"Acesse ht
 fontes: [{"nome":"Artix: lDoNAtoR","url":"https://account.aq.com/CharPage?id=ldonator"}]
 ---
 
+> **Atalho:** quer ver a charpage de qualquer personagem e já saber quanto a conta vale? Use o [avaliador de charpage do AQWBRASIL](/avaliar-conta/): digite o nome e receba o print do personagem, os itens raros, as badges e uma nota de 0 a 10.
+
 A **character page** (a "charpage" ou "char page", como muita gente procura) é a página oficial da Artix que mostra o seu personagem de AdventureQuest Worlds num link de navegador, sem precisar abrir o jogo. Ela serve para quem quer conferir o próprio visual e progresso, olhar o personagem de um amigo ou rival, ou simplesmente ter um link para compartilhar. Neste guia você vai ver como abrir a sua **AQW character page** ou a de qualquer outro jogador, e o que cada campo significa.
 
 ## O que é a AQW character page?
