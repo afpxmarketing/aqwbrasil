@@ -771,3 +771,10 @@ img{max-width:100%}
 .capa-avaliar input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .capa-avaliar .btn{white-space:nowrap}
 @media (max-width:640px){.capa-avaliar{grid-template-columns:1fr auto;padding:12px}.capa-avaliar-texto{grid-column:1/-1}}
+
+/* ===== Convite para o sino e o cadastro ===== */
+.convite{position:relative;margin:28px 0;padding:18px 48px 18px 20px;border-left:4px solid var(--gold);border-radius:12px;display:grid;gap:14px}
+.convite-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.convite-linha p{margin:0;flex:1 1 260px;color:var(--parchment)}
+.convite-fechar{position:absolute;top:8px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:var(--silver);font-size:20px;line-height:1;cursor:pointer}
+.convite-fechar:hover{color:var(--gold)}

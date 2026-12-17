@@ -1,0 +1,65 @@
+---
+// Convite discreto para o sino (notificações) e para o cadastro, no momento de maior interesse:
+// no fim de um guia ou logo depois de uma avaliação de conta.
+// Some sozinho para quem já ativou o sino, já tem conta, não tem suporte a notificação ou fechou o convite.
+const { tipo = 'guia' } = Astro.props;
+const textos = {
+  guia: {
+    push: 'Curtiu o guia? Ative o aviso e saiba na hora quando sair guia novo, evento ou item raro.',
+    conta: 'Crie sua conta grátis para entrar no ranking, usar o chat da comunidade e guardar seus nicks.',
+  },
+  avaliacao: {
+    push: 'Quer saber quando voltar um raro ou começar um evento? Ative o aviso no navegador.',
+    conta: 'Crie sua conta grátis para guardar seus nicks, entrar no chat e acompanhar o ranking.',
+  },
+};
+const t = textos[tipo] || textos.guia;
+---
+<aside class="vidro convite" data-convite={tipo} hidden aria-label="Fique por dentro do AQWBRASIL">
+  <button type="button" class="convite-fechar" data-convite-fechar aria-label="Fechar convite">×</button>
+  <div class="convite-linha" data-convite-push hidden>
+    <p>{t.push}</p>
+    <button type="button" class="btn primary" data-convite-push-btn>Ativar aviso</button>
+  </div>
+  <div class="convite-linha" data-convite-conta hidden>
+    <p>{t.conta}</p>
+    <a class="btn" href="/entrar/#criar" data-convite-conta-btn>Criar conta</a>
+  </div>
+</aside>
+<script is:inline>
+  (function () {
+    var caixas = document.querySelectorAll('[data-convite]');
+    if (!caixas.length) return;
+    var fechado = false;
+    try { fechado = localStorage.getItem('aqwbr:convite-fechado') === '1'; } catch (e) {}
+    if (fechado) return;
+    var ga = function (nome, tipo) { try { if (window.gtag) window.gtag('event', nome, { detalhe: tipo }); } catch (e) {} };
+    var logado = /(^|;\s*)aqwbr_logado=1/.test(document.cookie);
+    function montar() {
+      var sino = document.querySelector('[data-push-botao]');
+      // O sino só aparece no topo quando o navegador aceita notificações; "ativo" = já inscrito.
+      var podePush = sino && !sino.hidden && !sino.classList.contains('ativo') && window.Notification && Notification.permission !== 'denied';
+      caixas.forEach(function (c) {
+        var tipo = c.getAttribute('data-convite');
+        var p = c.querySelector('[data-convite-push]');
+        var k = c.querySelector('[data-convite-conta]');
+        p.hidden = !podePush;
+        k.hidden = logado;
+        c.hidden = p.hidden && k.hidden;
+        if (!c.hidden) ga('convite_visto', tipo);
+        c.querySelector('[data-convite-push-btn]').addEventListener('click', function (e) {
+          e.stopPropagation(); // senão o clique fecha o painel que acabou de abrir
+          ga('convite_clique', tipo + '-push');
+          sino.click();
+        });
+        c.querySelector('[data-convite-conta-btn]').addEventListener('click', function () { ga('convite_clique', tipo + '-conta'); });
+        c.querySelector('[data-convite-fechar]').addEventListener('click', function () {
+          try { localStorage.setItem('aqwbr:convite-fechado', '1'); } catch (e) {}
+          caixas.forEach(function (x) { x.hidden = true; });
+        });
+      });
+    }
+    // Espera o site.js decidir se o sino aparece (ele checa a inscrição de forma assíncrona).
+    if (document.readyState === 'complete') setTimeout(montar, 800); else window.addEventListener('load', function () { setTimeout(montar, 800); });
+  })();
+</script>
