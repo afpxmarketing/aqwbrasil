@@ -1,4 +1,5 @@
 ---
+import Convite from '../components/Convite.astro';
 import Base from '../layouts/Base.astro';
 import TopoCena from '../components/TopoCena.astro';
 
@@ -82,6 +83,8 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "WebApplication", "n
         </section>
       </div>
     </section>
+
+    <Convite tipo="avaliacao" />
 
     <section class="secao" id="ranking" aria-labelledby="t-av-ranking">
       <div class="secao-topo"><h2 id="t-av-ranking">Contas mais lendárias do AQWBRASIL</h2><span class="muted" data-av-total></span></div>

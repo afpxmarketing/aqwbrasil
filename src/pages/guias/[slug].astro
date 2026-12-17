@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GuiaCard from '../../components/GuiaCard.astro';
 import TopoCena from '../../components/TopoCena.astro';
+import Convite from '../../components/Convite.astro';
 import { render } from 'astro:content';
 import '../../styles/resposta-rapida.css';
 import { SITE, JOGOS, AUTOR, CATEGORIAS_GUIA } from '../../../site.config.mjs';
@@ -71,6 +72,7 @@ const jsonLd = [
             {d.faq.map((f) => <details><summary>{f.p}</summary><p>{f.r}</p></details>)}
           </section>
         )}
+        <Convite tipo="guia" />
         {d.fontes.length > 0 && (
           <aside class="vidro fonte">
             <p><strong>Fontes:</strong> {d.fontes.map((f, i) => <>{i > 0 && ', '}<a href={f.url} rel="noopener" target="_blank">{f.nome}</a>{f.licenca && ` (${f.licenca})`}</>)}.</p>
