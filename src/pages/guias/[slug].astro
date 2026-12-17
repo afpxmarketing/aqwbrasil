@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import GuiaCard from '../../components/GuiaCard.astro';
 import TopoCena from '../../components/TopoCena.astro';
 import { render } from 'astro:content';
+import '../../styles/resposta-rapida.css';
 import { SITE, JOGOS, AUTOR, CATEGORIAS_GUIA } from '../../../site.config.mjs';
 import { todosGuias, dataLonga, minutosLeitura } from '../../lib/util.js';
 
@@ -22,7 +23,7 @@ const relacionados = lista.filter((x) => x.id !== g.id && x.data.categoria === d
 const ccbysa = d.fontes.some((f) => /by-sa/i.test(f.licenca || ''));
 const jsonLd = [
   {
-    '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.descricao,
+    '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.descricao, ...(d.resposta && { abstract: d.resposta }),
     datePublished: d.publicado.toISOString(), dateModified: d.atualizado.toISOString(), inLanguage: 'pt-BR',
     mainEntityOfPage: url, image: ogImagem, articleSection: `Guias: ${cat.nome}`, keywords: d.tags.join(', '),
     about: { '@type': 'VideoGame', name: j.nomeLongo },
@@ -57,6 +58,12 @@ const jsonLd = [
         <span hidden data-pagefind-meta="title">{d.titulo}</span>
         <span hidden data-pagefind-meta="tipo">Guia</span>
         {d.capa && <span hidden data-pagefind-meta="image">{d.capa}</span>}
+        {d.resposta && (
+          <aside class="vidro resposta-rapida" aria-label="Resposta rápida">
+            <p class="resposta-rapida-rotulo">Resposta rápida</p>
+            <p>{d.resposta}</p>
+          </aside>
+        )}
         <div class="corpo"><Content /></div>
         {d.faq.length > 0 && (
           <section class="vidro painel faq" aria-labelledby="t-faq">

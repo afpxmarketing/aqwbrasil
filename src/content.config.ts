@@ -31,6 +31,7 @@ const guias = defineCollection({
     publicado: z.coerce.date(),
     atualizado: z.coerce.date(),
     nivel: z.enum(['Iniciante', 'Intermediário', 'Avançado']).optional(),
+    resposta: z.string().optional(),   // resposta direta de 2 a 3 frases que abre o guia
     arte: z.string().optional(),
     capa: z.string().optional(),
     capaFonte: z.string().url().optional(),

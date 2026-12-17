@@ -37,16 +37,23 @@ jobs:
           GUIAS_POR_RODADA: ${{ vars.GUIAS_POR_RODADA || '8' }}
         run: node robo/guias.mjs
 
+      - name: Resposta rápida nos guias antigos (10 por rodada)
+        id: respostas
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: node robo/resposta-rapida.mjs
+
       - name: Salvar guias no repositório
         run: |
           git config user.name "robo-aqwbrasil"
           git config user.email "robo@users.noreply.github.com"
           git add src/content/guias public/assets/guias public/assets/conteudo robo/estado-guias.json robo/novas-guias.json
-          git diff --cached --quiet || (git commit -m "Guias: ${{ steps.guias.outputs.guias }} novo(s)" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "Guias: ${{ steps.guias.outputs.guias }} novo(s), ${{ steps.respostas.outputs.respostas }} resposta(s) rápida(s)" && git pull --rebase && git push)
 
       - name: Gerar o site
         id: build
-        if: steps.guias.outputs.guias != '0' && steps.guias.outputs.guias != ''
+        if: (steps.guias.outputs.guias != '0' && steps.guias.outputs.guias != '') || (steps.respostas.outputs.respostas != '0' && steps.respostas.outputs.respostas != '')
         run: npm run build
 
       - name: Entregar no ramo "site" (a Hostinger publica dele)
