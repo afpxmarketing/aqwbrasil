@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import TopoCena from '../components/TopoCena.astro';
+
+// SEO: a página também responde a quem procura "charpage", "char page" e "character page" do AQW.
+const faq = [{"p": "O que é a charpage do AQW?", "r": "É a character page oficial da Artix (account.aq.com/CharPage?id=NOME): a página pública que mostra o personagem, o nível, a classe, o equipamento, a guild, as badges e o inventário visível. O avaliador lê essa página para dar a nota."}, {"p": "Como ver a charpage de qualquer personagem?", "r": "Digite o nome do personagem no campo acima. O AQWBRASIL abre a charpage oficial, tira um print do personagem e mostra os itens e badges que mais pesam. Também dá para abrir direto em account.aq.com/CharPage?id=NOME."}, {"p": "Dá para ver a charpage de outro jogador?", "r": "Sim. A character page é pública para qualquer personagem que não esteja escondido nas configurações da conta. Basta saber o nome exato do personagem."}, {"p": "Por que a charpage não mostra meu inventário?", "r": "A Artix só mostra os itens que estão no inventário e que não foram escondidos. O banco não aparece. Se o inventário estiver oculto, a nota usa só as badges."}, {"p": "A nota do avaliador é o preço da conta?", "r": "Não. A nota mede raridade e prestígio dentro do jogo. Vender ou trocar conta vai contra os termos de uso da Artix Entertainment."}];
+const jsonLd = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Avaliador de conta e charpage de AQW", "url": "https://aqwbrasil.com.br/avaliar-conta/", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "description": "Veja a charpage de qualquer personagem de AdventureQuest Worlds e receba uma nota de 0 a 10 para a conta, os itens raros e as badges."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é a charpage do AQW?", "acceptedAnswer": {"@type": "Answer", "text": "É a character page oficial da Artix (account.aq.com/CharPage?id=NOME): a página pública que mostra o personagem, o nível, a classe, o equipamento, a guild, as badges e o inventário visível. O avaliador lê essa página para dar a nota."}}, {"@type": "Question", "name": "Como ver a charpage de qualquer personagem?", "acceptedAnswer": {"@type": "Answer", "text": "Digite o nome do personagem no campo acima. O AQWBRASIL abre a charpage oficial, tira um print do personagem e mostra os itens e badges que mais pesam. Também dá para abrir direto em account.aq.com/CharPage?id=NOME."}}, {"@type": "Question", "name": "Dá para ver a charpage de outro jogador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A character page é pública para qualquer personagem que não esteja escondido nas configurações da conta. Basta saber o nome exato do personagem."}}, {"@type": "Question", "name": "Por que a charpage não mostra meu inventário?", "acceptedAnswer": {"@type": "Answer", "text": "A Artix só mostra os itens que estão no inventário e que não foram escondidos. O banco não aparece. Se o inventário estiver oculto, a nota usa só as badges."}}, {"@type": "Question", "name": "A nota do avaliador é o preço da conta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A nota mede raridade e prestígio dentro do jogo. Vender ou trocar conta vai contra os termos de uso da Artix Entertainment."}}]}];
 ---
-<Base titulo="Avaliação de conta de AQW: quanto vale a sua conta?" descricao="Digite o nome do seu personagem de AdventureQuest Worlds e receba uma nota de 0 a 10 para a conta, os itens raros e as badges. Grátis, pela character page oficial." jogoAtivo="avaliar" imagem="https://aqwbrasil.com.br/og-avaliador.jpg" capa>
+<Base titulo="Charpage AQW: veja e avalie qualquer personagem" descricao="Veja a charpage (character page) de qualquer personagem de AQW e receba na hora uma nota de 0 a 10 para a conta, os itens raros e as badges. Grátis." jsonLd={jsonLd} jogoAtivo="avaliar" imagem="https://aqwbrasil.com.br/og-avaliador.jpg" capa>
   <TopoCena cenario="avaliar" cor="#E4B94E">
     <p class="capa-tags"><span class="pill pill-novo">Novo</span><span class="pill pill-jogo">AQWorlds</span></p>
-    <h1 data-av-h1>Avaliação de conta</h1>
-    <p data-av-sub>Digite o nome do seu personagem. O avaliador lê a character page oficial, confere cada item e badge e dá uma nota de 0 a 10 para a sua conta.</p>
+    <h1 data-av-h1>Charpage do AQW: avalie qualquer conta</h1>
+    <p data-av-sub>Digite o nome de qualquer personagem. O avaliador abre a charpage oficial (character page), confere cada item e badge e dá uma nota de 0 a 10 para a conta.</p>
     <form class="ranking-form" data-av-form action="/avaliar-conta/" method="get">
       <label class="sr-only" for="av-nick">Nome do personagem</label>
       <input id="av-nick" name="nick" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required />
@@ -90,6 +94,15 @@ import TopoCena from '../components/TopoCena.astro';
       <p class="muted ranking-nota">Só aparece aqui quem avaliou a conta e clicou em "Entrar no ranking". As contas do ranking são reavaliadas sozinhas a cada poucos dias.</p>
     </section>
 
+    <section class="secao av-metodo" aria-labelledby="t-av-charpage">
+      <div class="vidro av-bloco">
+        <h2 id="t-av-charpage">Charpage do AQW: o que é e como ver a de qualquer jogador</h2>
+        <p>A <strong>charpage</strong> (ou <em>char page</em>, <em>character page</em>) é a página oficial da Artix que mostra um personagem de AdventureQuest Worlds no navegador, sem abrir o jogo. O endereço é sempre <code>account.aq.com/CharPage?id=NOME</code>.</p>
+        <p>Aqui no AQWBRASIL você digita o nome do personagem e vê, numa tela só: o print do personagem tirado da charpage, o nível, a classe, os itens raros, sazonais e de AC que ele tem e as badges que mais pesam. No fim vem a nota de 0 a 10 e um link para desafiar os amigos.</p>
+        <p>Quer o passo a passo para abrir a charpage, entender cada campo e esconder o inventário? Veja o <a href="/guias/character-page-aqw/">guia completo da character page do AQW</a>.</p>
+      </div>
+    </section>
+
     <section class="secao av-metodo" aria-labelledby="t-av-metodo">
       <div class="vidro av-bloco">
         <h2 id="t-av-metodo">Como a nota é calculada</h2>
@@ -101,6 +114,10 @@ import TopoCena from '../components/TopoCena.astro';
         </ul>
         <p class="muted">A raridade de cada item vem das tags da <a href="http://aqwwiki.wikidot.com/" rel="noopener" target="_blank">AQW Wiki</a> (CC BY-SA 3.0), atualizadas toda semana. A nota mede raridade e prestígio dentro do jogo. Ela não é um preço: vender conta vai contra os termos de uso da Artix Entertainment.</p>
       </div>
+    </section>
+    <section class="secao faq" aria-labelledby="t-av-faq">
+      <h2 id="t-av-faq">Perguntas frequentes sobre a charpage e o avaliador</h2>
+      {faq.map((f) => <details><summary>{f.p}</summary><p>{f.r}</p></details>)}
     </section>
   </div>
 
