@@ -6,19 +6,19 @@
   "guild": "BR Ultimate Team",
   "weapon": "Classic Brilliant Star Sword",
   "armor": "Ultimate Lich King",
-  "helm": "Ultimate Lich King Helm",
+  "helm": "Underworld Armageddon Helmet",
   "cape": "14 Years Played",
-  "pet": "Quibble's Treasure Bank Pet",
+  "pet": "Sir Liest",
   "misc": "Eternal Chaos Ground Rune",
   "swf": "https://game.aq.com/game/gamefiles/etc/chardetail/characterB.swf?v=2",
-  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16777215&intColorBase=16777215&intColorAccessory=3381759&level=83&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=83 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=ULK.swf&strClassLink=ULK&strArmorName=Ultimate Lich King&strWeaponFile=items/swords/starswordbrilliantorig.swf&strWeaponLink=starswordbrilliantorig&strWeaponType=Sword&strWeaponName=Classic Brilliant Star Sword&strCapeFile=items/capes/far0AQW14BanCapeCCr1.swf&strCapeLink=far0AQW14BanCapeCC&strCapeName=14 Years Played&strHelmFile=items/helms/ULKHelm.swf&strHelmLink=ULKHelm&strHelmName=Ultimate Lich King Helm&strPetFile=items/pets/TreasureBankPet3.swf&strPetLink=TreasureBankPet3&strPetName=Quibble%27s Treasure Bank Pet&strMiscFile=items/grounds/EternalChaosGroundRune.swf&strMiscLink=EternalChaosGroundRune&strMiscName=Eternal Chaos Ground Rune&WeaponID=31278&CapeID=70304&HelmID=28836&ArmorID=28835&HairID=502&CustCapeID=79357&strCustCapeFile=items/capes/far0AQW15YPCape.swf&strCustCapeLink=far0AQW15YPCape&strCustCapeName=15th Anniversary Banner&CustArmorID=99424&strCustArmorFile=ArmageddonArmorSr1.swf&strCustArmorLink=ArmageddonArmorS&strCustArmorName=Undead Armageddon with Shield&CustHelmID=99426&strCustHelmFile=items/helms/Legion26ArmageddonH2r1.swf&strCustHelmLink=Legion26ArmageddonH2&strCustHelmName=Underworld Armageddon Helmet&CustWeaponID=99433&strCustWeaponFile=items/swords/Legion26ArmageddonS1.swf&strCustWeaponLink=Legion26ArmageddonS1&strCustWeaponType=Sword&strCustWeaponName=Underworld Armageddon Blade&bgindex=0",
+  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16777215&intColorBase=16777215&intColorAccessory=3381759&level=83&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=83 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=ULK.swf&strClassLink=ULK&strArmorName=Ultimate Lich King&strWeaponFile=items/swords/starswordbrilliantorig.swf&strWeaponLink=starswordbrilliantorig&strWeaponType=Sword&strWeaponName=Classic Brilliant Star Sword&strCapeFile=items/capes/far0AQW14BanCapeCCr1.swf&strCapeLink=far0AQW14BanCapeCC&strCapeName=14 Years Played&strHelmFile=items/helms/Legion26ArmageddonH2r1.swf&strHelmLink=Legion26ArmageddonH2&strHelmName=Underworld Armageddon Helmet&strPetFile=items/pets/LegionMoglin.swf&strPetLink=LegionMoglin&strPetName=Sir Liest&strMiscFile=items/grounds/EternalChaosGroundRune.swf&strMiscLink=EternalChaosGroundRune&strMiscName=Eternal Chaos Ground Rune&WeaponID=31278&CapeID=70304&HelmID=99426&ArmorID=28835&HairID=502&CustCapeID=79357&strCustCapeFile=items/capes/far0AQW15YPCape.swf&strCustCapeLink=far0AQW15YPCape&strCustCapeName=15th Anniversary Banner&CustArmorID=99424&strCustArmorFile=ArmageddonArmorSr1.swf&strCustArmorLink=ArmageddonArmorS&strCustArmorName=Undead Armageddon with Shield&CustHelmID=99426&strCustHelmFile=items/helms/Legion26ArmageddonH2r1.swf&strCustHelmLink=Legion26ArmageddonH2&strCustHelmName=Underworld Armageddon Helmet&CustWeaponID=99433&strCustWeaponFile=items/swords/Legion26ArmageddonS1.swf&strCustWeaponLink=Legion26ArmageddonS1&strCustWeaponType=Sword&strCustWeaponName=Underworld Armageddon Blade&bgindex=0",
   "links": {
     "Darkblood StormKing": "http://aqwwiki.wikidot.com/Darkblood StormKing",
     "Classic Brilliant Star Sword": "http://aqwwiki.wikidot.com/Classic Brilliant Star Sword",
     "Ultimate Lich King": "http://aqwwiki.wikidot.com/Ultimate Lich King",
-    "Ultimate Lich King Helm": "http://aqwwiki.wikidot.com/Ultimate Lich King Helm",
+    "Underworld Armageddon Helmet": "http://aqwwiki.wikidot.com/Underworld Armageddon Helmet",
     "14 Years Played": "http://aqwwiki.wikidot.com/14 Years Played",
-    "Quibble's Treasure Bank Pet": "http://aqwwiki.wikidot.com/Quibble",
+    "Sir Liest": "http://aqwwiki.wikidot.com/Sir Liest",
     "Eternal Chaos Ground Rune": "http://aqwwiki.wikidot.com/Eternal Chaos Ground Rune"
   },
   "badges": [
@@ -336,5 +336,5 @@
     }
   ],
   "url": "https://account.aq.com/CharPage?id=ldonator",
-  "atualizado": "2026-12-16T18:00:54.769Z"
+  "atualizado": "2026-12-17T18:00:31.553Z"
 }
