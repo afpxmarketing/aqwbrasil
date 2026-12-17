@@ -97,4 +97,5 @@ export const CATEGORIAS_GUIA = {
   farm: { nome: 'Farm e recursos', descricao: 'Onde farmar ouro, XP, reputação, itens e moedas.' },
   iniciantes: { nome: 'Para iniciantes', descricao: 'O básico para quem está começando em Lore.' },
   dicas: { nome: 'Dicas rápidas', descricao: 'Truques, configurações e soluções para problemas comuns.' },
+  eventos: { nome: 'Eventos sazonais', descricao: 'Frostval, Hero\'s Heart Day, Mogloween e os outros eventos do ano: o que tem e o que vale farmar.' },
 };

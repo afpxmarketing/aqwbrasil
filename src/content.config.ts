@@ -26,7 +26,7 @@ const guias = defineCollection({
   schema: z.object({
     titulo: z.string(),
     descricao: z.string(),
-    categoria: z.enum(['classes', 'missoes', 'conquistas', 'farm', 'iniciantes', 'dicas']),
+    categoria: z.enum(['classes', 'missoes', 'conquistas', 'farm', 'iniciantes', 'dicas', 'eventos']),
     jogo: z.enum(['aqw', 'aq3d', 'infinity']).default('aqw'),
     publicado: z.coerce.date(),
     atualizado: z.coerce.date(),
