@@ -3,8 +3,13 @@ Options -Indexes
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
 
-# Força HTTPS
 RewriteEngine On
+
+# Uma versão só do site: www.aqwbrasil.com.br vai para aqwbrasil.com.br (301, já em HTTPS)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Força HTTPS
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 

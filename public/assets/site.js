@@ -9,14 +9,23 @@
   window.aqwbrApi = api;
 
   // ---------- Contador de acessos (sem cookies) ----------
+  // Acesso interno (quem abriu o /admin/ neste navegador) não entra nas contas do portal nem do GA4.
+  var interno = false;
+  try { interno = localStorage.getItem('aqwbr_interno') === '1'; } catch (e) {}
+  // Mesmo evento no GA4 (via gtag), para o funil aparecer lá também.
+  window.aqwbrGa = function (tipo, dados) {
+    try { if (window.gtag) window.gtag('event', tipo, dados == null ? {} : { detalhe: String(dados).slice(0, 100) }); } catch (e) {}
+  };
   window.aqwbrEvento = function (tipo, dados) {
+    window.aqwbrGa(tipo, dados);
+    if (interno) return;
     try { navigator.sendBeacon('/api/hit.php', new Blob([JSON.stringify({ e: tipo, d: dados })], { type: 'application/json' })); } catch (e) {}
   };
   try {
     var q = new URLSearchParams(location.search);
     var utm = q.get('utm_source') ? [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join('/') : '';
     var corpo = JSON.stringify({ p: location.pathname, r: document.referrer, u: utm });
-    if (!/^\/(admin|api)\b/.test(location.pathname)) navigator.sendBeacon('/api/hit.php', new Blob([corpo], { type: 'application/json' }));
+    if (!interno && !/^\/(admin|api)\b/.test(location.pathname)) navigator.sendBeacon('/api/hit.php', new Blob([corpo], { type: 'application/json' }));
     if (q.get('utm_source') === 'push') window.aqwbrEvento('push_clique', location.pathname);
   } catch (e) {}
 
@@ -79,7 +88,7 @@
     }).then(function (r) {
       return r[0].pushManager.getSubscription().then(function (s) { return s || r[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(r[1].chave) }); });
     }).then(function (s) {
-      return api('/api/push.php?acao=inscrever', { subscription: s.toJSON(), prefs: prefs() });
+      return api('/api/push.php?acao=inscrever', { subscription: s.toJSON(), prefs: prefs() }).then(function (d) { window.aqwbrGa('push_ativado'); return d; });
     }).then(function () {
       status.textContent = 'Pronto! Você vai receber as novidades do AQWBRASIL.';
       return estado();

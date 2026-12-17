@@ -16,6 +16,7 @@ const j = JOGOS[d.jogo];
 const cat = CATEGORIAS_GUIA[d.categoria];
 const { Content, headings } = await render(g);
 const url = `${SITE.url}/guias/${g.id}/`;
+const ogImagem = `${SITE.url}/og/guias/${g.id}.jpg`;
 const sumario = headings.filter((h) => h.depth === 2);
 const relacionados = lista.filter((x) => x.id !== g.id && x.data.categoria === d.categoria).slice(0, 3);
 const ccbysa = d.fontes.some((f) => /by-sa/i.test(f.licenca || ''));
@@ -23,7 +24,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.descricao,
     datePublished: d.publicado.toISOString(), dateModified: d.atualizado.toISOString(), inLanguage: 'pt-BR',
-    mainEntityOfPage: url, articleSection: `Guias: ${cat.nome}`, keywords: d.tags.join(', '),
+    mainEntityOfPage: url, image: ogImagem, articleSection: `Guias: ${cat.nome}`, keywords: d.tags.join(', '),
     about: { '@type': 'VideoGame', name: j.nomeLongo },
     author: { '@type': 'Person', name: AUTOR.nome, url: `${SITE.url}/autor/${AUTOR.slug}/` },
     publisher: { '@type': 'Organization', name: SITE.nome, logo: { '@type': 'ImageObject', url: SITE.url + '/icone-512.png' } },
@@ -37,7 +38,7 @@ const jsonLd = [
   ...(d.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) }] : []),
 ];
 ---
-<Base titulo={d.titulo} descricao={d.descricao} jogoAtivo="guias" jsonLd={jsonLd} capa>
+<Base titulo={d.titulo} descricao={d.descricao} imagem={ogImagem} tipo="article" jogoAtivo="guias" jsonLd={jsonLd} capa>
   <TopoCena cenario={j.slug} cor={j.cor} classe="topo-materia" imagem={d.capa} imagemAlt={`Imagem de ${d.titulo.split(':')[0]} no jogo`} imagemTransparente={d.capaTransparente !== false} imagemCredito={d.capaFonte}>
     <p class="capa-tags"><a class="pill" href="/guias/">‹ Guias</a><a class="pill pill-jogo" href={`/guias/categoria/${d.categoria}/`}>{cat.nome}</a>{d.nivel && <span class="pill">{d.nivel}</span>}</p>
     <h1>{d.titulo}</h1>

@@ -17,6 +17,9 @@ if ($valido) {
 }
 $h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $destino = '/avaliar-conta/' . ($l ? '?nick=' . rawurlencode($l['nome']) . '&desafio=1' : '');
+// Repassa as UTMs (ex.: link de criador parceiro) para o contador do site medir a origem.
+$utm = array_filter(array_intersect_key($_GET, array_flip(['utm_source', 'utm_medium', 'utm_campaign'])), fn($v) => is_string($v) && preg_match('/^[A-Za-z0-9_\-]{1,40}$/', $v));
+$ir = $destino . ($utm ? (str_contains($destino, '?') ? '&' : '?') . http_build_query($utm) : '');
 
 if ($l) {
   $d = json_decode((string)$l['dados'], true) ?: [];
@@ -59,11 +62,11 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="twitter:description" content="<?= $h($desc) ?>">
 <meta name="twitter:image" content="<?= $h($img) ?>">
 <meta name="theme-color" content="#E4B94E">
-<meta http-equiv="refresh" content="0;url=<?= $h($destino) ?>">
+<meta http-equiv="refresh" content="0;url=<?= $h($ir) ?>">
 <style>body{background:#0c0a10;color:#fff7e6;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#E4B94E}</style>
 </head>
 <body>
-<p>Abrindo o avaliador… <a href="<?= $h($destino) ?>">clique aqui se não abrir</a>.</p>
-<script>location.replace(<?= json_encode($destino) ?>);</script>
+<p>Abrindo o avaliador… <a href="<?= $h($ir) ?>">clique aqui se não abrir</a>.</p>
+<script>location.replace(<?= json_encode($ir) ?>);</script>
 </body>
 </html>
