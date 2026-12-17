@@ -1,4 +1,5 @@
 ---
+import '../styles/desafio-semana.css';
 import Base from '../layouts/Base.astro';
 import Cartao from '../components/Cartao.astro';
 import Lateral from '../components/Lateral.astro';
@@ -94,6 +95,18 @@ const guias = (await todosGuias()).slice(0, 4);
           <a class="btn" href="/ranking/">Colocar meu personagem</a>
         </section>
       </div>
+      <section class="vidro desafio-semana" aria-labelledby="t-desafio" data-desafio>
+        <div class="desafio-texto">
+          <p class="rotulo">Desafio da semana <span data-desafio-prazo></span></p>
+          <h3 id="t-desafio">Qual é a conta mais lendária do AQW nesta semana?</h3>
+          <p class="muted" data-desafio-resumo>Avalie sua conta, entre no ranking e a mais lendária da semana aparece aqui na home.</p>
+          <div class="actions">
+            <a class="btn primary" href="/avaliar-conta/?utm_source=home&utm_medium=desafio&utm_campaign=desafio_semana" data-desafio-cta>Avaliar minha conta</a>
+            <a class="btn" href="/avaliar-conta/#ranking">Ver o ranking geral</a>
+          </div>
+        </div>
+        <ol class="desafio-lideres" data-desafio-lista><li class="muted">Carregando…</li></ol>
+      </section>
     </section>
 
     <div class="layout">
@@ -167,5 +180,35 @@ const guias = (await todosGuias()).slice(0, 4);
         li.append(n, b); ol.appendChild(li);
       });
     }).catch(function () { document.querySelector('[data-top]').innerHTML = '<li class="muted">O ranking não carregou agora.</li>'; });
+  </script>
+  <script is:inline>
+    (function () {
+      var caixa = document.querySelector('[data-desafio]'); if (!caixa) return;
+      var lista = caixa.querySelector('[data-desafio-lista]');
+      var cta = caixa.querySelector('[data-desafio-cta]');
+      cta.addEventListener('click', function () { if (window.aqwbrGa) window.aqwbrGa('desafio_semana_clique', 'home'); });
+      fetch('/api/avaliar.php?semana=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        var dias = Math.max(0, Math.ceil((new Date(d.fim) - new Date()) / 86400000));
+        caixa.querySelector('[data-desafio-prazo]').textContent = dias <= 1 ? '· termina hoje à meia-noite' : '· faltam ' + dias + ' dias';
+        var resumo = d.avaliadas === 1 ? '1 conta avaliada desde segunda.' : d.avaliadas + ' contas avaliadas desde segunda.';
+        if (d.anterior && d.anterior.nome) resumo += ' Campeã da semana passada: ' + d.anterior.nome + ' (nota ' + Number(d.anterior.nota).toFixed(1) + ').';
+        resumo += ' Para concorrer, avalie a conta e clique em "Entrar no ranking".';
+        caixa.querySelector('[data-desafio-resumo]').textContent = resumo;
+        lista.replaceChildren();
+        if (!d.lideres.length) {
+          var v = document.createElement('li'); v.className = 'muted desafio-vazio';
+          v.textContent = 'Ninguém entrou nesta semana ainda. A primeira conta avaliada já sai na liderança.';
+          lista.appendChild(v); return;
+        }
+        d.lideres.forEach(function (j) {
+          var li = document.createElement('li');
+          var a = document.createElement('a'); a.href = j.url + '?utm_source=home&utm_medium=desafio&utm_campaign=desafio_semana';
+          var n = document.createElement('span'); n.className = 'desafio-nome'; n.textContent = j.nome;
+          var t = document.createElement('span'); t.className = 'desafio-info'; t.textContent = (j.titulo ? j.titulo + ' · ' : '') + 'nível ' + j.nivel + (j.classe ? ' · ' + j.classe : '');
+          var b = document.createElement('strong'); b.textContent = Number(j.nota).toFixed(1);
+          a.append(n, t); li.append(a, b); lista.appendChild(li);
+        });
+      }).catch(function () { lista.innerHTML = '<li class="muted">O desafio não carregou agora.</li>'; });
+    })();
   </script>
 </Base>
