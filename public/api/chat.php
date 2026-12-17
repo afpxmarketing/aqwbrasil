@@ -48,6 +48,8 @@ $d = corpoJson();
 
 if ($acao === 'enviar') {
   $sala = in_array($d['sala'] ?? '', SALAS, true) ? $d['sala'] : 'geral';
+  // O painel admin pode fechar o chat para mensagens novas (equipe continua falando).
+  if (configDb('chat_fechado') === '1' && !in_array($eu['papel'], ['mod', 'admin'], true)) responder(['erro' => configDb('chat_fechado_msg') ?: 'O bate-papo está fechado para mensagens novas no momento. Volte daqui a pouco.'], 423);
   limitar('chat-rapido', 1, 3, (string)$eu['id']);
   limitar('chat-minuto', 15, 60, (string)$eu['id']);
   $texto = filtrarTexto((string)($d['texto'] ?? ''));

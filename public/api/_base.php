@@ -292,5 +292,9 @@ function filtrarTexto(string $t): string {
   }, $t);
   $palavroes = ['porra', 'caralho', 'buceta', 'piroca', 'cacete', 'puta', 'puto', 'putinha', 'arrombad[oa]', 'viad[oa]', 'bicha', 'fdp', 'filh[oa] da puta', 'vagabund[oa]', 'desgraçad[oa]', 'merda', 'cuzão', 'cuzao', 'otári[oa]', 'retardad[oa]', 'macac[oa]', 'piranha', 'vadia', 'corno', 'krl', 'pqp', 'vsf', 'tnc', 'fuck', 'shit', 'bitch', 'nigga', 'nigger'];
   foreach ($palavroes as $p) $t = preg_replace('/(?<![\p{L}])(' . $p . ')(?![\p{L}])/iu', '***', $t);
+  // Palavras extras bloqueadas pelo painel admin (Chat e denúncias → Regras do chat)
+  try {
+    foreach (array_filter(explode("\n", (string)configDb('chat_palavras'))) as $p) $t = preg_replace('/(?<![\p{L}])(' . preg_quote(trim($p), '/') . ')(?![\p{L}])/iu', '***', $t);
+  } catch (Throwable $e) {}
   return mb_substr($t, 0, 500);
 }
