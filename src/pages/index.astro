@@ -1,5 +1,6 @@
 ---
 import '../styles/desafio-semana.css';
+import '../styles/home-rankings.css';
 import Base from '../layouts/Base.astro';
 import Cartao from '../components/Cartao.astro';
 import Lateral from '../components/Lateral.astro';
@@ -88,12 +89,20 @@ const guias = (await todosGuias()).slice(0, 4);
           <img src="/assets/necromancer-guard.webp" alt="" loading="lazy" decoding="async" />
         </a>
         <Enquete />
-        <section class="vidro hoje-ranking" aria-labelledby="t-top">
-          <p class="rotulo">Ranking da comunidade</p>
-          <h3 id="t-top">Quem tem mais badges</h3>
-          <ol class="hoje-top" data-top><li class="muted">Carregando…</li></ol>
-          <a class="btn" href="/ranking/">Colocar meu personagem</a>
-        </section>
+        <div class="hoje-rankings">
+          <section class="vidro hoje-ranking" aria-labelledby="t-raras">
+            <p class="rotulo">Avaliador de conta</p>
+            <h3 id="t-raras">Top 5 contas mais raras</h3>
+            <ol class="hoje-top" data-top-raras><li class="muted">Carregando…</li></ol>
+            <a class="btn" href="/avaliar-conta/?utm_source=home&utm_medium=top5_raras">Avaliar minha conta</a>
+          </section>
+          <section class="vidro hoje-ranking" aria-labelledby="t-top">
+            <p class="rotulo">Ranking da comunidade</p>
+            <h3 id="t-top">Quem tem mais badges</h3>
+            <ol class="hoje-top" data-top><li class="muted">Carregando…</li></ol>
+            <a class="btn" href="/ranking/">Colocar meu personagem</a>
+          </section>
+        </div>
       </div>
       <section class="vidro desafio-semana" aria-labelledby="t-desafio" data-desafio>
         <div class="desafio-texto">
@@ -180,6 +189,20 @@ const guias = (await todosGuias()).slice(0, 4);
         li.append(n, b); ol.appendChild(li);
       });
     }).catch(function () { document.querySelector('[data-top]').innerHTML = '<li class="muted">O ranking não carregou agora.</li>'; });
+  </script>
+  <script is:inline>
+    // Top 5 do ranking de contas mais raras (Avaliador).
+    fetch('/api/avaliar.php?ranking=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var ol = document.querySelector('[data-top-raras]'); ol.replaceChildren();
+      if (!d.contas || !d.contas.length) { var v = document.createElement('li'); v.className = 'muted'; v.textContent = 'Ninguém entrou ainda. Avalie sua conta e seja o primeiro!'; ol.appendChild(v); return; }
+      d.contas.slice(0, 5).forEach(function (c) {
+        var li = document.createElement('li');
+        var a = document.createElement('a'); a.href = '/avaliar-conta/?nick=' + encodeURIComponent(c.nome); a.textContent = c.nome;
+        var n = document.createElement('span'); n.appendChild(a);
+        var b = document.createElement('strong'); b.textContent = 'nota ' + Number(c.nota).toFixed(1).replace('.', ',');
+        li.append(n, b); ol.appendChild(li);
+      });
+    }).catch(function () { document.querySelector('[data-top-raras]').innerHTML = '<li class="muted">O ranking não carregou agora.</li>'; });
   </script>
   <script is:inline>
     (function () {

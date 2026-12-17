@@ -5,6 +5,7 @@ import '@fontsource/eagle-lake/latin-400.css';
 import '../styles/tokens.css';
 import '../styles/imagery.css';
 import '../styles/portal.css';
+import '../styles/menu.css';
 import { SITE, JOGOS, PROVISORIO } from '../../site.config.mjs';
 
 const { titulo, descricao = SITE.slogan, imagem, tipo = 'website', jsonLd = [], jogoAtivo, capa = false, noindex = false } = Astro.props;
@@ -22,14 +23,21 @@ const site = {
   publisher: { '@type': 'Organization', name: SITE.nome, url: SITE.url + '/', logo: { '@type': 'ImageObject', url: SITE.url + '/icone-512.png' } },
 };
 const inicio = Astro.url.pathname === '/';
+// Menu principal: uma linha no computador (com submenus) e sanduíche no celular.
+const jogos = Object.values(JOGOS).map((j) => ({ href: `/jogo/${j.slug}/`, nome: j.nome, ativo: jogoAtivo === j.slug }));
+const comunidade = [
+  { href: '/ranking/', nome: 'Ranking de badges', ativo: jogoAtivo === 'ranking' },
+  { href: '/avaliar-conta/#ranking', nome: 'Contas mais raras' },
+  { href: '/comunidade/', nome: 'Chat da comunidade', ativo: jogoAtivo === 'comunidade' },
+];
 const nav = [
-  ...Object.values(JOGOS).map((j) => ({ href: `/jogo/${j.slug}/`, nome: j.nome, ativo: jogoAtivo === j.slug })),
+  { nome: 'Jogos', id: 'jogos', itens: jogos },
+  { href: '/avaliar-conta/', nome: 'Avaliar conta', ativo: jogoAtivo === 'avaliar' || Astro.url.pathname.startsWith('/avaliar-conta'), destaque: true },
   { href: '/guias/', nome: 'Guias', ativo: jogoAtivo === 'guias' },
   { href: '/videos/', nome: 'Vídeos', ativo: jogoAtivo === 'videos' },
   { href: '/aqwdle/', nome: 'AQWdle', ativo: jogoAtivo === 'aqwdle' },
-  { href: '/ranking/', nome: 'Ranking', ativo: jogoAtivo === 'ranking' },
-  { href: '/comunidade/', nome: 'Chat', ativo: jogoAtivo === 'comunidade' },
-];
+  { nome: 'Comunidade', id: 'comunidade', itens: comunidade },
+].map((i) => (i.itens ? { ...i, ativo: i.itens.some((s) => s.ativo) } : i));
 ---
 <!doctype html>
 <html lang={SITE.idioma}>
@@ -73,8 +81,24 @@ const nav = [
         <a class="brand-link" href="/" aria-label={`${SITE.nome}, página inicial`}>
           <img class="brand-mark" src="/assets/aqwbrasil-logo.webp" alt={SITE.nome} width="230" height="115" decoding="async" />
         </a>
-        <nav aria-label="Principal">
-          {nav.map((i) => <a href={i.href} aria-current={i.ativo ? 'page' : undefined}>{i.nome}</a>)}
+        <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="menu-barras" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <nav id="menu-principal" class="menu" aria-label="Principal" data-menu>
+          <ul class="menu-lista">
+            {nav.map((i) => i.itens ? (
+              <li class="menu-grupo" data-menu-grupo>
+                <button type="button" class:list={['menu-item', 'menu-abre', { ativo: i.ativo }]} aria-expanded="false" aria-controls={`sub-${i.id}`}>
+                  {i.nome}<svg class="menu-seta" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <ul class="menu-sub vidro" id={`sub-${i.id}`}>
+                  {i.itens.map((s) => <li><a href={s.href} aria-current={s.ativo ? 'page' : undefined}>{s.nome}</a></li>)}
+                </ul>
+              </li>
+            ) : (
+              <li><a class:list={['menu-item', { 'menu-destaque': i.destaque }]} href={i.href} aria-current={i.ativo ? 'page' : undefined}>{i.nome}</a></li>
+            ))}
+          </ul>
         </nav>
         <div class="topo-acoes">
           <Busca />
@@ -115,6 +139,43 @@ const nav = [
         var t = document.querySelector('.topo-vidro');
         function f() { t.classList.toggle('rolou', window.scrollY > 40); }
         f(); window.addEventListener('scroll', f, { passive: true });
+      })();
+      // Menu: submenus (clique ou passar o mouse) e sanduíche no celular.
+      (function () {
+        var botao = document.querySelector('[data-menu-botao]');
+        var menu = document.querySelector('[data-menu]');
+        var grupos = [].slice.call(document.querySelectorAll('[data-menu-grupo]'));
+        var celular = window.matchMedia('(max-width:960px)');
+        function fecharGrupos(exceto) {
+          grupos.forEach(function (g) { if (g !== exceto) { g.classList.remove('aberto'); g.querySelector('.menu-abre').setAttribute('aria-expanded', 'false'); } });
+        }
+        function abrirMenu(abrir) {
+          document.body.classList.toggle('menu-aberto', abrir);
+          botao.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+          botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+        }
+        botao.addEventListener('click', function () { abrirMenu(!document.body.classList.contains('menu-aberto')); });
+        grupos.forEach(function (g) {
+          var b = g.querySelector('.menu-abre');
+          b.addEventListener('click', function () {
+            var abrir = !g.classList.contains('aberto');
+            fecharGrupos(g);
+            g.classList.toggle('aberto', abrir);
+            b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+          });
+          g.addEventListener('mouseenter', function () { if (!celular.matches) { fecharGrupos(g); g.classList.add('aberto'); b.setAttribute('aria-expanded', 'true'); } });
+          g.addEventListener('mouseleave', function () { if (!celular.matches) { g.classList.remove('aberto'); b.setAttribute('aria-expanded', 'false'); } });
+          g.addEventListener('focusout', function (e) { if (!celular.matches && !g.contains(e.relatedTarget)) { g.classList.remove('aberto'); b.setAttribute('aria-expanded', 'false'); } });
+        });
+        document.addEventListener('click', function (e) { if (!celular.matches && !menu.contains(e.target)) fecharGrupos(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          var aberto = grupos.filter(function (g) { return g.classList.contains('aberto'); })[0];
+          if (aberto && !celular.matches) { fecharGrupos(); aberto.querySelector('.menu-abre').focus(); }
+          else if (document.body.classList.contains('menu-aberto')) { abrirMenu(false); botao.focus(); }
+        });
+        menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrirMenu(false); });
+        celular.addEventListener('change', function () { abrirMenu(false); fecharGrupos(); });
       })();
       // Badge sem imagem: mostra o nome no lugar do ícone quebrado.
       document.querySelectorAll('.badge-tile img').forEach(function (i) {
