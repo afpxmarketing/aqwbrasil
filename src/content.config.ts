@@ -26,6 +26,7 @@ const guias = defineCollection({
   schema: z.object({
     titulo: z.string(),
     descricao: z.string(),
+    resposta: z.string().optional(),   // resposta direta de 2 a 3 frases que abre o guia
     categoria: z.enum(['classes', 'missoes', 'conquistas', 'farm', 'iniciantes', 'dicas']),
     jogo: z.enum(['aqw', 'aq3d', 'infinity']).default('aqw'),
     publicado: z.coerce.date(),

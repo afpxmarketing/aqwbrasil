@@ -208,7 +208,12 @@ REGRAS DE CONTEÚDO (obrigatórias)
   responda {"pular": true, "motivo": "explicação curta"}.
 
 ESTRUTURA
+- resposta: 2 a 3 frases (no máximo 60 palavras) que respondem SOZINHAS à pergunta da palavra-chave ou do tema,
+  como a resposta que o Google ou o ChatGPT mostraria. Vai numa caixa "Resposta rápida" no topo, então o corpo não
+  precisa repeti-la palavra por palavra.
 - Primeiro parágrafo: o que é, para quem serve e o que o leitor vai conseguir com o guia.
+- TABELA: inclua pelo menos uma tabela em markdown sempre que o material tiver dados comparáveis (requisitos,
+  skills, recompensas, preços, locais, encantamentos, partes de uma saga). Cabeçalho curto, uma linha por item.
 - Seções com "## " e subtítulos descritivos. Use listas para requisitos, passos, itens e quantidades.
 - Classes: como conseguir (requisitos, quests/loja, itens), como joga (tabela de skills se houver dados),
   enhancement recomendado se o material disser.
@@ -232,12 +237,12 @@ ESTRUTURA
 SEO
 - titulo: até 70 caracteres, com o nome principal no começo. Ex.: "Void Highlord: como conseguir a classe no AQW".
 - descricao: 140 a 160 caracteres.
-- faq: 2 a 4 perguntas que um jogador faria no Google ou no ChatGPT, respostas curtas e completas.
+- faq: 3 a 5 perguntas que um jogador faria no Google ou no ChatGPT, respostas curtas e completas (cada resposta se sustenta sozinha).
 - tags: 3 a 6, minúsculas.
 - nivel: "Iniciante", "Intermediário" ou "Avançado".
 
 SAÍDA: apenas um JSON válido, sem texto fora dele:
-{"titulo":"...","descricao":"...","nivel":"...","tags":["..."],"faq":[{"p":"...","r":"..."}],"corpo":"markdown"}
+{"titulo":"...","descricao":"...","resposta":"...","nivel":"...","tags":["..."],"faq":[{"p":"...","r":"..."}],"corpo":"markdown"}
 `.trim();
 
 // Depois do texto pronto: imagens dos itens/mapas citados (links das páginas-fonte)
@@ -291,6 +296,7 @@ async function escrever(tema, paginas) {
         motivo: { type: 'string' },
         titulo: { type: 'string' },
         descricao: { type: 'string' },
+        resposta: { type: 'string', description: 'Resposta rápida: 2 a 3 frases, até 60 palavras' },
         nivel: { type: 'string', enum: ['Iniciante', 'Intermediário', 'Avançado'] },
         tags: { type: 'array', items: { type: 'string' } },
         faq: { type: 'array', items: { type: 'object', properties: { p: { type: 'string' }, r: { type: 'string' } }, required: ['p', 'r'] } },
@@ -304,7 +310,7 @@ async function escrever(tema, paginas) {
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({
       model: MODELO, max_tokens: 8000,
-      system: INSTRUCOES.replace(/SAÍDA:[\s\S]*$/, 'SAÍDA: chame a ferramenta entregar_guia com os campos titulo, descricao, nivel, tags, faq e corpo (markdown), ou com pular=true e o motivo.'),
+      system: INSTRUCOES.replace(/SAÍDA:[\s\S]*$/, 'SAÍDA: chame a ferramenta entregar_guia com os campos titulo, descricao, resposta, nivel, tags, faq e corpo (markdown), ou com pular=true e o motivo.'),
       tools: [ferramenta],
       messages: [{ role: 'user', content: pedido + '\n\nEntregue chamando a ferramenta entregar_guia.' }],
     }),
@@ -329,6 +335,7 @@ async function salvar(tema, g, paginas) {
   const fm = {
     titulo: g.titulo,
     descricao: g.descricao,
+    ...(g.resposta && { resposta: g.resposta.replace(/\s+/g, ' ').trim() }),
     categoria: tema.categoria,
     jogo: tema.jogo || 'aqw',
     publicado: agora,
@@ -336,7 +343,7 @@ async function salvar(tema, g, paginas) {
     ...(nivel && { nivel }),
     arte,
     tags: (g.tags || []).slice(0, 6),
-    faq: (g.faq || []).slice(0, 4),
+    faq: (g.faq || []).slice(0, 5),
     fontes: paginas.map((p) => (p.url.includes('wikidot.com')
       ? { nome: `AQW Wiki: ${p.titulo || p.url.split('/').pop()}`, url: p.url, licenca: 'CC BY-SA 3.0' }
       : { nome: `Artix: ${(p.titulo || p.url).slice(0, 80)}`, url: p.url })),
