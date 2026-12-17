@@ -731,6 +731,20 @@ img{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){.av-anel-valor,.av-barra i{transition:none}}
 
+/* compartilhamento */
+.av-compartilhar{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.av-compartilhar-titulo{margin:0 0 10px;font:400 18px/1.2 var(--display);color:var(--gold-light)}
+.av-redes{display:flex;flex-wrap:wrap;gap:8px}
+.av-rede{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);color:#fff7e6;font:600 14px/1 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.av-rede:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.av-rede:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.av-rede-whats{background:#1f9d55;border-color:#25d366;color:#fff}
+.av-rede-x{background:#000;border-color:#555;color:#fff}
+.av-rede-discord{background:#5865f2;border-color:#7983f5;color:#fff}
+@media (prefers-reduced-motion:reduce){.av-rede{transition:none}.av-rede:hover{transform:none}}
+@media (max-width:860px){.av-redes{display:grid;grid-template-columns:1fr 1fr}.av-compartilhar-titulo{text-align:center}}
+
 /* retrato do personagem */
 .av-retrato{margin:0;display:flex;flex-direction:column;gap:8px}
 .av-retrato img,.av-retrato-espera{width:100%;aspect-ratio:715/455;border-radius:var(--r-m);border:1px solid rgba(228,185,78,.35);background:#FEF0C1;object-fit:contain}

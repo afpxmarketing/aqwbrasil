@@ -9,7 +9,7 @@ if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|lighthouse|headles
 $d = corpoJson();
 
 if (!empty($d['e'])) {
-  $tipos = ['aqwdle_jogo', 'aqwdle_vitoria', 'busca', 'enquete_voto', 'push_clique', 'video_play', 'compartilhar'];
+  $tipos = ['aqwdle_jogo', 'aqwdle_vitoria', 'busca', 'enquete_voto', 'push_clique', 'video_play', 'compartilhar', 'avaliacao', 'desafio_visita'];
   if (in_array($d['e'], $tipos, true)) { limitar('evento', 120, 3600); evento($d['e'], isset($d['d']) ? (string)$d['d'] : null); }
   http_response_code(204); exit;
 }

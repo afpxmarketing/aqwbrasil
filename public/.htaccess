@@ -8,6 +8,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Compartilhamento do Avaliador de conta: /a/NICK (página com prévia) e /a/NICK.jpg (card)
+RewriteRule ^a/([^/]+)\.jpg$ api/card.php?nick=$1 [L,QSA,B]
+RewriteRule ^a/([^/]+)/?$ api/compartilhar.php?nick=$1 [L,QSA,B]
+
 # Cache: arquivos com hash e artes por 1 ano; HTML sempre revalidado
 <IfModule mod_headers.c>
   <FilesMatch "\.(webp|png|jpg|svg|css|js|woff2)$">

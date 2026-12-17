@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import TopoCena from '../components/TopoCena.astro';
 ---
-<Base titulo="Avaliação de conta de AQW: quanto vale a sua conta?" descricao="Digite o nome do seu personagem de AdventureQuest Worlds e receba uma nota de 0 a 10 para a conta, os itens raros e as badges. Grátis, pela character page oficial." jogoAtivo="avaliar" capa>
+<Base titulo="Avaliação de conta de AQW: quanto vale a sua conta?" descricao="Digite o nome do seu personagem de AdventureQuest Worlds e receba uma nota de 0 a 10 para a conta, os itens raros e as badges. Grátis, pela character page oficial." jogoAtivo="avaliar" imagem="https://aqwbrasil.com.br/og-avaliador.jpg" capa>
   <TopoCena cenario="avaliar" cor="#E4B94E">
     <p class="capa-tags"><span class="pill pill-novo">Novo</span><span class="pill pill-jogo">AQWorlds</span></p>
-    <h1>Avaliação de conta</h1>
-    <p>Digite o nome do seu personagem. O avaliador lê a character page oficial, confere cada item e badge e dá uma nota de 0 a 10 para a sua conta.</p>
+    <h1 data-av-h1>Avaliação de conta</h1>
+    <p data-av-sub>Digite o nome do seu personagem. O avaliador lê a character page oficial, confere cada item e badge e dá uma nota de 0 a 10 para a sua conta.</p>
     <form class="ranking-form" data-av-form action="/avaliar-conta/" method="get">
       <label class="sr-only" for="av-nick">Nome do personagem</label>
       <input id="av-nick" name="nick" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required />
@@ -49,8 +49,17 @@ import TopoCena from '../components/TopoCena.astro';
           <p class="av-alerta" data-av-privado hidden>O inventário deste personagem não aparece na character page (pode estar oculto). A nota overall usa só as badges e conquistas.</p>
           <div class="actions av-acoes">
             <button class="btn primary" type="button" data-av-ranking>Entrar no ranking</button>
-            <button class="btn" type="button" data-av-baixar>Baixar card</button>
-            <button class="btn" type="button" data-av-compartilhar>Compartilhar</button>
+          </div>
+          <div class="av-compartilhar">
+            <p class="av-compartilhar-titulo">Desafie a galera a bater a sua nota</p>
+            <div class="av-redes">
+              <a class="av-rede av-rede-whats" data-av-rede="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="av-rede av-rede-x" data-av-rede="x" href="#" target="_blank" rel="noopener">X / Twitter</a>
+              <button class="av-rede av-rede-discord" type="button" data-av-rede="discord">Discord</button>
+              <button class="av-rede" type="button" data-av-rede="link">Copiar link</button>
+              <button class="av-rede" type="button" data-av-baixar>Baixar card</button>
+              <button class="av-rede" type="button" data-av-compartilhar hidden>Mais opções</button>
+            </div>
           </div>
           <p class="muted av-ranking-aviso" data-av-ranking-aviso role="status"></p>
         </div>
@@ -135,6 +144,8 @@ import TopoCena from '../components/TopoCena.astro';
         bRank.textContent = d.noRanking ? 'Está no ranking' + (d.posicaoRanking ? ' (' + d.posicaoRanking + 'º)' : '') : 'Entrar no ranking';
 
         mostrarRetrato(d);
+        prepararCompartilhar(d);
+        compararDesafio(d);
 
         var ci = d.itens.contagem, ul = $('[data-av-cont-itens]');
         ul.replaceChildren();
@@ -294,18 +305,64 @@ import TopoCena from '../components/TopoCena.astro';
           if (window.aqwbrEvento) aqwbrEvento('compartilhar', 'avaliacao-card');
         });
       });
+      // ---------- Compartilhar (link com prévia: /a/NICK mostra o card com o print) ----------
+      var linkDe = function (d) { return location.origin + '/a/' + encodeURIComponent(d.nome); };
+      function textoDe(d) {
+        var n = fmt(d.notas.overall), raros = d.itens.contagem.raros, bdg = d.badges.total, x = d.notas.overall;
+        var stats = raros + (raros === 1 ? ' item raro' : ' itens raros') + ' e ' + bdg + ' badges';
+        if (x >= 9) return 'Minha conta de AQW é MÍTICA: ' + n + '/10 no Avaliador do AQWBRASIL 🏆 ' + stats + '. Duvido a sua chegar perto 👇';
+        if (x >= 7.5) return 'Minha conta de AQW foi avaliada como LENDÁRIA: ' + n + '/10 ⚔️ ' + stats + '. Duvido você bater 👇';
+        if (x >= 4) return 'Minha conta de AQW tirou ' + n + '/10 (Conta ' + d.titulo + ') no Avaliador do AQWBRASIL. ' + stats + '. Será que a sua é mais rara? Testa aí 👇';
+        return 'Minha conta de AQW tirou ' + n + '/10 no Avaliador do AQWBRASIL 😅 Aposto que a sua não é muito melhor. Prova aí 👇';
+      }
+      function prepararCompartilhar(d) {
+        var link = linkDe(d), texto = textoDe(d);
+        $('[data-av-rede="whatsapp"]').href = 'https://wa.me/?text=' + encodeURIComponent(texto + '\n' + link);
+        $('[data-av-rede="x"]').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(texto) + '&url=' + encodeURIComponent(link) + '&hashtags=AQW,AQWorlds';
+        $('[data-av-compartilhar]').hidden = !navigator.share;
+      }
+      var avisoComp = function (t) { $('[data-av-ranking-aviso]').textContent = t; };
+      function copiar(t) {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+        var ta = el('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } finally { ta.remove(); }
+        return Promise.resolve();
+      }
+      document.querySelectorAll('[data-av-rede]').forEach(function (b) {
+        b.addEventListener('click', function (ev) {
+          if (!atual) { ev.preventDefault(); return; }
+          var rede = b.getAttribute('data-av-rede');
+          if (window.aqwbrEvento) aqwbrEvento('compartilhar', 'avaliacao-' + rede);
+          if (rede === 'discord') {
+            ev.preventDefault();
+            copiar(textoDe(atual) + '\n' + linkDe(atual)).then(function () { avisoComp('Copiado! Cole no Discord: o card com o seu personagem aparece sozinho na prévia do link.'); });
+          } else if (rede === 'link') {
+            ev.preventDefault();
+            copiar(linkDe(atual)).then(function () { avisoComp('Link copiado. Quem abrir vê o seu card e já cai no avaliador.'); });
+          }
+        });
+      });
       $('[data-av-compartilhar]').addEventListener('click', function () {
         if (!atual) return;
-        var url = location.origin + '/avaliar-conta/?nick=' + encodeURIComponent(atual.nome);
-        var texto = 'Minha conta de AQW tirou ' + fmt(atual.notas.overall) + ' no avaliador do AQWBRASIL. E a sua?';
-        if (window.aqwbrEvento) aqwbrEvento('compartilhar', 'avaliacao');
-        gerarCard().then(function (blob) {
+        var texto = textoDe(atual), url = linkDe(atual);
+        if (window.aqwbrEvento) aqwbrEvento('compartilhar', 'avaliacao-nativo');
+        (document.fonts ? document.fonts.load('84px "Eagle Lake"') : Promise.resolve()).then(gerarCard).then(function (blob) {
           var arq = new File([blob], nomeArq(), { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [arq] })) return navigator.share({ files: [arq], text: texto + ' ' + url });
-          if (navigator.share) return navigator.share({ title: 'Avaliação de conta', text: texto, url: url });
-          return navigator.clipboard.writeText(texto + ' ' + url).then(function () { $('[data-av-ranking-aviso]').textContent = 'Link copiado. É só colar no WhatsApp ou no Discord.'; });
+          if (navigator.canShare && navigator.canShare({ files: [arq] })) return navigator.share({ files: [arq], text: texto + '\n' + url });
+          return navigator.share({ title: 'Avaliação de conta', text: texto, url: url });
         }).catch(function () {});
       });
+
+      // ---------- Modo desafio (quem chega por um link compartilhado) ----------
+      var params = new URLSearchParams(location.search);
+      var desafio = null;
+      function compararDesafio(d) {
+        if (!desafio || !desafio.nota || d.nome.toLowerCase() === desafio.nome.toLowerCase()) return;
+        var dif = Math.round((d.notas.overall - desafio.nota) * 10) / 10, p = $('[data-av-comparacao]');
+        p.textContent = dif > 0 ? 'Você passou ' + desafio.nome + ' (' + fmt(desafio.nota) + ') por ' + fmt(dif) + ' ponto' + (dif === 1 ? '' : 's') + '! Agora desafie a galera.'
+          : dif === 0 ? 'Empate com ' + desafio.nome + ': ' + fmt(desafio.nota) + '. Desempate chamando mais gente!'
+          : 'Faltaram ' + fmt(-dif) + ' ponto' + (dif === -1 ? '' : 's') + ' para passar ' + desafio.nome + ' (' + fmt(desafio.nota) + '). Bora farmar!';
+      }
 
       // ---------- Ranking ----------
       function celula(tr, texto, classe) { var td = el('td', classe, texto == null || texto === '' ? '—' : texto); tr.appendChild(td); return td; }
@@ -333,8 +390,17 @@ import TopoCena from '../components/TopoCena.astro';
         }).catch(function () { corpo.replaceChildren(); var tr = el('tr'); celula(tr, 'O ranking não carregou agora. Tente recarregar a página.').colSpan = 7; corpo.appendChild(tr); });
       }
 
-      var nickUrl = new URLSearchParams(location.search).get('nick');
-      if (nickUrl) { form.nick.value = nickUrl; avaliar(nickUrl, true).then(carregarRanking); } else carregarRanking();
+      var nickUrl = params.get('nick');
+      if (nickUrl && params.get('desafio')) {
+        // Mostra a avaliação de quem desafiou, mas o campo fica livre para a pessoa testar a própria conta.
+        if (window.aqwbrEvento) aqwbrEvento('desafio_visita', nickUrl);
+        aqwbrApi('/api/avaliar.php?nick=' + encodeURIComponent(nickUrl)).then(function (d) {
+          desafio = { nome: d.nome, nota: d.notas.overall };
+          desenhar(d);
+          $('[data-av-h1]').textContent = d.nome + ' tirou ' + fmt(d.notas.overall) + '. E a sua conta?';
+          $('[data-av-sub]').textContent = 'Você foi desafiado! Digite o nome do seu personagem e descubra se a sua conta de AQW passa dessa nota.';
+        }).catch(function () {}).finally(carregarRanking);
+      } else if (nickUrl) { form.nick.value = nickUrl; avaliar(nickUrl, true).then(carregarRanking); } else carregarRanking();
     })();
   </script>
 </Base>
