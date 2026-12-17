@@ -771,3 +771,18 @@ img{max-width:100%}
 .capa-avaliar input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .capa-avaliar .btn{white-space:nowrap}
 @media (max-width:640px){.capa-avaliar{grid-template-columns:1fr auto;padding:12px}.capa-avaliar-texto{grid-column:1/-1}}
+/* Desafio da semana (home) */
+.desafio-semana{margin-top:18px;padding:22px 24px;border-radius:var(--r-g);display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center;border:1px solid rgba(240,196,92,.35)}
+.desafio-texto{display:flex;flex-direction:column;gap:10px}
+.desafio-texto h3{font-family:'Eagle Lake',serif;font-size:26px;line-height:1.2;margin:0;color:var(--gold-light)}
+.desafio-texto p{margin:0}
+.desafio-texto .actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;justify-content:flex-start}
+.desafio-lideres{list-style:none;margin:0;padding:0;counter-reset:des;display:flex;flex-direction:column;gap:8px}
+.desafio-lideres li{counter-increment:des;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05)}
+.desafio-lideres li:not(.muted)::before{content:counter(des)'º';color:var(--gold-light);font-weight:700;min-width:28px;font-size:18px}
+.desafio-lideres li:first-child:not(.muted){background:linear-gradient(90deg,rgba(240,196,92,.18),rgba(255,255,255,.04))}
+.desafio-lideres a{flex:1;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.desafio-nome{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desafio-info{font-size:13px;color:var(--silver);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desafio-lideres strong{font-size:22px;color:var(--gold-light)}
+@media (max-width:800px){.desafio-semana{grid-template-columns:1fr}}
