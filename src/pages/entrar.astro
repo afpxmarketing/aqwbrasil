@@ -123,7 +123,7 @@ import TopoCena from '../components/TopoCena.astro';
           usuario: f.usuario.value, email: f.email.value, senha: f.senha.value, telefone: f.telefone.value, jogos: jogos,
           nicks: { aqw: f.nick_aqw.value, aq3d: f.nick_aq3d.value, infinity: f.nick_infinity.value },
           maior13: f.maior13.checked, termos: f.termos.checked, site: f.site.value,
-        }, function (d) { location.href = '/conta/?novo=1' + (d.emailEnviado ? '' : '&semEmail=1'); });
+        }, function (d) { if (window.aqwbrGa) window.aqwbrGa('cadastro'); location.href = '/conta/?novo=1' + (d.emailEnviado ? '' : '&semEmail=1'); });
       });
     })();
   </script>
