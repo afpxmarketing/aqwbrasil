@@ -9,6 +9,7 @@
   var dt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
   var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var COR = { ouro: '#E4B94E', laranja: '#FF7135', azul: '#39D8FF', verde: '#5FE3A1', roxo: '#B98CFF', rosa: '#FF6B9A', amarelo: '#FFCF57', cinza: '#7d7489' };
+  var MOVEL = window.matchMedia('(max-width:700px)'); // celular: tabelas viram cartões e gráficos usam escala própria
   var PALETA = [COR.ouro, COR.azul, COR.laranja, COR.verde, COR.roxo, COR.rosa, COR.amarelo, '#7FB2FF', COR.cinza];
   var estado = { dias: +(localStorage.getItem('adm_dias') || 30), aba: 'geral', usuario: '', pulso: null };
 
@@ -182,7 +183,8 @@
   // Gráfico de linhas com área, eixo, legenda e dica ao passar o mouse.
   function grafico(series, opcoes) {
     opcoes = opcoes || {};
-    var W = 760, H = opcoes.altura || 240, PL = 44, PR = 14, PT = 14, PB = 30;
+    var movel = MOVEL.matches;
+    var W = movel ? 360 : 760, H = movel ? Math.round((opcoes.altura || 240) * .82) : (opcoes.altura || 240), PL = movel ? 34 : 44, PR = movel ? 8 : 14, PT = 14, PB = 30;
     var n = series[0].dados.length;
     var max = Math.max.apply(null, series.reduce(function (a, x) { return a.concat(x.dados.map(function (d) { return +d.n; })); }, [1]));
     max = Math.ceil(max * 1.1) || 1;
@@ -190,8 +192,8 @@
     var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'grafico', role: 'img', 'aria-label': series.map(function (x) { return x.nome; }).join(', ') });
     var defs = s('defs'); svg.appendChild(defs);
     [0, .25, .5, .75, 1].forEach(function (f) { var v = Math.round(max * f); svg.appendChild(s('line', { x1: PL, x2: W - PR, y1: y(v), y2: y(v), class: 'grade' })); var t = s('text', { x: PL - 8, y: y(v) + 4, 'text-anchor': 'end' }); t.textContent = nf.format(v); svg.appendChild(t); });
-    var marcas = n <= 8 ? series[0].dados.map(function (_, i) { return i; }) : [0, Math.round((n - 1) / 4), Math.round((n - 1) / 2), Math.round(3 * (n - 1) / 4), n - 1];
-    marcas.forEach(function (i) { var t = s('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }); t.textContent = opcoes.rotuloX ? opcoes.rotuloX(series[0].dados[i], i) : diaBR(series[0].dados[i].dia).slice(0, 5); svg.appendChild(t); });
+    var marcas = n <= (movel ? 5 : 8) ? series[0].dados.map(function (_, i) { return i; }) : movel ? [0, Math.round((n - 1) / 2), n - 1] : [0, Math.round((n - 1) / 4), Math.round((n - 1) / 2), Math.round(3 * (n - 1) / 4), n - 1];
+    marcas.forEach(function (i) { var t = s('text', { x: x(i), y: H - 8, 'text-anchor': movel && i === 0 ? 'start' : movel && i === n - 1 ? 'end' : 'middle' }); t.textContent = opcoes.rotuloX ? opcoes.rotuloX(series[0].dados[i], i) : diaBR(series[0].dados[i].dia).slice(0, 5); svg.appendChild(t); });
     series.forEach(function (se, k) {
       var cor = se.cor || PALETA[k % PALETA.length];
       var pts = se.dados.map(function (d, i) { return x(i).toFixed(1) + ',' + y(+d.n).toFixed(1); }).join(' ');
@@ -207,7 +209,7 @@
     var pontos = series.map(function (se, k) { var c = s('circle', { r: 4.5, fill: '#0e0c13', stroke: se.cor || PALETA[k % PALETA.length], 'stroke-width': 2.4, opacity: 0 }); svg.appendChild(c); return c; });
     var dica = h('div.dica-graf', { hidden: true });
     var caixa = h('div.graf-caixa', svg, dica);
-    svg.addEventListener('mousemove', function (e) {
+    function mostrarDica(e) {
       var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
       var i = Math.max(0, Math.min(n - 1, Math.round((px - PL) * (n - 1) / (W - PL - PR))));
       guia.setAttribute('x1', x(i)); guia.setAttribute('x2', x(i)); guia.setAttribute('opacity', 1);
@@ -217,10 +219,14 @@
         series.map(function (se, k) { return h('div', h('i', { style: { background: se.cor || PALETA[k % PALETA.length] } }), se.nome + ': ', h('strong', nf.format(+se.dados[i].n))); }));
       dica.hidden = false;
       var lx = x(i) * r.width / W;
-      dica.style.left = Math.min(r.width - 180, Math.max(0, lx + 14)) + 'px';
+      var largDica = dica.offsetWidth || 170;
+      dica.style.left = Math.max(0, lx + 14 + largDica > r.width ? lx - 14 - largDica : lx + 14) + 'px';
       dica.style.top = '8px';
-    });
-    svg.addEventListener('mouseleave', function () { dica.hidden = true; guia.setAttribute('opacity', 0); pontos.forEach(function (c) { c.setAttribute('opacity', 0); }); });
+    }
+    // Ponteiro cobre mouse e dedo: no celular, tocar ou arrastar de lado mostra o dia.
+    svg.addEventListener('pointermove', mostrarDica);
+    svg.addEventListener('pointerdown', mostrarDica);
+    svg.addEventListener('pointerleave', function () { dica.hidden = true; guia.setAttribute('opacity', 0); pontos.forEach(function (c) { c.setAttribute('opacity', 0); }); });
     var leg = opcoes.semLegenda ? null : h('div.legenda', series.map(function (se, k) {
       var total = soma(se.dados, 'n');
       return h('span', h('i', { style: { background: se.cor || PALETA[k % PALETA.length], opacity: se.tracejado ? .6 : 1 } }), se.nome, opcoes.totais === false ? null : h('b', nf.format(total)));
@@ -307,6 +313,15 @@
     if (!linhas.length) return vazio(opcoes.vazio);
     var ordem = { k: -1, dir: 1 }, filtro = '', pagina = 0, porPagina = opcoes.porPagina || 0;
     var corpo = h('tbody'), rodape = h('div.tab-rodape');
+    // Papéis das colunas no modo cartão (celular): seleção, posição, título, dados e ações.
+    var temTit = colunasDef.some(function (c) { return c.tit; });
+    var papeis = colunasDef.map(function (c, k) {
+      if (c.t === '#') return 'c-pos';
+      if (c.t === '') return k === 0 ? 'c-sel' : 'c-acoes';
+      if (c.cls === 'msg-col') return 'c-larga';
+      if (temTit ? c.tit : !colunasDef.slice(0, k).some(function (x) { return x.t && x.t !== '#'; })) return 'c-tit';
+      return 'c-dado';
+    });
     var cab = h('tr', colunasDef.map(function (c, k) {
       var th = h('th' + (c.num ? '.num' : '') + (c.ordem ? '.ordenavel' : ''), c.t);
       if (c.ordem) th.addEventListener('click', function () { ordem = { k: k, dir: ordem.k === k ? -ordem.dir : (c.num ? -1 : 1) }; $$('th', cab).forEach(function (x) { x.removeAttribute('data-dir'); }); th.setAttribute('data-dir', ordem.dir > 0 ? 'asc' : 'desc'); pagina = 0; desenhar(); });
@@ -319,7 +334,7 @@
       var total = lista.length;
       if (porPagina) lista = lista.slice(pagina * porPagina, (pagina + 1) * porPagina);
       corpo.replaceChildren.apply(corpo, lista.map(function (l, i) {
-        var tr = h('tr', colunasDef.map(function (c) { var v = c.v(l, i + pagina * porPagina); return h('td' + (c.num ? '.num' : '') + (c.cls ? '.' + c.cls : ''), v instanceof Node || Array.isArray(v) ? v : (v === null || v === undefined || v === '' ? '—' : String(v))); }));
+        var tr = h('tr', colunasDef.map(function (c, k) { var v = c.v(l, i + pagina * porPagina); return h('td.' + papeis[k] + (c.num ? '.num' : '') + (c.cls ? '.' + c.cls : ''), c.t && c.t !== '#' ? { 'data-rot': c.t } : {}, v instanceof Node || Array.isArray(v) ? v : (v === null || v === undefined || v === '' ? '—' : String(v))); }));
         if (opcoes.aoClicar) { tr.classList.add('clicavel'); tr.addEventListener('click', function (e) { if (e.target.closest('button,a,select,input')) return; opcoes.aoClicar(l); }); }
         return tr;
       }));
@@ -331,7 +346,15 @@
     }
     desenhar();
     var busca = opcoes.busca ? h('div.tab-busca', icone('busca', 16), h('input', { type: 'search', placeholder: opcoes.placeholder || 'Filtrar…', oninput: function () { filtro = this.value.toLowerCase(); pagina = 0; desenhar(); } })) : null;
-    return h('div.tabela', busca, h('div.rolar', h('table', h('thead', cab), corpo)), (porPagina || opcoes.busca) ? rodape : null);
+    // No celular o cabeçalho some (linhas viram cartões), então a ordenação vira um seletor.
+    var ordenaveis = colunasDef.map(function (c, k) { return c.ordem ? k : -1; }).filter(function (k) { return k >= 0; });
+    var ordemMovel = ordenaveis.length ? h('label.ordem-movel', h('span', 'Ordenar'), h('select', { onchange: function () {
+      var k = +this.value; $$('th', cab).forEach(function (x) { x.removeAttribute('data-dir'); });
+      if (k < 0) ordem = { k: -1, dir: 1 }; else { ordem = { k: k, dir: colunasDef[k].num ? -1 : 1 }; cab.children[k].setAttribute('data-dir', ordem.dir > 0 ? 'asc' : 'desc'); }
+      pagina = 0; desenhar();
+    } }, [h('option', { value: -1 }, 'Padrão')].concat(ordenaveis.map(function (k) { return h('option', { value: k }, colunasDef[k].t); })))) : null;
+    var ferramentas = busca || ordemMovel ? h('div.tab-ferramentas', busca, ordemMovel) : null;
+    return h('div.tabela', ferramentas, h('div.rolar', h('table', h('thead', cab), corpo)), (porPagina || opcoes.busca) ? rodape : null);
   }
 
   // ---------- Peças de layout ----------
@@ -1044,7 +1067,7 @@
         cartao('Mensagens (' + d.mensagens.length + ')', h('div', barraLote, tabela([
           { t: '', v: function (m) { return h('input', { type: 'checkbox', 'aria-label': 'Selecionar', onchange: function () { marcadas[m.id] = this.checked; atualizarLote(); } }); } },
           { t: 'Quando', v: function (m) { return h('span', { title: dataBR(m.criado) }, relativo(m.criado)); } }, { t: 'Sala', v: function (m) { return tag('#' + m.sala); } },
-          { t: 'Usuário', v: function (m) { return h('button.link-usu', { onclick: function () { detalheUsuario(m.usuario_id); } }, avatar(m.usuario, m.cor), h('b', m.usuario)); } },
+          { t: 'Usuário', tit: true, v: function (m) { return h('button.link-usu', { onclick: function () { detalheUsuario(m.usuario_id); } }, avatar(m.usuario, m.cor), h('b', m.usuario)); } },
           { t: 'Mensagem', cls: 'msg-col', v: function (m) { return h('div', h('span' + (m.oculto ? '.riscado' : ''), m.texto), m.oculto ? tag('oculta: ' + (m.motivo_oculto || ''), 'ruim') : null, +m.denuncias ? tag(m.denuncias + ' denúncia(s)', 'ouro') : null); } },
           { t: '', v: function (m) { return h('div.acoes', m.oculto ? h('button.mini', { onclick: op(m.id, 'restaurar') }, 'Restaurar') : h('button.mini', { onclick: op(m.id, 'ocultar') }, 'Ocultar'), h('button.ico-btn.perigo', { 'aria-label': 'Apagar', title: 'Apagar', onclick: op(m.id, 'apagar', 'Apagar a mensagem para sempre?', true) }, icone('lixo', 15))); } }],
           d.mensagens, { vazio: 'Nenhuma mensagem com esse filtro.', porPagina: 40 }))));
@@ -1276,8 +1299,15 @@
         return h('button.menu-item', { type: 'button', 'data-aba': i[0], title: i[1], onclick: function () { abrir(i[0]); fecharMenuMovel(); } }, icone(i[0], 18), h('span', i[1]), i[0] === 'chat' ? h('span.bolha', { 'data-bolha-den': '', hidden: true }) : null);
       }));
     }));
+    // Barra inferior do celular: as abas mais usadas ficam no polegar; o resto fica em "Mais".
+    var barra = $('[data-barra-inferior]');
+    if (barra) barra.replaceChildren.apply(barra, BARRA.map(function (i) {
+      return h('button.barra-item', { type: 'button', 'data-aba': i[0], onclick: function () { fecharMenuMovel(); abrir(i[0]); } }, icone(i[0], 20), h('span', i[1]));
+    }).concat([h('button.barra-item', { type: 'button', 'data-barra-mais': '', 'aria-label': 'Mais seções', onclick: function () { document.body.classList.toggle('menu-aberto'); } },
+      icone('menu', 20), h('span', 'Mais'), h('i.barra-ponto', { 'data-ponto-den': '', hidden: true }))]));
   }
-  function bolhaDenuncias(n) { var b = $('[data-bolha-den]'); if (!b) return; b.hidden = !n; b.textContent = n; }
+  var BARRA = [['geral', 'Início'], ['trafego', 'Tráfego'], ['avaliador', 'Avaliador'], ['rankings', 'Rankings']];
+  function bolhaDenuncias(n) { var b = $('[data-bolha-den]'), p = $('[data-ponto-den]'); if (p) p.hidden = !n; if (!b) return; b.hidden = !n; b.textContent = n; }
   function atualizarOnline(n) { var el = $('[data-online]'); if (el) el.textContent = nf.format(n); }
   function fecharMenuMovel() { document.body.classList.remove('menu-aberto'); }
 

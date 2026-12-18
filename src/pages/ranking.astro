@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 import TopoCena from '../components/TopoCena.astro';
 ---
 <Base titulo="Ranking da comunidade brasileira de AQW" descricao="Ranking dos jogadores brasileiros de AdventureQuest Worlds por badges e nível, atualizado sozinho pela character page oficial. Coloque o seu personagem." jogoAtivo="ranking" capa>
-  <TopoCena cenario="ranking" cor="#FF7135">
+  <TopoCena cenario="ranking" cor="#FF7135" classe="topo-ferramenta">
     <p class="capa-tags"><span class="pill pill-jogo">Comunidade</span></p>
     <h1>Ranking da comunidade</h1>
     <p>Os jogadores brasileiros de AQWorlds ordenados por badges e nível. Coloque o seu personagem: os dados vêm da character page oficial e se atualizam sozinhos.</p>
     <form class="ranking-form" data-ranking-form>
       <label class="sr-only" for="nome-personagem">Nome do personagem</label>
-      <input id="nome-personagem" name="nome" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required />
+      <input id="nome-personagem" name="nome" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required enterkeyhint="go" />
       <button class="btn primary" type="submit">Entrar no ranking</button>
     </form>
     <p class="ranking-aviso" data-ranking-aviso role="status"></p>
@@ -18,49 +18,88 @@ import TopoCena from '../components/TopoCena.astro';
   <div class="wrap">
     <section class="secao" aria-labelledby="t-ranking">
       <div class="secao-topo"><h2 id="t-ranking">Classificação</h2><span class="muted" data-ranking-total></span></div>
-      <div class="vidro ranking-tabela-caixa">
-        <table class="ranking-tabela">
-          <thead><tr><th scope="col">#</th><th scope="col">Personagem</th><th scope="col">Badges</th><th scope="col">Nível</th><th scope="col" class="so-largo">Classe</th><th scope="col" class="so-largo">Guild</th></tr></thead>
-          <tbody data-ranking-lista><tr><td colspan="6" class="muted">Carregando o ranking…</td></tr></tbody>
-        </table>
+      <div class="rk-ferramentas">
+        <label class="rk-busca">
+          <span class="sr-only">Buscar no ranking</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg>
+          <input type="search" data-ranking-busca placeholder="Buscar personagem, classe ou guild" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        </label>
+        <button class="rk-eu" type="button" data-ranking-eu hidden>Ver meu lugar</button>
       </div>
+      <div class="rk-cabeca" aria-hidden="true"><span>#</span><span>Personagem</span><span>Badges</span><span>Nível e guild</span></div>
+      <ol class="rk-lista" data-ranking-lista><li class="rk-vazio">Carregando o ranking…</li></ol>
+      <button class="btn rk-mais" type="button" data-ranking-mais hidden>Mostrar mais</button>
       <p class="muted ranking-nota">Critério: total de badges e achievements; empate é decidido pelo nível e depois por quem entrou primeiro. Cada personagem é reconferido na character page oficial a cada 12 horas mais ou menos. Personagens que deixarem de existir saem sozinhos.</p>
     </section>
   </div>
 
   <script is:inline>
     (function () {
-      var corpo = document.querySelector('[data-ranking-lista]');
+      var lista = document.querySelector('[data-ranking-lista]');
       var total = document.querySelector('[data-ranking-total]');
       var form = document.querySelector('[data-ranking-form]');
       var aviso = document.querySelector('[data-ranking-aviso]');
+      var busca = document.querySelector('[data-ranking-busca]');
+      var botaoEu = document.querySelector('[data-ranking-eu]');
+      var botaoMais = document.querySelector('[data-ranking-mais]');
+      var POR_VEZ = 50, limite = POR_VEZ, jogadores = [];
       var destaque = null;
       try { destaque = (localStorage.getItem('aqwbr:personagem') || '').toLowerCase(); } catch (e) {}
-      function celula(tr, texto, classe) { var td = document.createElement('td'); td.textContent = texto == null || texto === '' ? '—' : texto; if (classe) td.className = classe; tr.appendChild(td); return td; }
-      function desenhar(d) {
-        total.textContent = d.total === 1 ? '1 jogador' : d.total.toLocaleString('pt-BR') + ' jogadores';
-        corpo.replaceChildren();
-        if (!d.jogadores.length) { var tr = document.createElement('tr'); celula(tr, 'Ninguém entrou ainda. Seja o primeiro!').colSpan = 6; corpo.appendChild(tr); return; }
-        d.jogadores.forEach(function (j) {
-          var tr = document.createElement('tr');
-          if (j.pos <= 3) tr.className = 'top top' + j.pos;
-          if (destaque && j.nome.toLowerCase() === destaque) tr.classList.add('meu');
-          celula(tr, j.pos, 'pos');
-          var td = document.createElement('td');
-          var a = document.createElement('a');
-          a.href = 'https://account.aq.com/CharPage?id=' + encodeURIComponent(j.nome); a.target = '_blank'; a.rel = 'noopener'; a.textContent = j.nome;
-          td.appendChild(a); tr.appendChild(td);
-          celula(tr, j.badges, 'num');
-          celula(tr, j.nivel, 'num');
-          celula(tr, j.classe, 'so-largo');
-          celula(tr, j.guild, 'so-largo');
-          corpo.appendChild(tr);
-        });
+      function el(tag, classe, texto) { var e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; }
+      function chip(valor, rotulo) { var s = el('span'); s.appendChild(el('b', null, valor)); s.appendChild(document.createTextNode(' ' + rotulo)); return s; }
+      function mensagem(t) { lista.replaceChildren(el('li', 'rk-vazio', t)); botaoMais.hidden = true; }
+      function linha(j) {
+        var li = el('li', 'rk-linha' + (j.pos <= 3 ? ' top top' + j.pos : ''));
+        li.id = 'jogador-' + j.pos;
+        var meu = destaque && j.nome.toLowerCase() === destaque;
+        if (meu) li.classList.add('meu');
+        li.appendChild(el('span', 'rk-pos', j.pos));
+        var quem = el('div', 'rk-quem'), a = el('a', 'rk-nome', j.nome);
+        a.href = 'https://account.aq.com/CharPage?id=' + encodeURIComponent(j.nome); a.target = '_blank'; a.rel = 'noopener';
+        quem.appendChild(a);
+        if (j.classe) quem.appendChild(el('span', 'rk-sub', j.classe));
+        li.appendChild(quem);
+        var v = el('div', 'rk-valor'); v.appendChild(el('strong', null, Number(j.badges).toLocaleString('pt-BR'))); v.appendChild(el('small', null, 'badges')); li.appendChild(v);
+        var ex = el('div', 'rk-extra');
+        if (j.nivel) ex.appendChild(chip(j.nivel, 'nível'));
+        if (j.guild) ex.appendChild(chip(j.guild, ''));
+        li.appendChild(ex);
+        return li;
+      }
+      function filtrados() {
+        var q = (busca.value || '').trim().toLowerCase();
+        if (!q) return jogadores;
+        return jogadores.filter(function (j) { return (j.nome + ' ' + (j.classe || '') + ' ' + (j.guild || '')).toLowerCase().indexOf(q) >= 0; });
+      }
+      function desenhar() {
+        var l = filtrados();
+        if (!jogadores.length) return mensagem('Ninguém entrou ainda. Seja o primeiro!');
+        if (!l.length) return mensagem('Ninguém com esse nome no ranking. Coloque o personagem no campo lá em cima.');
+        var frag = document.createDocumentFragment();
+        l.slice(0, limite).forEach(function (j) { frag.appendChild(linha(j)); });
+        lista.replaceChildren(frag);
+        botaoMais.hidden = l.length <= limite;
+        botaoMais.textContent = 'Mostrar mais (' + (l.length - limite).toLocaleString('pt-BR') + ')';
+      }
+      function meuJogador() { return destaque && jogadores.filter(function (j) { return j.nome.toLowerCase() === destaque; })[0]; }
+      function atualizarEu() { var m = meuJogador(); botaoEu.hidden = !m; if (m) botaoEu.textContent = 'Ver meu lugar: ' + m.pos + 'º'; }
+      function irParaMeu() {
+        var m = meuJogador(); if (!m) return;
+        busca.value = ''; if (m.pos > limite) limite = m.pos + 10; desenhar();
+        var li = document.getElementById('jogador-' + m.pos); if (!li) return;
+        li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        li.classList.remove('piscar'); void li.offsetWidth; li.classList.add('piscar');
       }
       function carregar() {
-        return fetch('/api/ranking.php').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(desenhar)
-          .catch(function () { corpo.replaceChildren(); var tr = document.createElement('tr'); celula(tr, 'O ranking não carregou agora. Tente recarregar a página.').colSpan = 6; corpo.appendChild(tr); });
+        return fetch('/api/ranking.php').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+          jogadores = d.jogadores || [];
+          total.textContent = d.total === 1 ? '1 jogador' : Number(d.total).toLocaleString('pt-BR') + ' jogadores';
+          desenhar(); atualizarEu();
+        }).catch(function () { mensagem('O ranking não carregou agora. Tente recarregar a página.'); });
       }
+      busca.addEventListener('input', function () { limite = POR_VEZ; desenhar(); });
+      botaoMais.addEventListener('click', function () { limite += POR_VEZ; desenhar(); });
+      botaoEu.addEventListener('click', irParaMeu);
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
         var nome = form.nome.value.trim();
@@ -75,7 +114,8 @@ import TopoCena from '../components/TopoCena.astro';
             destaque = j.nome.toLowerCase();
             aviso.textContent = j.nome + ' está em ' + j.pos + 'º lugar, com ' + j.badges + ' badges e nível ' + j.nivel + '.';
             form.reset();
-            return carregar();
+            if (document.activeElement) document.activeElement.blur();
+            return carregar().then(irParaMeu);
           })
           .catch(function (e) { aviso.textContent = e.message || 'Não deu para entrar no ranking agora.'; })
           .finally(function () { botao.disabled = false; });
