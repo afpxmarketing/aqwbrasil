@@ -1,10 +1,11 @@
 ---
 titulo: "AQW no celular: o que existe de oficial (Android e Infinity)"
 descricao: "AQW no celular: veja o que a Artix confirma sobre o AQWorlds Infinity para Android, o que ainda é alpha e o que não existe oficialmente por enquanto."
+resposta: "O único AQW para celular confirmado pela Artix é o AdventureQuest Worlds: Infinity, em Alpha para Android, limitado a Kickstarter Backers com acesso antecipado e instalado manualmente por APK. Um app oficial do AQW clássico não é citado, nem versão para iOS. O lançamento nas lojas oficiais virá depois."
 categoria: "iniciantes"
 jogo: "aqw"
 publicado: "2026-12-10T22:05:35.886Z"
-atualizado: "2026-12-10T22:05:35.886Z"
+atualizado: "2026-12-18T12:03:06.114Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["aqw no celular","aqw mobile","aqw android","aqworlds infinity","aqw launcher"]

@@ -1,10 +1,11 @@
 ---
 titulo: "AQ3D: como começar a jogar AdventureQuest 3D (PC e mobile)"
 descricao: "AQ3D é o MMORPG gratuito da Artix para iPhone, Android, PC e Mac. Veja como começar, as classes iniciais e as novidades de dezembro de 2026."
+resposta: "Para começar no AQ3D, baixe o jogo na App Store, no Google Play ou na Steam (PC), ou clique em Play Now em aq3d.com, e crie sua conta com Create Account. Escolha entre Warrior, Mage, Rogue e Healer, e troque de classe quando quiser. O jogo é cross platform e free to play."
 categoria: "iniciantes"
 jogo: "aq3d"
 publicado: "2026-12-12T12:03:13.554Z"
-atualizado: "2026-12-12T12:03:13.554Z"
+atualizado: "2026-12-18T12:03:01.376Z"
 nivel: "Iniciante"
 arte: "/assets/artix-air.webp"
 tags: ["aq3d","adventurequest 3d","aq3d mobile","como jogar aq3d","artix"]

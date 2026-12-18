@@ -1,10 +1,11 @@
 ---
 titulo: "AQW Infinity: como baixar e jogar o AQWorlds Infinity (AQ2D)"
 descricao: "AQW Infinity (AQ2D): veja o que é, em que fase está, como baixar o APK de Android e se dá para jogar no celular. Só com informações oficiais da Artix."
+resposta: "O AQW Infinity (AQ2D) ainda não foi lançado de forma geral e está em Alpha. O teste para Android é limitado a Kickstarter Backers e exige instalação manual do APK, pelo post oficial em aq2d.com. A versão atual é a 0.0.271, e a Artix promete lojas oficiais no futuro, sem data."
 categoria: "iniciantes"
 jogo: "infinity"
 publicado: "2026-12-11T12:02:45.208Z"
-atualizado: "2026-12-11T12:02:45.208Z"
+atualizado: "2026-12-18T12:03:04.817Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["aqw infinity","aq2d","aqworlds infinity","apk android","aqw mobile","kickstarter"]

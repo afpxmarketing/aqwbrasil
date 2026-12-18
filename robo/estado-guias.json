@@ -59,9 +59,17 @@
     "saga-bloodtusk-ravine-troll": "pulado: O material é só a página do mapa Bloodtusk Ravine na AQW Wiki. Ele traz nível, monstros, NPCs, lojas e pontos de acesso. Não traz a ordem das quests da Chaos Saga (Troll), os requisitos, as recompensas nem a lista de quests de cada NPC. Um guia de saga ficaria superficial ou exigiria inventar fatos. Vale refazer o tema com a página da saga, ou como guia do mapa.",
     "saga-the-span": "2026-12-17T12:01:29.034Z",
     "saga-thunderforge": "pulado: A página da AQW Wiki sobre ThunderForge traz só uma linha de descrição (General Lionfang e a Land of the Darkblood) e uma lista de nomes de áreas (Blackhorn Tomb, Onslaught Tower, Falguard, The Death Pits, The Venom Vaults, The Storm Temple). Não há quests, ordem das partes, requisitos, recompensas nem comandos de mapa. Isso não basta para um guia útil sobre a Chaos Saga: ThunderForge.",
-    "saga-mirror-realm": "pulado: A página da AQW Wiki sobre Mirror Realm traz só uma lista de nomes (BattleOff, Brightfall, OverWorld, Reddeath Swamp, Mirror Portal, Shadow Void, Lightovia Cave) e rótulos de navegação. Não há informação sobre a saga: requisitos, ordem das quests, onde começa, recompensas ou NPCs. Isso não sustenta um guia útil sem inventar fatos."
+    "saga-mirror-realm": "pulado: A página da AQW Wiki sobre Mirror Realm traz só uma lista de nomes (BattleOff, Brightfall, OverWorld, Reddeath Swamp, Mirror Portal, Shadow Void, Lightovia Cave) e rótulos de navegação. Não há informação sobre a saga: requisitos, ordem das quests, onde começa, recompensas ou NPCs. Isso não sustenta um guia útil sem inventar fatos.",
+    "frostval-aqw-guia-evento": "2026-12-18T12:01:27.062Z",
+    "classe-frostval-barbarian": "pulado: A página da AQW Wiki sobre Frostval Barbarian é só uma página de desambiguação. Ela lista duas versões da classe, uma de 0 AC e outra de AC, e não traz requisitos, skills, localização, quests nem enhancement. Isso não basta para um guia útil.",
+    "forge-cape-enhancements-aqw": "2026-12-18T12:01:50.625Z",
+    "praxis-aqw-como-pegar": "2026-12-18T12:02:18.320Z",
+    "ravenous-aqw-como-pegar": "2026-12-18T12:02:59.014Z"
   },
   "falhas": {
-    "saga-swordhaven-chaos": 1
+    "saga-swordhaven-chaos": 1,
+    "ano-novo-aqw-evento": 1,
+    "como-jogar-aqw-no-celular": 1,
+    "icones-da-interface": 1
   }
 }

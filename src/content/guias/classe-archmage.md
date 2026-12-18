@@ -1,10 +1,11 @@
 ---
 titulo: "ArchMage AQW: como pegar a classe e como ela funciona"
 descricao: "ArchMage AQW como pegar: a classe é recompensa da quest Archmage's Ascension. Veja skills, mana, Arcane Sigil, formas Ascension e enhancement Wizard."
+resposta: "A ArchMage não é comprada: ela é recompensa da quest Archmage's Ascension, cujos passos estão em Warlic's Quests na AQW Wiki. É uma Offensive Caster que só regenera mana com certas skills, como Glacial Impact, e usa o Arcane Sigil para alternar entre Corporeal Ascension e Astral Ascension."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-14T12:03:21.470Z"
-atualizado: "2026-12-14T12:03:21.470Z"
+atualizado: "2026-12-18T12:03:11.223Z"
 nivel: "Intermediário"
 arte: "/assets/artix-guard.webp"
 tags: ["archmage","aqw","classe","mago","warlic","enhancement wizard"]

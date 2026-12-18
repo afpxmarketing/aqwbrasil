@@ -1,10 +1,11 @@
 ---
 titulo: "ArchFiend AQW: como pegar a classe e quanto custa"
 descricao: "Veja como pegar a classe ArchFiend no AQW: onde fica a loja, quanto custa em AC e quais elmos e capa combinam com o visual."
+resposta: "A ArchFiend é uma classe de compra: custa 2,000 AC e fica na loja de Oblivion - Tercessuinotlim, sem quest ou requisito de nível. Os extras são opcionais: Prismatic ArchFiend Face e Void Face (75 AC cada) e ArchFiend Wings of Nulgath +5 (100 AC)."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-13T12:02:35.447Z"
-atualizado: "2026-12-13T12:02:35.447Z"
+atualizado: "2026-12-18T12:03:09.353Z"
 nivel: "Iniciante"
 arte: "/assets/artix-air.webp"
 tags: ["archfiend","classe","aqw","acs","loja"]

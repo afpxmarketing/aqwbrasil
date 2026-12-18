@@ -1,10 +1,11 @@
 ---
 titulo: "AQW Infinity Pirate Class: guia de skills e passivas"
 descricao: "Guia da Pirate Class do AQWorlds Infinity: como conseguir a KS Alpha Pirate, skills, passivas, mana, stats recomendados e como jogar em melee e à distância."
+resposta: "A Pirate Class do AQW Infinity é uma classe de dano físico que alterna entre melee (cutlass e blunderbuss) e distância (pistol). Os stats recomendados são Strength, Dexterity e Luck. Por ora, só jogadores Kickstarter Legendary Founder ou acima têm acesso, pela KS Alpha Pirate."
 categoria: "classes"
 jogo: "infinity"
 publicado: "2026-12-12T12:02:44.688Z"
-atualizado: "2026-12-12T12:02:44.688Z"
+atualizado: "2026-12-18T12:03:02.716Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["aqw infinity","pirate class","classes","kickstarter","aq2d"]

@@ -1,10 +1,11 @@
 ---
 titulo: "Dragonslayer General: como conseguir e jogar a classe no AQW"
 descricao: "Guia da classe Dragonslayer General (AC) no AQW: preço, skills, passivas, enhancement Fighter e como usar o combo contra Dragonkin."
+resposta: "A Dragonslayer General é uma classe Tank Melee vendida por 2,000 AC na Class Shop, com revenda de 1,800 AC nas primeiras 24 horas. Ela é feita para enfrentar Dragonkin: use Inspired para segurar o foco, Dragon's Demise para aplicar General's Dragonbane e o enhancement Fighter, recomendado pela AQW Wiki."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-15T12:01:16.174Z"
-atualizado: "2026-12-15T12:01:16.174Z"
+atualizado: "2026-12-18T12:03:14.526Z"
 nivel: "Intermediário"
 arte: "/assets/artix-guard.webp"
 tags: ["dragonslayer general","classe ac","tank melee","dragonkin","aqw"]

@@ -1,10 +1,11 @@
 ---
 titulo: "Chaos Avenger AQW: como conseguir e jogar com a classe"
 descricao: "Guia da Chaos Avenger no AQW: onde pegar a classe com Champion Drakath, todas as skills, enhancement Lucky e como usar Brand, Ravaged e Fury Unleashed."
+resposta: "A Chaos Avenger é uma classe Tank Melee que fica em Champion Drakath, custa 0 AC e não tem passos de quest descritos na AQW Wiki, então confira no jogo o que o NPC pede. Para jogar, use uma skill que aplica Brand e depois acerte com Chaos Greatsword para dobrar o dano e acumular Ravaged. O enhancement recomendado é Lucky."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-14T12:04:14.377Z"
-atualizado: "2026-12-14T12:04:14.377Z"
+atualizado: "2026-12-18T12:03:12.745Z"
 nivel: "Intermediário"
 arte: "/assets/ldonator.webp"
 tags: ["chaos avenger","chaos avenger aqw","classe aqw","champion drakath","tank melee"]

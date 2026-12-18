@@ -1,10 +1,11 @@
 ---
 titulo: "Arcana Invoker AQW: como conseguir e jogar com a classe"
 descricao: "Arcana Invoker AQW: veja como destravar a classe com as quests do Arcana Particle, entenda as skills, os Arcana e o enhancement Wizard recomendado."
+resposta: "Para conseguir o Arcana Invoker, complete a quest The World e chegue ao Level 80, depois faça as cinco quests do Arcana Particle, em Arcana, terminando em Endless Beginning, Final Ends. Na prática, a classe gira em torno de invocar os Arcana de The Fool até Judgement para ativar The World, com enhancement Wizard."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-14T12:02:43.907Z"
-atualizado: "2026-12-14T12:02:43.907Z"
+atualizado: "2026-12-18T12:03:08.309Z"
 nivel: "Avançado"
 arte: "/assets/artix-guard.webp"
 tags: ["arcana invoker","aqw","classe","wizard","arcana particle","guia de classe"]

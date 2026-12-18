@@ -1,10 +1,11 @@
 ---
 titulo: "AQW Character Page: como ver seu personagem e o de outros"
 descricao: "Guia da AQW character page (charpage): abra a página oficial do seu personagem ou de outro jogador em account.aq.com e veja o que cada campo mostra."
+resposta: "Para ver a character page de qualquer personagem de AQW, acesse account.aq.com/CharPage?id= e escreva o nome do jogador logo depois do sinal de igual. A página oficial da Artix mostra Level, Class, Weapon, Armor, Faction e Guild, além de Achievements e Inventory, que carregam depois."
 categoria: "dicas"
 jogo: "aqw"
 publicado: "2026-12-10T22:36:08.628Z"
-atualizado: "2026-12-10T22:36:08.628Z"
+atualizado: "2026-12-18T12:03:07.169Z"
 nivel: "Iniciante"
 arte: "/assets/artix-guard.webp"
 tags: ["aqw character page","charpage","char page","account.aq.com","ranking aqwbrasil"]
