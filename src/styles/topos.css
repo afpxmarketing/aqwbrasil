@@ -88,3 +88,13 @@
   .topo-cena-classico.topo-materia .topo-cena-elenco{height:230px;margin:0 0 12px}
   .topo-cena-classico.topo-materia .topo-cena-texto{margin-bottom:0}
 }
+
+/* Celular primeiro: o elenco fica pequeno e espiando por cima do cartão, para o
+   conteúdo (campo, jogo, matéria, resultado) aparecer sem precisar rolar. */
+@media(max-width:640px){
+  .topo-cena-classico .topo-cena-grade{gap:0}
+  .topo-cena-classico .topo-cena-elenco,.topo-cena-classico.topo-materia .topo-cena-elenco{order:-1;height:150px;width:min(300px,86%);margin:4px 0 -30px;z-index:0}
+  .topo-cena-classico .topo-cena-texto,.topo-cena-classico.topo-materia .topo-cena-texto{position:relative;z-index:1;margin-top:0;margin-bottom:8px}
+  .topo-ferramenta .topo-cena-texto h1{font-size:clamp(28px,8.4vw,34px)}
+  .topo-ferramenta .topo-cena-texto>p:not(.capa-tags):not(.ranking-aviso){font-size:15px;line-height:1.5}
+}
