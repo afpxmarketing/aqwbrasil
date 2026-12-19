@@ -1,10 +1,11 @@
 ---
 titulo: "Paladin: como conseguir a classe no AQW e quais são as skills"
 descricao: "Paladin no AQW: requisitos (Good, Healer e Warrior), onde comprar, tabela de skills, enhancement Hybrid e as quests de Artix que ajudam a subir a reputação Good."
+resposta: "Para pegar o Paladin, compre-o na Paladin (Shop) em Lightguard Keep ou Necropolis, com Rank 5 em Good e Rank 10 em Healer e Warrior. As skills são Abolish, Healing Word, Exorcise e Blinding Light, mais as passivas Noble Mark, Contemplative e Divine Recovery."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-15T12:03:42.482Z"
-atualizado: "2026-12-15T12:03:42.482Z"
+atualizado: "2026-12-19T12:02:48.242Z"
 nivel: "Intermediário"
 arte: "/assets/artix-strike.webp"
 tags: ["paladin","classe","aqw","good","artix","hybrid"]

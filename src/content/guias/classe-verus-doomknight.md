@@ -1,10 +1,11 @@
 ---
 titulo: "Verus DoomKnight AQW: como pegar a classe passo a passo"
 descricao: "Verus DoomKnight AQW como pegar: veja as 8 quests de A Mysterious Stranger em Termina Temple, requisitos de nível e como funcionam as skills da classe."
+resposta: "Para pegar a Verus DoomKnight, complete em Termina Temple a cadeia de oito quests de A Mysterious Stranger, começando no Level 40 e terminando em Unleash Doom. Depois, compre a classe por 0 AC na loja Verus DoomKnight, no mesmo mapa. Lembre-se do Rank 10 Evil para a quest de Level 70."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-14T12:02:06.807Z"
-atualizado: "2026-12-14T12:02:06.807Z"
+atualizado: "2026-12-19T12:02:51.591Z"
 nivel: "Avançado"
 arte: "/assets/ldonator.webp"
 tags: ["verus doomknight","classe aqw","doomknight","termina temple","a mysterious stranger"]

@@ -1,10 +1,11 @@
 ---
 titulo: "Healer: como conseguir e jogar com a classe no AQW"
 descricao: "Guia da classe Healer no AQW: onde pegar de graça, skills, como recuperar mana, enhancement recomendado e para que serve o Rank 10 em outras classes e quests."
+resposta: "O Healer é uma classe gratuita (0 AC), disponível em locais como Character Creation, Juvania's Shop e Class Hall A. Ele cura aliados com Healing Word e recupera mana ao acertar ou ser atingido por inimigos. Leve-o ao Rank 10 para liberar Acolyte, DoomKnight e Paladin (Class)."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-10T12:26:36.558Z"
-atualizado: "2026-12-10T12:26:36.558Z"
+atualizado: "2026-12-19T12:02:42.243Z"
 nivel: "Iniciante"
 arte: "/assets/artix-air.webp"
 tags: ["healer","classe","aqw","suporte","guia de classe"]

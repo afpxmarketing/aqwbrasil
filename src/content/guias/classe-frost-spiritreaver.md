@@ -1,10 +1,11 @@
 ---
 titulo: "Frost SpiritReaver: como conseguir a classe no AQW"
 descricao: "Guia completo da classe Frost SpiritReaver no AQW: quests Cold Hearted, Cold Blooded e Ice See You, skills, enhancement Wizard/Lucky e como jogar."
+resposta: "A Frost SpiritReaver é recompensa da quest Ice See You, a última da cadeia do Abel no Ice Dungeon (Cold Hearted, Cold Blooded e Ice See You). Você precisa de Level 60 e Rank 10 em Glacera, além de itens como Frost Sigil e Envoy of Kyanos. A quest final pede 9 Ice-Ninth e 15 Glaceran Attunement."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-15T12:02:05.291Z"
-atualizado: "2026-12-15T12:02:05.291Z"
+atualizado: "2026-12-19T12:02:40.486Z"
 nivel: "Avançado"
 arte: "/assets/artix-air.webp"
 tags: ["frost spiritreaver","classe","ice dungeon","glacera","abel","aqw"]

@@ -1,10 +1,11 @@
 ---
 titulo: "Rogue: como conseguir e jogar a classe no AQW"
 descricao: "Guia da classe Rogue no AQW: como pegar de graça, skills, enhancement Thief recomendado e como ela libera o Helmet enhancement Vim, Ether na Forge."
+resposta: "O Rogue custa 0 AC e pode ser pego em locais como Character creation, Metrea's Shop e Training Hall. Use o enhancement Thief e abra a luta com Viper's Kiss, seguido de Opportunity's Strike quando o veneno estiver perto de acabar. Leve a classe até o Rank 10 para usos como a quest do Helmet enhancement."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-10T12:27:38.664Z"
-atualizado: "2026-12-10T12:27:38.664Z"
+atualizado: "2026-12-19T12:02:50.488Z"
 nivel: "Iniciante"
 arte: "/assets/artix-guard.webp"
 tags: ["rogue","classe","aqw","skills","enhancement","vim ether"]

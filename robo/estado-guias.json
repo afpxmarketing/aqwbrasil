@@ -64,12 +64,17 @@
     "classe-frostval-barbarian": "pulado: A página da AQW Wiki sobre Frostval Barbarian é só uma página de desambiguação. Ela lista duas versões da classe, uma de 0 AC e outra de AC, e não traz requisitos, skills, localização, quests nem enhancement. Isso não basta para um guia útil.",
     "forge-cape-enhancements-aqw": "2026-12-18T12:01:50.625Z",
     "praxis-aqw-como-pegar": "2026-12-18T12:02:18.320Z",
-    "ravenous-aqw-como-pegar": "2026-12-18T12:02:59.014Z"
+    "ravenous-aqw-como-pegar": "2026-12-18T12:02:59.014Z",
+    "ano-novo-aqw-evento": "desistiu: nenhuma fonte encontrada",
+    "como-jogar-aqw-no-celular": "desistiu: nenhuma fonte encontrada",
+    "icones-da-interface": "desistiu: nenhuma fonte encontrada",
+    "explorando-o-mundo-de-lore": "pulado: A página Locations da AQW Wiki traz só uma lista de nomes de regiões e mapas, em ordem alfabética. Não diz nada sobre como viajar, como usar /join, como chegar a cada mapa nem o que existe em cada lugar. Isso não sustenta um guia útil sobre explorar Lore e viajar entre mapas sem inventar informação.",
+    "como-upar-rapido-gold-xp": "pulado: A página da AQW Wiki trata do item \"Gold\" (barra de metal, recompensa da quest 'Mine Crafting', usada na 'Glorious Gold Enchantment'), não da moeda do jogo. Não há dados sobre métodos de farm de gold ou XP, mapas, monstros, quests ou boosts. Isso não sustenta um guia sobre como conseguir Gold e XP rápido.",
+    "classe-infinity-knight": "2026-12-19T12:02:06.242Z",
+    "time-emperor-aqw-classe": "2026-12-19T12:02:38.665Z"
   },
   "falhas": {
     "saga-swordhaven-chaos": 1,
-    "ano-novo-aqw-evento": 1,
-    "como-jogar-aqw-no-celular": 1,
-    "icones-da-interface": 1
+    "calendario-eventos-aqw": 1
   }
 }

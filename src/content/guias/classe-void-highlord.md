@@ -1,10 +1,11 @@
 ---
 titulo: "Void Highlord AQW: como pegar a classe e como ela funciona"
 descricao: "Void Highlord AQW como pegar: itens do merge, skills, enhancement Fighter, badge com Tharanak Hrii e as Fiend Shard's Quests que exigem a classe."
+resposta: "Para pegar a Void Highlord, faça o merge no Void Highlord Merge Shop, em Tercessuinotlim, com Roentgenium of Nulgath x15, Void Crystal A x1 e Void Crystal B x1. É uma classe Tank Melee que alterna entre Shackled (defensivo) e Unshackled (ofensivo), e o enhancement recomendado é Fighter."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-13T12:02:13.448Z"
-atualizado: "2026-12-13T12:02:13.448Z"
+atualizado: "2026-12-19T12:02:52.800Z"
 nivel: "Avançado"
 arte: "/assets/ldonator.webp"
 tags: ["void highlord","classe","nulgath","merge shop","aqw"]

@@ -1,10 +1,11 @@
 ---
 titulo: "Warrior: como conseguir e jogar com a classe no AQW"
 descricao: "Guia da classe Warrior no AQW: onde pegar de graça (0 AC), todas as skills, enhancement Fighter, quests que exigem a classe e o que ela destrava."
+resposta: "A Warrior é uma classe corpo a corpo gratuita (0 AC), que você pega na Character Creation ou no Training Hall, entre outros locais. Use o enhancement Fighter e abra a luta com On Guard seguido de Prepared Strike, que causa dano dobrado. Suba até o Rank 10 para liberar DoomKnight e Paladin."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-14T12:04:49.852Z"
-atualizado: "2026-12-14T12:04:49.852Z"
+atualizado: "2026-12-19T12:02:54.985Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["warrior","classe","aqw","iniciante","fighter","tank melee"]

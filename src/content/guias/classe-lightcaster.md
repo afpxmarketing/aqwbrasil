@@ -1,10 +1,11 @@
 ---
 titulo: "LightCaster: como conseguir e jogar a classe no AQW"
 descricao: "LightCaster no AQW: como conseguir a classe pela quest no Celestial Realm, tabela de skills, mana, enhancement Wizard e dicas para jogar de caster."
+resposta: "A LightCaster é uma classe de mago que você obtém como recompensa da quest 'LightCaster Class', ligada ao Celestial Realm e ao NPC Aranx. Ela causa dano mágico de luz, aplica debuffs nos inimigos e cura o grupo com Illuminate. O enhancement recomendado é Wizard."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-15T12:02:42.643Z"
-atualizado: "2026-12-15T12:02:42.643Z"
+atualizado: "2026-12-19T12:02:45.924Z"
 nivel: "Intermediário"
 arte: "/assets/artix-guard.webp"
 tags: ["lightcaster","classe","celestial realm","aranx","caster","enhancement wizard"]

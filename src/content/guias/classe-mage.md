@@ -1,10 +1,11 @@
 ---
 titulo: "Mage: como conseguir a classe e jogar no AQW"
 descricao: "Guia completo da classe Mage no AQW: onde pegar de graça, skills, combos de Fireball e Ice Shard, enhancement Wizard e as quests que exigem a classe."
+resposta: "A Mage custa 0 AC e está disponível na Character creation, Arcana's Shop, Training Hall e outros locais. Ela é uma classe Offensive Caster, e a Wiki recomenda o enhancement Wizard. Para jogar, use Ice Shard antes de Fireball para dobrar o dano e Explosion em alvos com Scorched."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-10T12:27:07.435Z"
-atualizado: "2026-12-10T12:27:07.435Z"
+atualizado: "2026-12-19T12:02:47.017Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["mage","classe","aqw","wizard","sorcerer"]

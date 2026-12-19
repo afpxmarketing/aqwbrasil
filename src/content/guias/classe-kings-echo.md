@@ -1,10 +1,11 @@
 ---
 titulo: "King's Echo AQW: como pegar a classe e como jogar"
 descricao: "King's Echo AQW: como pegar a classe (0 AC, Alteon's Gear no Termina Temple), veja todas as skills, passivas, combo com CORVAK! e o enhancement recomendado."
+resposta: "A King's Echo está à venda em Alteon's Gear, no Termina Temple, por 0 AC, e exige level 80. É uma Power Caster que usa Wizard como enhancement: empilhe Residual Energy com Bolt of Authority, solte CORVAK! com pouca mana para dano máximo e use a Dragon Sword reforçada."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-14T12:03:42.877Z"
-atualizado: "2026-12-14T12:03:42.877Z"
+atualizado: "2026-12-19T12:02:44.515Z"
 nivel: "Intermediário"
 arte: "/assets/artix-strike.webp"
 tags: ["king's echo","classe","aqw","alteon","power caster","termina temple"]
