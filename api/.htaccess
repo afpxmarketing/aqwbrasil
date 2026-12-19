@@ -1,0 +1,6 @@
+# Arquivos internos da API: não podem ser abertos pelo navegador.
+<FilesMatch "^(_.*\.php|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/api/vendor/
+Header always set Cache-Control "no-store, private"
