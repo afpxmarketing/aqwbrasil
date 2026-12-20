@@ -1,10 +1,11 @@
 ---
 titulo: "AQW Storyline: a ordem das sagas da história principal"
 descricao: "Qual a ordem da história do AQW? Veja o guia da AQW storyline saga por saga: Shadows of War, com cada mapa e o comando /join na sequência certa."
+resposta: "A história principal atual do AQW é a saga Shadows of War, organizada pela Artix. A ordem começa em Shadow War (/join shadowwar), passa por Teja, Jinx, Arcangrove, Mahou, Mythsong, Dark Allies e Shadows of Chaos, e termina em ShadowFlame Onslaught e no Shadows of War Finale (/join ruinedcrown)."
 categoria: "missoes"
 jogo: "aqw"
 publicado: "2026-12-12T12:01:53.299Z"
-atualizado: "2026-12-12T12:01:53.299Z"
+atualizado: "2026-12-20T12:01:49.693Z"
 nivel: "Iniciante"
 arte: "/assets/artix-guard.webp"
 tags: ["aqw storyline","ordem da história","shadows of war","sagas aqw","lore","malgor"]

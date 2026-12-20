@@ -1,10 +1,11 @@
 ---
 titulo: "AQW como virar Legion: passo a passo e Legion Tokens"
 descricao: "AQW como virar Legion: requisito para entrar na Undead Legion, onde conseguir Legion Tokens, quests para farmar e lojas onde gastar os tokens."
+resposta: "Segundo a AQW Wiki, o requisito para pegar Legion Tokens, a moeda da Undead Legion, é ter completado a quest 'Fail to the King'. Depois disso, faça quests como 'Legion Loyalty Rewarded' e dê presentes ao Dage the Evil para farmar tokens, que acumulam até 50.000."
 categoria: "missoes"
 jogo: "aqw"
 publicado: "2026-12-11T12:01:45.221Z"
-atualizado: "2026-12-11T12:01:45.221Z"
+atualizado: "2026-12-20T12:01:42.284Z"
 nivel: "Iniciante"
 arte: "/assets/necromancer-guard.webp"
 tags: ["legion token","undead legion","aqw legion","dage the evil","farm de tokens"]

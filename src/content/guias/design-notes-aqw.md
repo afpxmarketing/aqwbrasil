@@ -1,10 +1,11 @@
 ---
 titulo: "AQW Design Notes: o que são e como acompanhar as releases"
 descricao: "Entenda o que são os AQW Design Notes, o ritmo das releases e como acompanhar novidades, eventos, bônus e o calendário da Artix, inclusive pelo AQWBRASIL."
+resposta: "Design Notes são os posts oficiais da Artix em aq.com/gamedesignnotes, onde saem releases, eventos, enquetes da comunidade e promoções. Para acompanhar, abra o post mais recente, consulte o Artix Calendar e as patch notes, e siga as redes sociais da Artix. Confira sempre o post original antes de comprar algo."
 categoria: "iniciantes"
 jogo: "aqw"
 publicado: "2026-12-10T22:36:41.742Z"
-atualizado: "2026-12-10T22:36:41.742Z"
+atualizado: "2026-12-20T12:01:43.913Z"
 nivel: "Iniciante"
 arte: "/assets/artix-air.webp"
 tags: ["aqw design notes","aqw new releases","release aqw","aqw calendar","eventos aqw"]

@@ -1,10 +1,11 @@
 ---
 titulo: "Códigos AQW: como resgatar prêmios (IoDA) de forma oficial"
 descricao: "Códigos AQW: entenda como funciona o resgate oficial de prêmios com IoDA tokens na Manage Account, as regras, os limites e o que não dá para resgatar."
+resposta: "Não existe lista de códigos AQW de 2026: a Artix só oficializa o resgate de prêmios com IoDA tokens. Saia do jogo, abra Manage Account, clique em Awesome Items, use Spend Token, escolha o item e confirme em Get Prize Item. Não há reembolso nem troca depois."
 categoria: "dicas"
 jogo: "aqw"
 publicado: "2026-12-12T12:02:21.478Z"
-atualizado: "2026-12-12T12:02:21.478Z"
+atualizado: "2026-12-20T12:01:37.788Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["códigos aqw","ioda token","resgatar prêmio","manage account","heromart"]

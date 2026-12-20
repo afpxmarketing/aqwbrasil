@@ -1,10 +1,11 @@
 ---
 titulo: "AQW Forge Enhancements: o que são e como desbloquear"
 descricao: "Guia do AQW Forge Enhancements: veja onde fica a Forge, todos os encantamentos de arma, capa e capacete e o que a Wiki diz sobre desbloqueá-los."
+resposta: "A Forge é um mapa de Battleon (/join forge) com três lojas de enhancements: Forge Weapon Enhancements, Forge Cape Enhancements e Forge Helmet Enhancements. Eles dão Enhancement Traits, bônus especiais além dos stats normais. A Wiki não informa requisitos nem preços, então confira as lojas e quests do mapa."
 categoria: "dicas"
 jogo: "aqw"
 publicado: "2026-12-10T22:13:34.380Z"
-atualizado: "2026-12-10T22:13:34.380Z"
+atualizado: "2026-12-20T12:01:48.092Z"
 nivel: "Intermediário"
 arte: "/assets/artix-strike.webp"
 tags: ["forge","enhancements","enhancement traits","cysero","aqw weapon forge"]

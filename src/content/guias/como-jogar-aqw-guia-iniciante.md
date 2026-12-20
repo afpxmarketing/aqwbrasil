@@ -1,10 +1,11 @@
 ---
 titulo: "Como jogar AQW: guia para iniciantes do primeiro dia"
 descricao: "Como jogar AQW do zero: o que fazer depois do tutorial, quais mapas visitar por nível e onde aprender interface, batalha, enhancements e quests."
+resposta: "Comece terminando o tutorial no mapa /breakstone, que leva você a BattleOn ou Yulgars. Depois faça quests de nível baixo nos mapas indicados para o seu nível, como Noobshire (nível 1) e Farm (nível 2), para ganhar ranks, equipamentos e gold. Em caso de dúvida, consulte o Player Handbook oficial."
 categoria: "iniciantes"
 jogo: "aqw"
 publicado: "2026-12-10T22:06:01.730Z"
-atualizado: "2026-12-10T22:06:01.730Z"
+atualizado: "2026-12-20T12:01:39.850Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["como jogar aqw","aqw para iniciantes","guia iniciante","adventure quest worlds","primeiros passos","level up"]

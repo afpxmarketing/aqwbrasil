@@ -1,10 +1,11 @@
 ---
 titulo: "Yami no Ronin: como conseguir e jogar a classe no AQW"
 descricao: "Guia da classe Yami no Ronin no AQW: onde pegar, skills (Batto, Tachi, Jigen Kogeki), passivas, stat model Dodge Melee e enhancement recomendado."
+resposta: "Yami no Ronin é uma classe Dodge Melee obtida como recompensa da quest \"Yami no Ronin\", parte das quests do Dage the Evil, em Dark Ally. Não é vendida. Ela empilha Flash e Revealed com Batto e Kettou, e a Jigen Kogeki consome esses stacks. A Wiki recomenda enhancement Thief e Lucky."
 categoria: "classes"
 jogo: "aqw"
 publicado: "2026-12-15T12:04:14.854Z"
-atualizado: "2026-12-15T12:04:14.854Z"
+atualizado: "2026-12-20T12:01:36.701Z"
 nivel: "Intermediário"
 arte: "/assets/artix-strike.webp"
 tags: ["yami no ronin","classe","aqw","dage the evil","dodge melee"]

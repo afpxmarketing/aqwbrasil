@@ -1,10 +1,11 @@
 ---
 titulo: "Enhancements AQW: tipos, traits e como escolher"
 descricao: "Enhancements AQW: entenda padrões, lojas e enhancement traits (Awe, Forge, Spitfire), veja o que cada trait faz e como escolher com segurança."
+resposta: "Enhancements são melhorias para Weapon, Class, Cape, Helm, Pet e Armor, definidas por um pattern (Fighter, Healer, Hybrid, Lucky, Spellbreaker, Thief, Wizard) e, em alguns casos, por um trait com efeito bônus. Escolha o pattern na loja certa, leia o ganho e a penalidade do trait e confirme tudo no preview do inventário."
 categoria: "iniciantes"
 jogo: "aqw"
 publicado: "2026-12-10T22:23:29.353Z"
-atualizado: "2026-12-10T22:23:29.353Z"
+atualizado: "2026-12-20T12:01:45.539Z"
 nivel: "Intermediário"
 arte: "/assets/artix-air.webp"
 tags: ["enhancements aqw","enhancement traits","encantamento aqw","awe enhancements","forge enhancements"]

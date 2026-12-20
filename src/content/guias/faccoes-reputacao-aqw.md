@@ -1,10 +1,11 @@
 ---
 titulo: "Reputação AQW: facções, ranks e como farmar rep mais rápido"
 descricao: "Entenda a reputação no AQW: como funcionam as facções, quanto rep cada rank exige até o rank 10 e como farmar rep mais rápido com quests diárias."
+resposta: "Reputação (Rep) é o recurso que sobe seu rank dentro de uma Faction e libera itens na loja dela. Ela vem só de quests específicas, e as quests diárias (Daily) rendem mais rep e podem ser feitas uma vez por dia. O rank 10 exige 302,500 Rep no total."
 categoria: "farm"
 jogo: "aqw"
 publicado: "2026-12-11T12:02:20.060Z"
-atualizado: "2026-12-11T12:02:20.060Z"
+atualizado: "2026-12-20T12:01:47.015Z"
 nivel: "Iniciante"
 arte: "/assets/artix-guard.webp"
 tags: ["reputação aqw","factions aqw","rep","facções","rank de facção"]

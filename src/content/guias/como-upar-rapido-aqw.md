@@ -1,10 +1,11 @@
 ---
 titulo: "AQW como upar rápido: XP, classes e boosts"
 descricao: "AQW como upar rápido: veja onde farmar XP, como ranquear classe mais depressa e como empilhar boosts de XP e Class Points sem perder tempo no jogo."
+resposta: "Para upar rápido no AQW, faça quests e enfrente monstros de nível compatível com o seu, mantendo um boost de Experience ativo. Boosts de categorias diferentes (server-wide, consumable e item) se multiplicam. Para ranquear classe, vista a classe certa, use boosts de Class Points e evite monstros 11 ou mais níveis abaixo de você."
 categoria: "farm"
 jogo: "aqw"
 publicado: "2026-12-10T22:35:49.018Z"
-atualizado: "2026-12-10T22:35:49.018Z"
+atualizado: "2026-12-20T12:01:41.184Z"
 nivel: "Iniciante"
 arte: "/assets/artix-strike.webp"
 tags: ["aqw","upar rapido","boosts","class points","experience","iniciante"]
