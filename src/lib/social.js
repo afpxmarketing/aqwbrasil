@@ -86,11 +86,30 @@ async function encaixar(buf, w, h) {
   } else {
     fundo = await sharp(buf).flatten({ background: '#0B0B0D' }).resize(Math.round(w / 4), Math.round(h / 4), { fit: 'cover' }).modulate({ brightness: 0.35 }).blur(6).resize(w, h).jpeg({ quality: 70 }).toBuffer();
   }
-  const margem = transparente ? 0.88 : 1;
-  const frente = await sharp(buf).resize(Math.round(w * margem), Math.round(h * margem), { fit: 'inside', withoutEnlargement: false }).png().toBuffer();
+  // Fundo liso (render da Wiki em branco/cinza): o palco vira a própria cor do fundo,
+  // sem as faixas desfocadas nas laterais.
+  let liso = null;
+  if (!transparente) liso = await corDeFundoLisa(buf);
+  if (liso) fundo = await sharp({ create: { width: w, height: h, channels: 3, background: liso } }).jpeg({ quality: 86 }).toBuffer();
+  const margem = transparente || liso ? 0.9 : 1;
+  const fonte = liso ? await sharp(buf).trim({ background: liso, threshold: 18 }).toBuffer().catch(() => buf) : buf;
+  const frente = await sharp(fonte).resize(Math.round(w * margem), Math.round(h * margem), { fit: 'inside', withoutEnlargement: false }).png().toBuffer();
   const fm = await sharp(frente).metadata();
   const out = await sharp(fundo).composite([{ input: frente, left: Math.round((w - fm.width) / 2), top: Math.round((h - fm.height) / 2) }]).jpeg({ quality: 86 }).toBuffer();
   return uri(out);
+}
+
+// Se as bordas da imagem são de uma cor só (fundo de estúdio), devolve essa cor.
+async function corDeFundoLisa(buf) {
+  const { data, info } = await sharp(buf).flatten({ background: '#ffffff' }).resize(40, 40, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
+  const px = (x, y) => { const i = (y * info.width + x) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
+  const borda = [];
+  for (let k = 0; k < 40; k++) borda.push(px(k, 0), px(k, 39), px(0, k), px(39, k));
+  const media = [0, 1, 2].map((c) => borda.reduce((a, p) => a + p[c], 0) / borda.length);
+  const desvio = Math.sqrt(borda.reduce((a, p) => a + [0, 1, 2].reduce((b, c) => b + (p[c] - media[c]) ** 2, 0), 0) / borda.length / 3);
+  if (desvio > 10) return null;
+  const [r, g, b] = media.map(Math.round);
+  return { r, g, b };
 }
 
 // Hash 8x8 para não repetir a mesma arte em tamanhos diferentes.
@@ -99,6 +118,8 @@ async function assinatura(buf) {
   const media = px.reduce((a, b) => a + b, 0) / px.length;
   return [...px].map((v) => (v > media ? 1 : 0));
 }
+const VAZIAS = new Set('para com uma dos das que por the and of from your all new nova novo novos novas arte imagem visual'.split(' '));
+const palavrasDe = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((p) => p.length > 3 && !VAZIAS.has(p));
 const parecidas = (a, b) => a && b && a.reduce((n, v, i) => n + (v !== b[i] ? 1 : 0), 0) <= 6;
 
 const h = (type, style, children) => ({ type, props: { style, children } });
@@ -226,7 +247,7 @@ export function resumir(s, max) {
     if ((out + f).trim().length > max) break;
     out += f;
   }
-  out = out.trim();
+  out = out.trim().replace(/[^.!?]*:\s*$/, '').trim();
   if (!out) out = s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
   return out;
 }
@@ -267,16 +288,21 @@ export async function planoNoticia(n) {
   // Fotos disponíveis, na mesma ordem que o robô usa no roteiro:
   // capa oficial, imagens do corpo da matéria e fotos extras (post oficial + AQW Wiki).
   const corpoImgs = [...(n.body || '').matchAll(/\]\((\/assets\/conteudo\/[^)\s]+)\)/g)].map((m) => m[1]);
+  const alts = Object.fromEntries([...(n.body || '').matchAll(/!\[([^\]]*)\]\((\/assets\/conteudo\/[^)\s]+)\)/g)].map((m) => [m[2], m[1]]));
   let extras = [];
-  try { extras = JSON.parse(await fs.readFile(path.join(raiz, 'src/data/social/fotos', `${n.id}.json`), 'utf8')).fotos.map((f) => f.src); } catch {}
-  const lista = [d.imagem, ...corpoImgs, ...extras].filter(Boolean);
+  try { extras = JSON.parse(await fs.readFile(path.join(raiz, 'src/data/social/fotos', `${n.id}.json`), 'utf8')).fotos; } catch {}
+  const lista = [
+    d.imagem && { src: d.imagem, legenda: d.imagemAlt || '' },
+    ...corpoImgs.map((src) => ({ src, legenda: alts[src] || '' })),
+    ...extras.map((f) => ({ src: f.src, legenda: f.legenda || '' })),
+  ].filter(Boolean);
   const fotos = [];
-  for (const src of lista) {
+  for (const { src, legenda } of lista) {
     const buf = await carregar(src);
     if (!buf) { fotos.push(null); continue; }
     let sig = null;
     try { sig = await assinatura(buf); } catch {}
-    fotos.push({ src, buf, sig });
+    fotos.push({ src, buf, sig, palavras: palavrasDe(legenda.replace(/\(imagem:[^)]*\)/i, '')) });
   }
   const capa = fotos.find(Boolean)?.buf || null;
 
@@ -290,7 +316,15 @@ export async function planoNoticia(n) {
     const s = brutos[i];
     // imagem: número (0 = capa, 1.. = corpo e extras) ou caminho; se já foi usada, a próxima ainda não usada.
     let f = typeof s.imagem === 'number' ? fotos[s.imagem] : typeof s.imagem === 'string' ? fotos.find((x) => x?.src === s.imagem) : null;
-    if (!f || jaUsada(f)) f = fotos.find((x) => x && !jaUsada(x)) || f || fotos.filter(Boolean)[(i + 1) % Math.max(1, fotos.filter(Boolean).length)];
+    if (!f || jaUsada(f)) {
+      // Sem imagem definida (ou repetida): a que mais combina com o texto do slide
+      // (nome do item/mapa na legenda), senão a próxima ainda não usada.
+      const alvo = palavrasDe(`${s.titulo} ${s.texto}`);
+      const livres = fotos.filter((x) => x && !jaUsada(x));
+      const nota = (x) => x.palavras.filter((p) => alvo.includes(p)).length;
+      const melhor = livres.reduce((a, x) => (nota(x) > (a ? nota(a) : 0) ? x : a), null);
+      f = melhor || livres[0] || f || fotos.filter(Boolean)[(i + 1) % Math.max(1, fotos.filter(Boolean).length)];
+    }
     if (f) usadas.push(f);
     slides.push({ titulo: s.titulo, texto: s.texto, foto: f?.buf || capa });
   }
