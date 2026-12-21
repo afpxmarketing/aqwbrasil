@@ -9,6 +9,7 @@ export function GET() {
   return new Response(`User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /social/
 Disallow: /api/
 Disallow: /conta/
 Disallow: /entrar/

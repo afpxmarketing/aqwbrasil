@@ -46,6 +46,14 @@ jobs:
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
         run: node robo/videos.mjs
 
+      - name: Escrever os carrosséis e posts do X das notícias novas
+        id: social
+        if: github.event_name != 'push'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: node robo/social.mjs
+
       - name: Atualizar a ficha do Ldonator (character page)
         id: ficha
         if: github.event_name != 'push'
@@ -56,7 +64,7 @@ jobs:
       # Só reconstrói o site quando há novidade (ou em edição manual).
       - name: Gerar o site
         id: build
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.coleta.outputs.novas != '0' || steps.videos.outputs.videos != '0' || steps.ficha.outputs.ficha == '1'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.coleta.outputs.novas != '0' || steps.videos.outputs.videos != '0' || steps.ficha.outputs.ficha == '1' || steps.social.outputs.social != '0'
         continue-on-error: true
         run: npm run build
 
