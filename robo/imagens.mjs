@@ -102,7 +102,8 @@ export function ilustrarPorEntidades(md, entidades, max = 3) {
     if (n >= max || !e.imagem) continue;
     if ([...usadas].some((u) => u.includes(e.imagem))) continue;
     const re = new RegExp(`\\b${e.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
-    const i = blocos.findIndex((b, k) => k > 0 && re.test(b) && !/^(#|\||!\[|>)/.test(b.trim()) && !/^\s*[-*\d]/.test(b));
+    // Pode ser parágrafo ou lista (itens de shop costumam vir em lista); a imagem entra depois do bloco.
+    const i = blocos.findIndex((b, k) => k > 0 && re.test(b) && !/^(#|\||!\[|>)/.test(b.trim()));
     if (i < 0) continue;
     // não encostar duas imagens
     if ((blocos[i + 1] || '').startsWith('![') || (blocos[i - 1] || '').startsWith('![')) continue;
