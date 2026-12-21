@@ -1,0 +1,15 @@
+{
+  "selo": "TESTAMOS",
+  "tituloCapa": "Launcher 9.3.0: o AQW ficou muito mais rápido",
+  "chamada": "Battleon lotado, gráfico no High e zero travada. Veja o que mudou e como baixar com segurança.",
+  "slides": [
+    { "titulo": "Battleon cheio, zero travada", "texto": "Testamos o novo Artix Games Launcher no pior cenário: Battleon lotado no Frostval, gráfico no High. O jogo rodou fluido do começo ao fim, sem engasgos.", "imagem": 0 },
+    { "titulo": "O que o launcher traz", "texto": "Mais FPS, suporte a placa de vídeo, opção Smooth Motion e versão para Android. E não é port: você entra com a mesma conta de sempre.", "imagem": 0 },
+    { "titulo": "Novidades da versão 9.3.0", "texto": "Atualização automática no Windows, Mac, Linux e Android, versão de Mac certificada pela Apple e menos uso de memória. Deu problema? Volte para a anterior em Versions.", "imagem": 0 },
+    { "titulo": "Baixe só pelo site da Artix", "texto": "Use apenas a página oficial do launcher. Nunca baixe por link de Discord, vídeo ou site desconhecido: launcher modificado é golpe conhecido para roubar conta.", "imagem": 0 },
+    { "titulo": "Vale instalar?", "texto": "Se o seu AQW trava em mapa cheio, instale hoje. É grátis, usa a sua conta e ainda é versão de teste: achou bug, reporte em Bugs.Artix.com.", "imagem": 0 }
+  ],
+  "legenda": "⚡ Testamos o novo launcher da Artix e o AQW voou.\n\nBattleon lotado, gráfico no High, zero travada.\nMais FPS, suporte a GPU e versão para Android, com a mesma conta de sempre.\nArraste e veja como baixar sem cair em golpe.\n\n👉 Matéria completa no link da bio.\n\n#AQWBrasil #AQW #AQWorlds #ArtixGames",
+  "x": "Testei o launcher novo da Artix com Battleon lotado no gráfico High e não travou uma vez. Se teu AQW sofre em mapa cheio, vale instalar hoje. Só baixa pelo site oficial, launcher modificado é golpe.",
+  "hashtags": ["#AQWBrasil", "#AQW", "#AQWorlds", "#ArtixGames"]
+}
