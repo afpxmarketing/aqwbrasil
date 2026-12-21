@@ -51,19 +51,22 @@ jobs:
         if: github.event_name != 'push'
         run: node robo/charpage.mjs
 
+      # Gera o site ANTES de salvar: se uma matéria nova quebrar o build,
+      # ela é descartada e a main continua saudável.
+      # Só reconstrói o site quando há novidade (ou em edição manual).
+      - name: Gerar o site
+        id: build
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.coleta.outputs.novas != '0' || steps.videos.outputs.videos != '0' || steps.ficha.outputs.ficha == '1'
+        continue-on-error: true
+        run: npm run build
+
       - name: Salvar matérias no repositório
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.build.outcome != 'failure'
         run: |
           git config user.name "robo-aqwbrasil"
           git config user.email "robo@users.noreply.github.com"
           git add -A src/data src/content/noticias src/content/videos public/assets/conteudo robo/estado.json robo/novas.json robo/estado-videos.json robo/novas-videos.json
           git diff --cached --quiet || (git commit -m "Notícias: ${{ steps.coleta.outputs.novas }} | Vídeos: ${{ steps.videos.outputs.videos }}" && git pull --rebase && git push)
-
-      # Só reconstrói o site quando há novidade (ou em edição manual).
-      - name: Gerar o site
-        id: build
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.coleta.outputs.novas != '0' || steps.videos.outputs.videos != '0' || steps.ficha.outputs.ficha == '1'
-        run: npm run build
 
       - name: Entregar no ramo "site" (a Hostinger publica dele)
         if: steps.build.outcome == 'success'
@@ -79,7 +82,13 @@ jobs:
           commit_message: Site atualizado
 
       - name: Avisar Bing, IAs e Google
-        if: (steps.coleta.outputs.novas != '0' && steps.coleta.outputs.novas != '') || (steps.videos.outputs.videos != '0' && steps.videos.outputs.videos != '')
+        if: steps.build.outcome == 'success' && ((steps.coleta.outputs.novas != '0' && steps.coleta.outputs.novas != '') || (steps.videos.outputs.videos != '0' && steps.videos.outputs.videos != ''))
         run: |
           sleep 60   # dá tempo da Hostinger publicar
           npm run avisar
+
+      - name: Build quebrou
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "::error::O build quebrou. Se foi uma matéria nova do robô, nada foi salvo na main e o site segue no ar. Se foi um push manual, corrija o arquivo citado no log acima."
+          exit 1
