@@ -1,0 +1,120 @@
+// Robô de redes sociais: para cada notícia nova, escreve o roteiro do
+// carrossel do Instagram e o post do X (src/data/social/<slug>.json).
+// As artes saem no build (src/pages/social/) e a fila completa fica em
+// /social/fila.json, de onde o agendador da mLabs lê.
+//
+// Sem ANTHROPIC_API_KEY o robô não faz nada: o build monta um carrossel
+// a partir dos subtítulos da matéria, então nenhuma notícia fica sem arte.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { SITE, JOGOS } from '../site.config.mjs';
+
+const MODELO = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
+const PASTA_NOT = 'src/content/noticias';
+const PASTA_SOC = 'src/data/social';
+const DIAS = 4;        // só notícias recentes (não refaz o arquivo antigo)
+const MAX_POR_RODADA = 6;
+
+const INSTRUCOES = `
+Você é o social media do ${SITE.nome}, portal brasileiro de fãs (NÃO oficial) de AdventureQuest Worlds, AQ3D e AQWorlds: Infinity.
+Transforme a matéria abaixo em:
+1) um carrossel do Instagram (capa + 4 a 6 slides de conteúdo; o slide final com "link na bio" é automático, não escreva);
+2) a legenda do Instagram;
+3) um post orgânico para o X (Twitter).
+
+REGRAS
+- Português do Brasil, de jogador pra jogador, animado e preciso. Gírias leves da comunidade (farmar, drop, rare, upar, AC) sem forçar.
+- Nomes de itens, classes, mapas, NPCs e eventos ficam em inglês, como no jogo. Comandos como /join CapellaPeak ficam exatos.
+- Nunca invente nada que não esteja na matéria. Datas, preços e níveis exatamente como na matéria.
+- Nunca fale como se fosse a Artix ("lançamos", "nosso jogo"). Somos o portal que noticia.
+- Cada slide conta UMA coisa útil (o quê, como pegar, onde, até quando, vale a pena?). Nada de enrolação.
+- Slide: "titulo" até 45 caracteres; "texto" de 110 a 200 caracteres, frases completas, sem markdown, sem hashtags, sem emoji.
+- "imagem": número da imagem da lista que melhor ilustra o slide (0 é a capa oficial). Varie as imagens; repita só se não houver outra.
+- O último slide de conteúdo responde "vale a pena?" / "o que fazer agora" com a dica prática do portal.
+- Capa: "selo" curtinho em maiúsculas (até 22 caracteres, ex.: "EVENTO NOVO", "RARE NOVO", "CLASSE NOVA", "ATUALIZAÇÃO"); "tituloCapa" até 60 caracteres, chamativo e verdadeiro; "chamada" até 110 caracteres que dá vontade de arrastar.
+- Legenda: gancho na 1ª linha (até 90 caracteres), 2 a 4 linhas curtas com o essencial, a frase "👉 Matéria completa no link da bio." e, na última linha, as hashtags. Pode usar até 3 emojis.
+- Hashtags: 3 a 5, específicas (ex.: #AQW #AQWorlds #Frostval). Inclua sempre #AQWBrasil.
+- X: até 220 caracteres, SEM link (o robô coloca), SEM hashtags (o robô coloca). Soa como comentário de alguém da comunidade: uma opinião, uma dica ou uma pergunta, não um resumo burocrático. No máximo 1 emoji.
+
+Responda APENAS com JSON válido:
+{"selo":"...","tituloCapa":"...","chamada":"...","slides":[{"titulo":"...","texto":"...","imagem":0}],"legenda":"...","x":"...","hashtags":["#AQWBrasil"]}
+`.trim();
+
+function frontmatter(txt) {
+  const m = txt.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) return null;
+  const dados = {};
+  for (const linha of m[1].split('\n')) {
+    const i = linha.indexOf(':');
+    if (i < 0) continue;
+    const k = linha.slice(0, i).trim();
+    let v = linha.slice(i + 1).trim();
+    try { v = JSON.parse(v); } catch {}
+    dados[k] = v;
+  }
+  return { dados, corpo: m[2] };
+}
+
+async function existe(p) { try { await fs.access(p); return true; } catch { return false; } }
+
+async function escrever(slug, dados, corpo) {
+  const imagens = [dados.imagem, ...[...corpo.matchAll(/!\[([^\]]*)\]\((\/assets\/conteudo\/[^)\s]+)\)/g)].map((m) => `${m[2]} (${m[1]})`)].filter(Boolean);
+  const entrada = `
+Jogo: ${JOGOS[dados.jogo]?.nomeLongo || dados.jogo}
+Título: ${dados.titulo}
+Descrição: ${dados.descricao}
+
+Imagens disponíveis:
+${imagens.map((u, i) => `${i}: ${u}`).join('\n')}
+
+Matéria:
+${corpo.replace(/!\[[^\]]*\]\([^)]*\)/g, '').slice(0, 9000)}
+`.trim();
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: MODELO, max_tokens: 2500, system: INSTRUCOES, messages: [{ role: 'user', content: entrada }] }),
+  });
+  if (!r.ok) throw new Error(`API ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const j = await r.json();
+  const txt = j.content.map((c) => c.text || '').join('');
+  const json = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+  if (!Array.isArray(json.slides) || json.slides.length < 3) throw new Error('roteiro sem slides suficientes');
+  json.slides = json.slides.slice(0, 6).map((s) => ({
+    titulo: String(s.titulo || '').slice(0, 60),
+    texto: String(s.texto || '').slice(0, 240),
+    imagem: Number.isInteger(s.imagem) && s.imagem >= 0 && s.imagem < imagens.length ? s.imagem : undefined,
+  }));
+  json.x = String(json.x || '').replace(/https?:\/\/\S+/g, '').replace(/#\S+/g, '').trim().slice(0, 230);
+  json.hashtags = [...new Set(['#AQWBrasil', ...(json.hashtags || []).filter((t) => /^#\w+$/u.test(t))])].slice(0, 5);
+  json.geradoEm = new Date().toISOString();
+  await fs.writeFile(path.join(PASTA_SOC, `${slug}.json`), JSON.stringify(json, null, 2) + '\n');
+}
+
+async function main() {
+  const saida = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFile(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+  if (!process.env.ANTHROPIC_API_KEY) { console.log('Sem ANTHROPIC_API_KEY: carrosséis usam o texto da matéria.'); await saida('social', 0); return; }
+  await fs.mkdir(PASTA_SOC, { recursive: true });
+  const limite = Date.now() - DIAS * 864e5;
+  const arquivos = (await fs.readdir(PASTA_NOT)).filter((f) => f.endsWith('.md')).sort().reverse();
+  let feitos = 0;
+  for (const f of arquivos) {
+    if (feitos >= MAX_POR_RODADA) break;
+    const slug = f.replace(/\.md$/, '');
+    if (await existe(path.join(PASTA_SOC, `${slug}.json`))) continue;
+    const fm = frontmatter(await fs.readFile(path.join(PASTA_NOT, f), 'utf8'));
+    if (!fm || fm.dados.oculto === true) continue;
+    if (new Date(fm.dados.data).getTime() < limite) continue;
+    try {
+      await escrever(slug, fm.dados, fm.corpo);
+      feitos++;
+      console.log(`roteiro social: ${slug}`);
+    } catch (e) {
+      console.log(`falhou ${slug}: ${e.message}`);
+    }
+  }
+  console.log(`${feitos} roteiro(s) novo(s).`);
+  await saida('social', feitos);
+}
+
+main().catch((e) => { console.error(e); process.exit(0); });
