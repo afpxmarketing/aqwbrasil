@@ -344,8 +344,8 @@ async function salvar(tema, g, paginas) {
     atualizado: agora,
     ...(nivel && { nivel }),
     arte,
-    tags: (g.tags || []).slice(0, 6),
-    faq: (g.faq || []).slice(0, 5),
+    tags: lista(g.tags).filter((t) => typeof t === 'string' && t.trim()).map((t) => t.trim().toLowerCase()).slice(0, 6),
+    faq: lista(g.faq).filter((f) => f && typeof f.p === 'string' && typeof f.r === 'string').slice(0, 5),
     fontes: paginas.map((p) => (p.url.includes('wikidot.com')
       ? { nome: `AQW Wiki: ${p.titulo || p.url.split('/').pop()}`, url: p.url, licenca: 'CC BY-SA 3.0' }
       : { nome: `Artix: ${(p.titulo || p.url).slice(0, 80)}`, url: p.url })),
@@ -353,6 +353,14 @@ async function salvar(tema, g, paginas) {
   const yaml = Object.entries(fm).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
   await fs.mkdir(PASTA, { recursive: true });
   await fs.writeFile(path.join(PASTA, `${tema.id}.md`), `---\n${yaml}\n---\n\n${g.corpo.replace(/\n{3,}/g, '\n\n').trim()}\n`);
+}
+
+// A IA às vezes devolve listas como texto (ex.: "[\"hero"), o que quebra o build do site inteiro.
+function lista(v) {
+  if (Array.isArray(v)) return v;
+  if (typeof v !== 'string') return [];
+  try { const j = JSON.parse(v); if (Array.isArray(j)) return j; } catch {}
+  return v.replace(/[\[\]"]/g, '').split(',').map((t) => t.trim()).filter(Boolean);
 }
 
 async function lerJson(arq, padrao) {

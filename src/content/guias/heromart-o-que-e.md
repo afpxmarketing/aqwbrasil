@@ -8,7 +8,7 @@ publicado: "2026-12-20T12:01:33.462Z"
 atualizado: "2026-12-20T12:01:33.462Z"
 nivel: "Iniciante"
 arte: "/assets/artix-air.webp"
-tags: "[\"hero"
+tags: ["heromart", "mapas", "timelock key", "lojas", "event hub"]
 faq: [{"p":"Como entrar no HeroMart no AQW?","r":"Digite /join heromart no chat ou use o botão 'HeroMart' do NPC Stryche no Event Hub, segundo a AQW Wiki. O mapa comporta até 6 jogadores por sala."},{"p":"Quais NPCs ficam no HeroMart?","r":"A AQW Wiki lista dois NPCs no mapa: Kityana e Stryche. Stryche também tem quests, listadas como Stryche's Quests."},{"p":"Quais lojas existem no HeroMart?","r":"Há lojas Timelock Key de 2011 a 2025, as lojas 2019 Consumables e 2020 Consumables, a HeroMart AC Shop e a HeroPoints Merge."},{"p":"Por que aparece 'The building is under construction' no HeroMart?","r":"A AQW Wiki registra que, ao chegar perto do prédio em uma das versões antigas do mapa, o jogo mostra essa mensagem. A Wiki não explica o motivo além disso."},{"p":"Tem monstros para enfrentar no HeroMart?","r":"Não. A AQW Wiki indica N/A para monstros no mapa."}]
 fontes: [{"nome":"AQW Wiki: HeroMart","url":"http://aqwwiki.wikidot.com/heromart","licenca":"CC BY-SA 3.0"}]
 capa: "/assets/guias/heromart-o-que-e.webp"
