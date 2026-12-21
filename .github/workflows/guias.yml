@@ -44,17 +44,22 @@ jobs:
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
         run: node robo/resposta-rapida.mjs
 
+      # Gera o site ANTES de salvar: se um guia novo quebrar o build,
+      # ele é descartado e a main continua saudável (em 20/12/2026 um guia
+      # com tags quebradas derrubou todos os robôs por um dia inteiro).
+      - name: Gerar o site
+        id: build
+        if: (steps.guias.outputs.guias != '0' && steps.guias.outputs.guias != '') || (steps.respostas.outputs.respostas != '0' && steps.respostas.outputs.respostas != '')
+        continue-on-error: true
+        run: npm run build
+
       - name: Salvar guias no repositório
+        if: steps.build.outcome == 'success'
         run: |
           git config user.name "robo-aqwbrasil"
           git config user.email "robo@users.noreply.github.com"
           git add src/content/guias public/assets/guias public/assets/conteudo robo/estado-guias.json robo/novas-guias.json
           git diff --cached --quiet || (git commit -m "Guias: ${{ steps.guias.outputs.guias }} novo(s), ${{ steps.respostas.outputs.respostas }} resposta(s) rápida(s)" && git pull --rebase && git push)
-
-      - name: Gerar o site
-        id: build
-        if: (steps.guias.outputs.guias != '0' && steps.guias.outputs.guias != '') || (steps.respostas.outputs.respostas != '0' && steps.respostas.outputs.respostas != '')
-        run: npm run build
 
       - name: Entregar no ramo "site" (a Hostinger publica dele)
         if: steps.build.outcome == 'success'
@@ -74,3 +79,9 @@ jobs:
         run: |
           sleep 60
           npm run avisar
+
+      - name: Build quebrou (nada foi salvo)
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "::error::Um guia novo quebrou o build. Nada foi salvo na main e o site segue no ar; os guias voltam para a fila na próxima rodada."
+          exit 1

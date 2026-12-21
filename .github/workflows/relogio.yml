@@ -49,6 +49,12 @@ jobs:
               echo "$agora raridade"
               gh workflow run raridade.yml -R "$REPO" --ref main || echo "falhou ao disparar raridade"
             fi
+            # AQWdle (base de classes): segundas às 6h UTC. O schedule próprio
+            # dele não disparou em 21/12/2026, então o relógio garante.
+            if [ "$(date -u +%u)" = "1" ] && [ "$hora" = "06" ] && [ "$minuto" -lt 15 ]; then
+              echo "$agora aqwdle"
+              gh workflow run aqwdle.yml -R "$REPO" --ref main || echo "falhou ao disparar aqwdle"
+            fi
             # Dorme até o próximo quarto de hora (:00, :15, :30, :45).
             sleep $(( 900 - $(date +%s) % 900 + 5 ))
           done
