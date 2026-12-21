@@ -410,16 +410,6 @@ img{max-width:100%}
 .capa-video-info h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .capa-video-canal{margin:0;font-size:14px;color:var(--silver)}
 .capa-video-canal a{color:#f3ead6}
-.capa-noticia{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;padding:10px;border-radius:var(--r-g);background:rgba(12,11,18,.62);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
-.capa-noticia:hover{border-color:var(--cor);transform:translateY(-2px)}
-.capa-noticia:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
-.capa-noticia-midia{position:relative;display:block;aspect-ratio:16/10;border-radius:calc(var(--r-g) - 6px);overflow:hidden}
-.capa-noticia-midia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.capa-noticia-texto{display:flex;flex-direction:column;gap:4px;min-width:0}
-.capa-noticia-rotulo{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--cor)}
-.capa-noticia-rotulo .ponto{width:8px;height:8px;border-radius:50%;background:var(--cor);box-shadow:0 0 10px var(--cor)}
-.capa-noticia-titulo{font-family:'Eagle Lake',serif;font-size:clamp(16px,1.5vw,20px);line-height:1.25;color:#fff7e6}
-.capa-noticia-ler{font-size:13px;color:var(--gold-light)}
 @media (max-width:1100px){.capa-grade{grid-template-columns:1fr minmax(0,600px) 1fr}}
 @media (max-width:860px){
   .capa-grade{grid-template-columns:1fr 1fr}
@@ -427,7 +417,6 @@ img{max-width:100%}
 }
 @media (max-width:560px){
   .capa-video{padding:8px}
-  .capa-noticia{grid-template-columns:96px 1fr;gap:10px}
 }
 .capa-centro{margin:84px 0 32px}
 @media (max-width:860px){.capa-centro{margin:16px 0 8px}}
@@ -805,3 +794,32 @@ img{max-width:100%}
 .capa-avaliar input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .capa-avaliar .btn{white-space:nowrap}
 @media (max-width:640px){.capa-avaliar{grid-template-columns:1fr auto;padding:12px}.capa-avaliar-texto{grid-column:1/-1}}
+
+/* Última notícia: faixa de "plantão" entre o Avaliador e o vídeo.
+   Fica acima da dobra no celular e no desktop sem roubar o foco do vídeo. */
+.capa-noticia{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-height:64px;padding:8px 14px 8px 8px;border-radius:var(--r-g);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--cor) 22%,rgba(12,11,18,.82)),rgba(12,11,18,.78) 55%);
+  border-color:color-mix(in srgb,var(--cor) 55%,transparent);box-shadow:inset 4px 0 0 var(--cor),0 10px 28px rgba(0,0,0,.35);
+  text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.capa-noticia:hover{border-color:var(--cor);transform:translateY(-1px)}
+.capa-noticia:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
+.capa-noticia-midia{position:relative;display:block;width:96px;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
+.capa-noticia-midia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa-noticia-texto{display:flex;flex-direction:column;gap:3px;min-width:0}
+.capa-noticia-rotulo{display:flex;align-items:center;gap:6px;font:700 11px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--cor);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capa-noticia-rotulo time{text-transform:none;letter-spacing:0;font-weight:600;color:var(--silver)}
+.capa-noticia-rotulo .ponto{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cor);box-shadow:0 0 10px var(--cor)}
+.ponto-vivo{animation:ponto-vivo 1.6s ease-out infinite}
+@keyframes ponto-vivo{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cor) 70%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.capa-noticia-titulo{font-family:'Eagle Lake',serif;font-size:clamp(15px,1.4vw,18px);line-height:1.25;color:#fff7e6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.capa-noticia-ler{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;font:700 13px/1 var(--body);color:var(--gold-light);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);white-space:nowrap}
+.capa-noticia:hover .capa-noticia-ler{background:rgba(255,255,255,.06)}
+@media (max-width:560px){
+  .capa-noticia{grid-template-columns:72px 1fr;gap:10px;padding:8px 10px 8px 8px}
+  .capa-noticia-midia{width:72px;aspect-ratio:1}
+  .capa-noticia-ler,.capa-noticia-jogo{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ponto-vivo{animation:none}}
+/* Selo "Mais recente" no primeiro cartão de Últimas notícias */
+.card-midia .card-selo{position:absolute;right:12px;top:12px;z-index:3}
+@media (min-width:861px){.capa-centro{margin-top:36px}}

@@ -17,6 +17,10 @@ const fixada = todas.find((n) => n.data.destaque && Date.now() - n.data.data.get
 const lista = fixada ? [fixada, ...todas.filter((n) => n !== fixada)] : todas;
 const [manchete, ...resto] = lista;
 const jm = manchete ? JOGOS[manchete.data.jogo] : JOGOS.aqw;
+// Até 6h: "Acabou de sair" com ponto pulsando. Fora de hoje, mostra a data junto da hora.
+const recente = manchete && Date.now() - manchete.data.data.getTime() < 6 * 36e5;
+const hojeBR = (d) => d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+const quando = (d) => (hojeBR(d) === hojeBR(new Date()) ? `hoje, ${hora(d)}` : `${dataCurta(d)}, ${hora(d)}`);
 const contagem = (slug) => lista.filter((n) => n.data.jogo === slug).length;
 const todos = await todosVideos();
 const videoTopo = todos.find((v) => !v.data.curto) || todos[0];
@@ -37,6 +41,18 @@ const guias = (await todosGuias()).slice(0, 4);
           <input id="capa-nick" name="nick" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Nome do seu personagem" required />
           <button class="btn primary" type="submit">Avaliar</button>
         </form>
+        {manchete && (
+          <a class="vidro capa-noticia" href={urlNoticia(manchete)} style={`--cor:${jm.cor}`}>
+            <span class="capa-noticia-midia cena" style={`--cena:url(${jm.cena}-960.webp);--cena-sm:url(${jm.cena}-960.webp)`}>
+              {manchete.data.imagem && <img src={manchete.data.imagem} alt="" width="128" height="80" decoding="async" referrerpolicy="no-referrer" />}
+            </span>
+            <span class="capa-noticia-texto">
+              <span class="capa-noticia-rotulo"><span class={recente ? 'ponto ponto-vivo' : 'ponto'} aria-hidden="true"></span><span data-rotulo-tempo>{recente ? 'Acabou de sair' : 'Última notícia'}</span><span class="capa-noticia-jogo"> · {jm.nome}</span> · <time datetime={manchete.data.data.toISOString()}>{quando(manchete.data.data)}</time></span>
+              <span class="capa-noticia-titulo">{manchete.data.titulo}</span>
+            </span>
+            <span class="capa-noticia-ler" aria-hidden="true">Ler <span>›</span></span>
+          </a>
+        )}
         {videoTopo ? (
           <article class="vidro capa-video" style={`--cor:${jv.cor}`} aria-labelledby="titulo-video">
             <p class="capa-tags"><span class="pill pill-novo">Vídeo novo da comunidade</span><span class="pill pill-jogo">{jv.nome}</span></p>
@@ -47,29 +63,17 @@ const guias = (await todosGuias()).slice(0, 4);
             </div>
           </article>
         ) : null}
-        {manchete && (
-          <a class="vidro capa-noticia" href={urlNoticia(manchete)} style={`--cor:${jm.cor}`}>
-            <span class="capa-noticia-midia cena" style={`--cena:url(${jm.cena}-960.webp);--cena-sm:url(${jm.cena}-960.webp)`}>
-              {manchete.data.imagem && <img src={manchete.data.imagem} alt="" decoding="async" referrerpolicy="no-referrer" />}
-            </span>
-            <span class="capa-noticia-texto">
-              <span class="capa-noticia-rotulo"><span class="ponto" aria-hidden="true"></span>Última notícia · {jm.nome} · {hora(manchete.data.data)}</span>
-              <span class="capa-noticia-titulo">{manchete.data.titulo}</span>
-              <span class="capa-noticia-ler">Ler a matéria ›</span>
-            </span>
-          </a>
-        )}
       </div>
       <img class="capa-heroi capa-dir" src="/assets/artix-salto-20261210.webp" alt="Artix" width="1103" height="1426" decoding="async" />
     </div>
   </section>
 
   <div class="wrap">
-    {resto.length > 0 && (
+    {lista.length > 1 && (
       <nav class="vidro recentes" aria-label="Mais recentes">
         <span class="recentes-rotulo">Últimas</span>
         <ul>
-          {resto.slice(0, 6).map((n) => (
+          {lista.slice(0, 6).map((n) => (
             <li style={`--cor:${JOGOS[n.data.jogo].cor}`}><span class="ponto" aria-hidden="true"></span><time datetime={n.data.data.toISOString()}>{hora(n.data.data)}</time><a href={urlNoticia(n)}>{n.data.titulo}</a></li>
           ))}
         </ul>
@@ -121,9 +125,9 @@ const guias = (await todosGuias()).slice(0, 4);
     <div class="layout">
       <section class="secao" aria-labelledby="t-ultimas">
         <div class="secao-topo"><h2 id="t-ultimas">Últimas notícias</h2><a href="/noticias/">Ver todas ›</a></div>
-        {resto.length ? (
+        {lista.length ? (
           <div class="grade-cards">
-            {resto.slice(0, 7).map((n, i) => <Cartao n={n} destaque={i === 0} />)}
+            {lista.slice(0, 7).map((n, i) => <Cartao n={n} destaque={i === 0} selo={i === 0 ? (recente ? 'Acabou de sair' : 'Mais recente') : ''} />)}
           </div>
         ) : <p class="muted">As próximas notícias aparecem aqui.</p>}
       </section>
@@ -178,6 +182,20 @@ const guias = (await todosGuias()).slice(0, 4);
       </div>
     </section>
   </div>
+  <script is:inline>
+    // O site é gerado de tempos em tempos: corrige "Acabou de sair" e "hoje" pelo relógio de quem visita.
+    (function () {
+      var t = document.querySelector('.capa-noticia time'); if (!t) return;
+      var d = new Date(t.getAttribute('datetime')), velho = Date.now() - d.getTime() >= 6 * 36e5;
+      var dia = function (x) { return x.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }); };
+      var h = d.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+      t.textContent = dia(d) === dia(new Date()) ? 'hoje, ' + h : d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'short' }).replace('.', '') + ', ' + h;
+      if (!velho) return;
+      document.querySelector('[data-rotulo-tempo]').textContent = 'Última notícia';
+      var p = document.querySelector('.capa-noticia .ponto-vivo'); if (p) p.classList.remove('ponto-vivo');
+      var s = document.querySelector('.card-selo'); if (s) s.textContent = 'Mais recente';
+    })();
+  </script>
   <script is:inline>
     fetch('/api/ranking.php').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       var ol = document.querySelector('[data-top]'); ol.replaceChildren();
