@@ -75,12 +75,31 @@ async function cobrir(buf, w, h, { escurecer = 1, desfocar = 0, posicao = 'atten
 // Encaixa a imagem inteira (contain) sobre um fundo desfocado da própria imagem:
 // nada de cortar item, personagem ou texto da arte oficial.
 async function encaixar(buf, w, h) {
-  const fundo = await sharp(buf).resize(Math.round(w / 4), Math.round(h / 4), { fit: 'cover' }).modulate({ brightness: 0.35 }).blur(6).resize(w, h).jpeg({ quality: 70 }).toBuffer();
-  const frente = await sharp(buf).resize(w, h, { fit: 'inside', withoutEnlargement: false }).png().toBuffer();
+  const meta = await sharp(buf).metadata();
+  const st = meta.hasAlpha ? await sharp(buf).stats() : null;
+  const transparente = st ? st.channels[3]?.min < 250 : false;
+  let fundo;
+  if (transparente) {
+    // Render de item da Wiki (fundo transparente): palco escuro com brilho dourado.
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><radialGradient id="g" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#5a4320"/><stop offset=".55" stop-color="#1C1C20"/><stop offset="1" stop-color="#0B0B0D"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
+    fundo = await sharp(Buffer.from(svg)).jpeg({ quality: 80 }).toBuffer();
+  } else {
+    fundo = await sharp(buf).flatten({ background: '#0B0B0D' }).resize(Math.round(w / 4), Math.round(h / 4), { fit: 'cover' }).modulate({ brightness: 0.35 }).blur(6).resize(w, h).jpeg({ quality: 70 }).toBuffer();
+  }
+  const margem = transparente ? 0.88 : 1;
+  const frente = await sharp(buf).resize(Math.round(w * margem), Math.round(h * margem), { fit: 'inside', withoutEnlargement: false }).png().toBuffer();
   const fm = await sharp(frente).metadata();
   const out = await sharp(fundo).composite([{ input: frente, left: Math.round((w - fm.width) / 2), top: Math.round((h - fm.height) / 2) }]).jpeg({ quality: 86 }).toBuffer();
   return uri(out);
 }
+
+// Hash 8x8 para não repetir a mesma arte em tamanhos diferentes.
+async function assinatura(buf) {
+  const px = await sharp(buf).flatten({ background: '#000' }).resize(8, 8, { fit: 'fill' }).greyscale().raw().toBuffer();
+  const media = px.reduce((a, b) => a + b, 0) / px.length;
+  return [...px].map((v) => (v > media ? 1 : 0));
+}
+const parecidas = (a, b) => a && b && a.reduce((n, v, i) => n + (v !== b[i] ? 1 : 0), 0) <= 6;
 
 const h = (type, style, children) => ({ type, props: { style, children } });
 const img = (src, w, hh, style = {}) => ({ type: 'img', props: { src, width: w, height: hh, style: { width: w, height: hh, ...style } } });
@@ -245,21 +264,35 @@ export async function planoNoticia(n) {
   const derivado = derivar(n.body || '', d);
   const r = roteiro?.slides?.length ? roteiro : null;
 
-  // Fotos disponíveis: capa oficial + imagens do corpo, na ordem.
+  // Fotos disponíveis, na mesma ordem que o robô usa no roteiro:
+  // capa oficial, imagens do corpo da matéria e fotos extras (post oficial + AQW Wiki).
   const corpoImgs = [...(n.body || '').matchAll(/\]\((\/assets\/conteudo\/[^)\s]+)\)/g)].map((m) => m[1]);
-  const fotos = [d.imagem, ...corpoImgs].filter(Boolean);
-  const capa = (await carregar(d.imagem)) || (await carregar(corpoImgs[0]));
+  let extras = [];
+  try { extras = JSON.parse(await fs.readFile(path.join(raiz, 'src/data/social/fotos', `${n.id}.json`), 'utf8')).fotos.map((f) => f.src); } catch {}
+  const lista = [d.imagem, ...corpoImgs, ...extras].filter(Boolean);
+  const fotos = [];
+  for (const src of lista) {
+    const buf = await carregar(src);
+    if (!buf) { fotos.push(null); continue; }
+    let sig = null;
+    try { sig = await assinatura(buf); } catch {}
+    fotos.push({ src, buf, sig });
+  }
+  const capa = fotos.find(Boolean)?.buf || null;
 
   const brutos = r ? r.slides : derivado.slides;
-  const usadas = new Set();
+  const usadas = [];
+  const jaUsada = (f) => usadas.some((u) => u === f || parecidas(u.sig, f.sig));
+  // Capa entra como usada: os slides de conteúdo começam pelas outras imagens.
+  if (fotos[0]) usadas.push(fotos[0]);
   const slides = [];
   for (let i = 0; i < brutos.length; i++) {
     const s = brutos[i];
-    // imagem: número (0 = capa, 1.. = imagens do corpo) ou caminho; senão, a próxima foto ainda não usada.
-    let src = typeof s.imagem === 'number' ? fotos[s.imagem] : s.imagem;
-    if (!src || usadas.has(src)) src = fotos.find((f, k) => k > 0 && !usadas.has(f)) || fotos[i % Math.max(1, fotos.length)];
-    usadas.add(src);
-    slides.push({ titulo: s.titulo, texto: s.texto, foto: (await carregar(src)) || capa });
+    // imagem: número (0 = capa, 1.. = corpo e extras) ou caminho; se já foi usada, a próxima ainda não usada.
+    let f = typeof s.imagem === 'number' ? fotos[s.imagem] : typeof s.imagem === 'string' ? fotos.find((x) => x?.src === s.imagem) : null;
+    if (!f || jaUsada(f)) f = fotos.find((x) => x && !jaUsada(x)) || f || fotos.filter(Boolean)[(i + 1) % Math.max(1, fotos.filter(Boolean).length)];
+    if (f) usadas.push(f);
+    slides.push({ titulo: s.titulo, texto: s.texto, foto: f?.buf || capa });
   }
   return {
     cor: JOGOS[d.jogo]?.cor || COR.ouro,

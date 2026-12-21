@@ -179,7 +179,21 @@ async function extrairPost(url, fonte) {
     } catch {}
   };
   add(meta('og:image'));
-  if (artigo.content) cheerio.load(artigo.content)('img').each((_, el) => add(cheerio.load(el)('img').attr('src')));
+  // Texto com marcadores [IMAGEM n] onde cada imagem aparecia, para a IA saber o que ela ilustra.
+  let textoMarcado = '';
+  if (artigo.content) {
+    const $c = cheerio.load(artigo.content);
+    $c('img').each((_, el) => {
+      const e = $c(el);
+      add(e.attr('data-src') || e.attr('src'));
+      let s = '';
+      try { const u = new URL(e.attr('data-src') || e.attr('src') || '', url); u.protocol = 'https:'; s = u.toString(); } catch {}
+      const n = imgs.indexOf(s);
+      e.replaceWith(n >= 0 ? `\n[IMAGEM ${n + 1}${e.attr('alt') ? `: ${e.attr('alt')}` : ''}]\n` : '');
+    });
+    $c('p, li, h1, h2, h3, h4, br, div').each((_, el) => { $c(el).append('\n'); });
+    textoMarcado = $c.root().text().replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim();
+  }
 
   return {
     url,
@@ -187,8 +201,8 @@ async function extrairPost(url, fonte) {
     titulo,
     autor: lerAutor(texto),
     dataOriginal: dataOriginal.toISOString(),
-    imagens: imgs.slice(0, 12),
-    texto,
+    imagens: imgs.slice(0, 16),
+    texto: textoMarcado.length > texto.length * 0.6 ? textoMarcado : texto,
   };
 }
 
@@ -222,14 +236,14 @@ async function ilustrarNoticia(m, post, slug) {
       const negrito = [...corpo.matchAll(/\*\*([^*\n]{4,40})\*\*/g)].map((x) => x[1]);
       const nomes = [...new Set([...negrito, ...(m.tags || [])])]
         .filter((n) => !/^(aqw|aqworlds|adventurequest|artix|evento|ac|acs|membership|frostval)$/i.test(n.trim()))
-        .slice(0, 6);
+        .slice(0, 10);
       const entidades = [];
       for (const n of nomes) {
         const img = await imagemDaEntidade(n.replace(/\s*\(.*\)$/, ''));
         if (img) entidades.push({ nome: n, imagem: img.url });
-        if (entidades.length >= 3) break;
+        if (entidades.length >= 6) break;
       }
-      corpo = ilustrarPorEntidades(corpo, entidades, 2);
+      corpo = ilustrarPorEntidades(corpo, entidades, 4);
     }
     return await localizar(corpo, slug);
   } catch (e) { console.log(`   (imagens: ${e.message})`); return m.corpo; }

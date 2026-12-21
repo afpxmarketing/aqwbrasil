@@ -36,9 +36,12 @@ REGRAS DE ESCRITA (obrigatórias)
 - Termine com a seção "## O que isso muda pra você", com a opinião/dica prática do
   portal (ex.: vale a pena farmar? o que priorizar?).
 - Não inclua a fonte no texto: o site já mostra o link para o post oficial.
-- Pode inserir no corpo até 3 imagens, mas SOMENTE usando URLs da lista fornecida,
-  no formato ![descrição em português](URL). A PRIMEIRA imagem da lista já é a capa
-  da matéria: não a repita no corpo.
+- IMAGENS: a matéria deve ser bem ilustrada, como o post oficial. Use TODAS as imagens da lista que
+  mostram algo do anúncio (itens, sets, mapas, personagens, telas), cada uma logo depois do parágrafo ou
+  da lista que ela ilustra. O texto oficial marca onde cada imagem aparecia com [IMAGEM n]: siga essa
+  ordem e esse contexto. Formato: ![descrição em português do que aparece](URL), SOMENTE com URLs da
+  lista. A imagem 1 da lista já é a capa da matéria: não a repita no corpo. Nunca coloque duas imagens
+  coladas sem texto entre elas.
 
 SEO E BUSCADORES DE IA
 - Título: até 70 caracteres, com o nome do jogo ou do evento no começo, chamativo e
@@ -77,7 +80,7 @@ Data oficial: ${post.dataOriginal}
 URL oficial: ${post.url}
 
 Imagens disponíveis (use só estas):
-${post.imagens.map((u) => `- ${u}`).join('\n') || '- nenhuma'}
+${post.imagens.map((u, i) => `${i + 1}: ${u}`).join('\n') || '- nenhuma'}
 
 Texto do post oficial:
 """

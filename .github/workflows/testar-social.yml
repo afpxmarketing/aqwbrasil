@@ -1,0 +1,25 @@
+# TEMPORÁRIO: testa a coleta de fotos dos carrosséis no ramo do PR (não publica nada).
+name: Testar fotos dos carrosséis
+on:
+  push:
+    branches: ['claude/**']
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node robo/social.mjs
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: social
+          path: |
+            dist/social
+            src/data/social/fotos
+            public/assets/conteudo/social

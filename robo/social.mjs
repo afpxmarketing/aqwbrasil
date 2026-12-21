@@ -8,12 +8,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { SITE, JOGOS } from '../site.config.mjs';
+import { coletarFotos } from './fotos-social.mjs';
 
 const MODELO = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 const PASTA_NOT = 'src/content/noticias';
 const PASTA_SOC = 'src/data/social';
 const DIAS = 4;        // só notícias recentes (não refaz o arquivo antigo)
 const MAX_POR_RODADA = 6;
+const RECENTES = 12;   // mesmas notícias que ganham carrossel no build (src/pages/social/_fila.js)
 
 const INSTRUCOES = `
 Você é o social media do ${SITE.nome}, portal brasileiro de fãs (NÃO oficial) de AdventureQuest Worlds, AQ3D e AQWorlds: Infinity.
@@ -57,8 +59,8 @@ function frontmatter(txt) {
 
 async function existe(p) { try { await fs.access(p); return true; } catch { return false; } }
 
-async function escrever(slug, dados, corpo) {
-  const imagens = [dados.imagem, ...[...corpo.matchAll(/!\[([^\]]*)\]\((\/assets\/conteudo\/[^)\s]+)\)/g)].map((m) => `${m[2]} (${m[1]})`)].filter(Boolean);
+async function escrever(slug, dados, corpo, extras = []) {
+  const imagens = [dados.imagem, ...[...corpo.matchAll(/!\[([^\]]*)\]\((\/assets\/conteudo\/[^)\s]+)\)/g)].map((m) => `${m[2]} (${m[1]})`), ...extras.map((f) => `${f.src} (${f.legenda || f.origem})`)].filter(Boolean);
   const entrada = `
 Jogo: ${JOGOS[dados.jogo]?.nomeLongo || dados.jogo}
 Título: ${dados.titulo}
@@ -91,30 +93,65 @@ ${corpo.replace(/!\[[^\]]*\]\([^)]*\)/g, '').slice(0, 9000)}
   await fs.writeFile(path.join(PASTA_SOC, `${slug}.json`), JSON.stringify(json, null, 2) + '\n');
 }
 
+async function lerBuf(src) {
+  try {
+    if (src.startsWith('/')) return await fs.readFile(path.join('public', src));
+    const r = await fetch(src, { signal: AbortSignal.timeout(15000) });
+    return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+  } catch { return null; }
+}
+
 async function main() {
   const saida = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFile(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
-  if (!process.env.ANTHROPIC_API_KEY) { console.log('Sem ANTHROPIC_API_KEY: carrosséis usam o texto da matéria.'); await saida('social', 0); return; }
   await fs.mkdir(PASTA_SOC, { recursive: true });
-  const limite = Date.now() - DIAS * 864e5;
   const arquivos = (await fs.readdir(PASTA_NOT)).filter((f) => f.endsWith('.md')).sort().reverse();
-  let feitos = 0;
+  const recentes = [];
   for (const f of arquivos) {
-    if (feitos >= MAX_POR_RODADA) break;
-    const slug = f.replace(/\.md$/, '');
-    if (await existe(path.join(PASTA_SOC, `${slug}.json`))) continue;
+    if (recentes.length >= RECENTES) break;
     const fm = frontmatter(await fs.readFile(path.join(PASTA_NOT, f), 'utf8'));
     if (!fm || fm.dados.oculto === true) continue;
-    if (new Date(fm.dados.data).getTime() < limite) continue;
+    recentes.push({ slug: f.replace(/\.md$/, ''), ...fm });
+  }
+
+  // 1) Fotos extras (post oficial + AQW Wiki). Não depende da API.
+  let fotosNovas = 0;
+  for (const n of recentes) {
+    if (await existe(path.join(PASTA_SOC, 'fotos', `${n.slug}.json`))) continue;
+    const jaTem = [];
+    for (const src of [n.dados.imagem, ...[...n.corpo.matchAll(/\]\((\/assets\/conteudo\/[^)\s]+)\)/g)].map((m) => m[1])].filter(Boolean)) {
+      const b = await lerBuf(src);
+      if (b) jaTem.push(b);
+    }
     try {
-      await escrever(slug, fm.dados, fm.corpo);
-      feitos++;
-      console.log(`roteiro social: ${slug}`);
-    } catch (e) {
-      console.log(`falhou ${slug}: ${e.message}`);
+      const fotos = await coletarFotos(n.slug, n.dados, jaTem, n.corpo);
+      fotosNovas++;
+      console.log(`fotos extras: ${n.slug} (${fotos.length})`);
+    } catch (e) { console.log(`fotos falharam ${n.slug}: ${e.message}`); }
+  }
+
+  // 2) Roteiro do carrossel e post do X (precisa da API da Anthropic).
+  let feitos = 0;
+  if (!process.env.ANTHROPIC_API_KEY) console.log('Sem ANTHROPIC_API_KEY: carrosséis usam o texto da matéria.');
+  else {
+    const limite = Date.now() - DIAS * 864e5;
+    for (const n of recentes) {
+      if (feitos >= MAX_POR_RODADA) break;
+      if (await existe(path.join(PASTA_SOC, `${n.slug}.json`))) continue;
+      if (new Date(n.dados.data).getTime() < limite) continue;
+      let extras = [];
+      try { extras = JSON.parse(await fs.readFile(path.join(PASTA_SOC, 'fotos', `${n.slug}.json`), 'utf8')).fotos || []; } catch {}
+      try {
+        await escrever(n.slug, n.dados, n.corpo, extras);
+        feitos++;
+        console.log(`roteiro social: ${n.slug}`);
+      } catch (e) {
+        console.log(`roteiro falhou ${n.slug}: ${e.message}`);
+        if (/credit balance/i.test(e.message)) break; // sem crédito: não adianta insistir nas outras
+      }
     }
   }
-  console.log(`${feitos} roteiro(s) novo(s).`);
-  await saida('social', feitos);
+  console.log(`${fotosNovas} lista(s) de fotos e ${feitos} roteiro(s) novo(s).`);
+  await saida('social', fotosNovas + feitos);
 }
 
 main().catch((e) => { console.error(e); process.exit(0); });
