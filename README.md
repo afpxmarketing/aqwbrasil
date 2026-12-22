@@ -20,7 +20,7 @@ A cada 15 minutos o GitHub roda o robô (`.github/workflows/robo.yml`), de graç
 - Sitemap normal (`/sitemap-index.xml`) e sitemap do Google Notícias (`/news-sitemap.xml`)
 - Dados estruturados em cada matéria: `NewsArticle`, `FAQPage` e `BreadcrumbList`
 - Feed RSS (`/rss.xml`) com hub WebSub
-- `/llms.txt` com o resumo do portal para assistentes de IA
+- `/llms.txt` com o índice do portal e `/llms-full.txt` com o texto completo dos guias, para assistentes de IA (gerados a cada build)
 - `robots.txt` liberando os robôs do Google, Bing, ChatGPT, Claude, Perplexity e Gemini
 - Página rápida (HTML estático), fontes hospedadas no próprio site e versão mobile
 
