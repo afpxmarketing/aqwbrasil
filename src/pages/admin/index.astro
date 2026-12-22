@@ -1,6 +1,7 @@
 ---
 // Painel admin do AQWBRASIL (página estática; os dados vêm de /api/admin.php).
 import '@fontsource/eagle-lake/latin-400.css';
+import { comVersao } from '../../lib/versao.js';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -11,9 +12,9 @@ import '@fontsource/eagle-lake/latin-400.css';
   <meta name="theme-color" content="#0b0910" />
   <title>Painel | AQWBRASIL</title>
   <link rel="icon" href="/favicon-48.png" type="image/png" />
-  <link rel="stylesheet" href="/assets/admin.css" />
+  <link rel="stylesheet" href={comVersao('/assets/admin.css')} />
   <!-- Marca este navegador como acesso interno: some das contas do portal e do GA4. -->
-  <script is:inline>try { localStorage.setItem('aqwbr_interno', '1'); } catch (e) {}</script>
+  <script is:inline>try { localStorage.setItem('aqwbr_interno', '1'); } catch (e) {} document.cookie = 'aqwbr_interno=1;path=/;max-age=34560000;secure;samesite=lax';</script>
 </head>
 <body>
   <div class="fundo-arte" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -77,6 +78,6 @@ import '@fontsource/eagle-lake/latin-400.css';
     <nav class="barra-inferior" data-barra-inferior aria-label="Atalhos do painel"></nav>
   </div>
   <div class="toasts" data-toasts aria-live="polite"></div>
-  <script is:inline src="/assets/admin.js" defer></script>
+  <script is:inline src={comVersao('/assets/admin.js')} defer></script>
 </body>
 </html>

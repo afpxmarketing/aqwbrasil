@@ -179,6 +179,28 @@ function evento(string $tipo, ?string $dados = null): void {
   try { db()->prepare('INSERT INTO eventos (tipo, dados, criado) VALUES (?, ?, ?)')->execute([$tipo, $dados ? mb_substr($dados, 0, 255) : null, agora()]); } catch (Throwable $e) {}
 }
 
+// ---------- Quem não entra nas estatísticas ----------
+// Robô que se identifica no navegador (inclui o do AdSense, Mediapartners-Google).
+// "cubot" é marca de celular, não robô.
+function ehRobo(): bool {
+  $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+  return $ua === '' || (bool)preg_match('/(?<!cu)bot|crawl|spider|slurp|preview|lighthouse|headless|python|curl|wget|monitor|facebookexternalhit|whatsapp'
+    . '|mediapartners|googleother|google-|apis-google|inspectiontool|feedfetcher|pagespeed|gtmetrix|pingdom|uptime|ahrefs|semrush|scrapy|phantomjs|puppeteer|playwright|selenium'
+    . '|(chatgpt|claude|perplexity|mistralai)-user|node-fetch|axios|go-http|libwww|httpclient/i', $ua);
+}
+
+// Acesso da equipe: navegador que já abriu o /admin/ (cookie) ou sessão de admin.
+function acessoInterno(): bool {
+  if (($_COOKIE['aqwbr_interno'] ?? '') === '1') return true;
+  $t = $_COOKIE[COOKIE_SESSAO] ?? '';
+  if (!is_string($t) || !preg_match('/^[a-f0-9]{64}$/', $t)) return false;
+  $q = db()->prepare("SELECT 1 FROM sessoes s JOIN usuarios u ON u.id = s.usuario_id WHERE s.token_hash = ? AND s.expira > NOW() AND u.papel = 'admin'");
+  $q->execute([hash('sha256', $t)]);
+  return (bool)$q->fetchColumn();
+}
+
+function naoContar(): bool { return ehRobo() || acessoInterno(); }
+
 // ---------- Sessão do jogador ----------
 function definirCookie(string $nome, string $valor, int $expira, bool $httpOnly = true): void {
   setcookie($nome, $valor, ['expires' => $expira, 'path' => '/', 'secure' => true, 'httponly' => $httpOnly, 'samesite' => 'Lax']);
