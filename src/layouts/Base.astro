@@ -8,6 +8,7 @@ import '../styles/portal.css';
 import '../styles/menu.css';
 import '../styles/rankings.css';
 import { SITE, JOGOS, PROVISORIO } from '../../site.config.mjs';
+import { comVersao } from '../lib/versao.js';
 
 const { titulo, descricao = SITE.slogan, imagem, tipo = 'website', jsonLd = [], jogoAtivo, capa = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
@@ -43,6 +44,9 @@ const nav = [
 <!doctype html>
 <html lang={SITE.idioma}>
   <head>
+    <!-- Acesso interno (navegador que já abriu o /admin/) e navegador automatizado não contam no GA4.
+         Precisa vir antes do Tag Manager, que envia a visita assim que carrega. -->
+    <script is:inline>var aqwbrInterno=false;try{aqwbrInterno=localStorage.getItem('aqwbr_interno')==='1'}catch(e){}if(aqwbrInterno)document.cookie='aqwbr_interno=1;path=/;max-age=34560000;secure;samesite=lax';var aqwbrNaoContar=aqwbrInterno||navigator.webdriver===true;if(aqwbrNaoContar)window['ga-disable-G-WQF9YW9ERW']=true;</script>
     <!-- Google Tag Manager -->
     <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NBM36FJ9');</script>
     <!-- End Google Tag Manager -->
@@ -51,7 +55,7 @@ const nav = [
     <meta name="google-adsense-account" content="ca-pub-2390054715549167" />
     <!-- Google Analytics 4 -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-WQF9YW9ERW"></script>
-    <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var aqwbrInterno=false;try{aqwbrInterno=localStorage.getItem('aqwbr_interno')==='1'}catch(e){}gtag('config','G-WQF9YW9ERW',aqwbrInterno?{traffic_type:'internal'}:{});</script>
+    <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WQF9YW9ERW',aqwbrInterno?{traffic_type:'internal'}:{});</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
@@ -189,6 +193,6 @@ const nav = [
         if (i.complete && !i.naturalWidth) f(); else i.addEventListener('error', f);
       });
     </script>
-    <script is:inline src="/assets/site.js" defer></script>
+    <script is:inline src={comVersao('/assets/site.js')} defer></script>
   </body>
 </html>

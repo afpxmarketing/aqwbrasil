@@ -10,8 +10,9 @@
 
   // ---------- Contador de acessos (sem cookies) ----------
   // Acesso interno (quem abriu o /admin/ neste navegador) não entra nas contas do portal nem do GA4.
-  var interno = false;
-  try { interno = localStorage.getItem('aqwbr_interno') === '1'; } catch (e) {}
+  // Navegador automatizado (webdriver) também não. O servidor confere de novo em api/hit.php.
+  var interno = navigator.webdriver === true;
+  try { interno = interno || localStorage.getItem('aqwbr_interno') === '1'; } catch (e) {}
   // Mesmo evento no GA4 (via gtag), para o funil aparecer lá também.
   window.aqwbrGa = function (tipo, dados) {
     try { if (window.gtag) window.gtag('event', tipo, dados == null ? {} : { detalhe: String(dados).slice(0, 100) }); } catch (e) {}

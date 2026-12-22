@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/_base.php';
 
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
-if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|lighthouse|headless|python|curl|wget|monitor|facebookexternalhit|whatsapp/i', $ua)) { http_response_code(204); exit; }
+if (naoContar()) { http_response_code(204); exit; }
 $d = corpoJson();
 
 if (!empty($d['e'])) {

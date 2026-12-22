@@ -119,7 +119,7 @@ if ($metodo === 'GET') {
   if (isset($r['erro'])) responder(['erro' => $r['erro']], $r['status']);
   salvarAvaliacao($chave, $r);
   marcarVisita($chave);
-  evento('avaliacao', $r['nome'] . ' ' . $r['notas']['overall']);
+  if (!naoContar()) evento('avaliacao', $r['nome'] . ' ' . $r['notas']['overall']);
   responder(comRetrato(comPosicao($r, (float)$r['notas']['overall'], $l ? (int)$l['no_ranking'] : 0), $chave));
 }
 
@@ -136,7 +136,7 @@ if ($metodo === 'POST') {
   if (!$l) responder(['erro' => 'Avalie a conta primeiro.'], 404);
   marcarVisita($chave);
   $r = comRetrato(comPosicao(json_decode((string)$l['dados'], true) ?: [], (float)$l['nota'], 1), $chave);
-  evento('avaliacao_ranking', $r['nome'] ?? $chave);
+  if (!naoContar()) evento('avaliacao_ranking', $r['nome'] ?? $chave);
   responder($r);
 }
 
