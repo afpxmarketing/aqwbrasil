@@ -76,10 +76,9 @@
     "https://www.aq.com/gamedesignnotes/aqw-frostval2026event2-18dec26-10563": "2026-12-20T00:00:54.482Z",
     "https://aq3d.com/news/beleens-birthday-and-brewhildas-house/": "desistiu",
     "https://aq2d.com/quick-posts/battleon-briefing-vol-23/": "desistiu",
-    "https://aq2d.com/posts/enforcer-class-guide": "desistiu"
+    "https://aq2d.com/posts/enforcer-class-guide": "desistiu",
+    "https://aq2d.com/quick-posts/happy_frostval_2026/": "desistiu",
+    "https://aq2d.com/posts/frostval_2026": "desistiu"
   },
-  "falhas": {
-    "https://aq2d.com/quick-posts/happy_frostval_2026/": 2,
-    "https://aq2d.com/posts/frostval_2026": 2
-  }
+  "falhas": {}
 }

@@ -4,21 +4,21 @@
   "class": "Darkblood StormKing",
   "faction": "Good",
   "guild": "BR Ultimate Team",
-  "weapon": "Classic Brilliant Star Sword",
-  "armor": "Ultimate Lich King",
-  "helm": "Underworld Armageddon Helmet",
-  "cape": "14 Years Played",
-  "pet": "Sir Liest",
+  "weapon": "Regal Noel Blade",
+  "armor": "Knight of the Holy Eve",
+  "helm": "Holy Eve Knight Antlers",
+  "cape": "Holy Eve Cloak",
+  "pet": "Epic Doom Dragon (Founder)",
   "misc": "Eternal Chaos Ground Rune",
   "swf": "https://game.aq.com/game/gamefiles/etc/chardetail/characterB.swf?v=2",
-  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16777215&intColorBase=16777215&intColorAccessory=3381759&level=83&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=83 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=ULK.swf&strClassLink=ULK&strArmorName=Ultimate Lich King&strWeaponFile=items/swords/starswordbrilliantorig.swf&strWeaponLink=starswordbrilliantorig&strWeaponType=Sword&strWeaponName=Classic Brilliant Star Sword&strCapeFile=items/capes/far0AQW14BanCapeCCr1.swf&strCapeLink=far0AQW14BanCapeCC&strCapeName=14 Years Played&strHelmFile=items/helms/Legion26ArmageddonH2r1.swf&strHelmLink=Legion26ArmageddonH2&strHelmName=Underworld Armageddon Helmet&strPetFile=items/pets/LegionMoglin.swf&strPetLink=LegionMoglin&strPetName=Sir Liest&strMiscFile=items/grounds/EternalChaosGroundRune.swf&strMiscLink=EternalChaosGroundRune&strMiscName=Eternal Chaos Ground Rune&WeaponID=31278&CapeID=70304&HelmID=99426&ArmorID=28835&HairID=502&CustCapeID=79357&strCustCapeFile=items/capes/far0AQW15YPCape.swf&strCustCapeLink=far0AQW15YPCape&strCustCapeName=15th Anniversary Banner&CustArmorID=99424&strCustArmorFile=ArmageddonArmorSr1.swf&strCustArmorLink=ArmageddonArmorS&strCustArmorName=Undead Armageddon with Shield&CustHelmID=99426&strCustHelmFile=items/helms/Legion26ArmageddonH2r1.swf&strCustHelmLink=Legion26ArmageddonH2&strCustHelmName=Underworld Armageddon Helmet&CustWeaponID=99433&strCustWeaponFile=items/swords/Legion26ArmageddonS1.swf&strCustWeaponLink=Legion26ArmageddonS1&strCustWeaponType=Sword&strCustWeaponName=Underworld Armageddon Blade&bgindex=0",
+  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16777215&intColorBase=16777215&intColorAccessory=3381759&level=83&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=83 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=KnightBeforeFrostval.swf&strClassLink=KnightBeforeFrostval&strArmorName=Knight of the Holy Eve&strWeaponFile=items/swords/FrostvalSword.swf&strWeaponLink=FrostvalSword&strWeaponType=Sword&strWeaponName=Regal Noel Blade&strCapeFile=items/capes/FrostvalSpiritCape.swf&strCapeLink=FrostvalSpiritCape&strCapeName= Holy Eve Cloak&strHelmFile=items/helms/FrostvalSpiritAntlerHelm.swf&strHelmLink=FrostvalSpiritAntlerHelm&strHelmName= Holy Eve Knight Antlers&strPetFile=items/pets/InfinityDragonFounderEvil.swf&strPetLink=InfinityDragonFounderEvil&strPetName=Epic Doom Dragon (Founder)&strMiscFile=items/grounds/EternalChaosGroundRune.swf&strMiscLink=EternalChaosGroundRune&strMiscName=Eternal Chaos Ground Rune&WeaponID=106107&CapeID=106106&HelmID=106103&ArmorID=106100&HairID=502&CustArmorID=106100&strCustArmorFile=KnightBeforeFrostval.swf&strCustArmorLink=KnightBeforeFrostval&strCustArmorName=Knight of the Holy Eve&CustHelmID=106103&strCustHelmFile=items/helms/FrostvalSpiritAntlerHelm.swf&strCustHelmLink=FrostvalSpiritAntlerHelm&strCustHelmName= Holy Eve Knight Antlers&CustCapeID=106106&strCustCapeFile=items/capes/FrostvalSpiritCape.swf&strCustCapeLink=FrostvalSpiritCape&strCustCapeName= Holy Eve Cloak&CustWeaponID=106107&strCustWeaponFile=items/swords/FrostvalSword.swf&strCustWeaponLink=FrostvalSword&strCustWeaponType=Sword&strCustWeaponName=Regal Noel Blade&bgindex=0",
   "links": {
     "Darkblood StormKing": "http://aqwwiki.wikidot.com/Darkblood StormKing",
-    "Classic Brilliant Star Sword": "http://aqwwiki.wikidot.com/Classic Brilliant Star Sword",
-    "Ultimate Lich King": "http://aqwwiki.wikidot.com/Ultimate Lich King",
-    "Underworld Armageddon Helmet": "http://aqwwiki.wikidot.com/Underworld Armageddon Helmet",
-    "14 Years Played": "http://aqwwiki.wikidot.com/14 Years Played",
-    "Sir Liest": "http://aqwwiki.wikidot.com/Sir Liest",
+    "Regal Noel Blade": "http://aqwwiki.wikidot.com/Regal Noel Blade",
+    "Knight of the Holy Eve": "http://aqwwiki.wikidot.com/Knight of the Holy Eve",
+    "Holy Eve Knight Antlers": "http://aqwwiki.wikidot.com/ Holy Eve Knight Antlers",
+    "Holy Eve Cloak": "http://aqwwiki.wikidot.com/ Holy Eve Cloak",
+    "Epic Doom Dragon (Founder)": "http://aqwwiki.wikidot.com/Epic Doom Dragon (Founder)",
     "Eternal Chaos Ground Rune": "http://aqwwiki.wikidot.com/Eternal Chaos Ground Rune"
   },
   "badges": [
@@ -171,6 +171,42 @@
       "categoria": "Exclusive",
       "descricao": "You unlocked this badge by purchasing one of 5,000 flying Dread Leopard Gryphon sets!",
       "imagem": "https://game.aq.com/game/gamefiles/badges/gryphon-dread-leopard-flying.jpg"
+    },
+    {
+      "titulo": "Winter SoulWeaver",
+      "categoria": "Exclusive",
+      "descricao": "You unlocked the Winter SoulWeaver badge by purchasing one of our Winter 2025 limited quantity packages!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-FrostvalLQSSoulWeaver.jpg"
+    },
+    {
+      "titulo": "Permafrost Palace House",
+      "categoria": "Exclusive",
+      "descricao": "You unlocked this badge by purchasing one of our Frostval 2026 Limited Quantity packs!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-LQS-PermafrostPalace.jpg"
+    },
+    {
+      "titulo": " ClawsSuit Naval Commander",
+      "categoria": "Exclusive",
+      "descricao": "You unlocked this badge by purchasing one of our Frostval 2026 Limited Quantity packs!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-LQS-ClawsuitNC.jpg"
+    },
+    {
+      "titulo": "Hearth Warden AC",
+      "categoria": "Exclusive",
+      "descricao": "You unlocked this badge by purchasing one of our Frostval 2026 Limited Quantity packs!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-LQS-HearthWarden.jpg"
+    },
+    {
+      "titulo": "Ice & Embers Battle Pack",
+      "categoria": "Exclusive",
+      "descricao": "You unlocked this badge by purchasing one of our Frostval 2026 Limited Quantity packs!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-LQS-IceEmbersPack.jpg"
+    },
+    {
+      "titulo": "Reign of Glory Plate",
+      "categoria": "Exclusive",
+      "descricao": "You unlocked this badge by purchasing one of our Frostval 2026 Limited Quantity packs!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-LQS-ReignOfGlory.jpg"
     },
     {
       "titulo": "Paladin Chronomancer",
@@ -336,5 +372,5 @@
     }
   ],
   "url": "https://account.aq.com/CharPage?id=ldonator",
-  "atualizado": "2026-12-21T12:00:37.191Z"
+  "atualizado": "2026-12-24T00:00:43.836Z"
 }
