@@ -4,22 +4,22 @@
   "class": "Darkblood StormKing",
   "faction": "Good",
   "guild": "BR Ultimate Team",
-  "weapon": "Regal Noel Blade",
-  "armor": "Knight of the Holy Eve",
-  "helm": "Holy Eve Knight Antlers",
-  "cape": "Holy Eve Cloak",
-  "pet": "Epic Doom Dragon (Founder)",
-  "misc": "Eternal Chaos Ground Rune",
+  "weapon": "Fiendish Transcendence Blades",
+  "armor": "ArchFiend's Transcendence",
+  "helm": "Fiendish Horned Hood",
+  "cape": "Prismatic Fiendish BackBlades",
+  "pet": "Archfiend Transcendence Battle Larva",
+  "misc": "Fimbulvetr Rune",
   "swf": "https://game.aq.com/game/gamefiles/etc/chardetail/characterB.swf?v=2",
-  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16777215&intColorBase=16777215&intColorAccessory=3381759&level=83&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=83 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=KnightBeforeFrostval.swf&strClassLink=KnightBeforeFrostval&strArmorName=Knight of the Holy Eve&strWeaponFile=items/swords/FrostvalSword.swf&strWeaponLink=FrostvalSword&strWeaponType=Sword&strWeaponName=Regal Noel Blade&strCapeFile=items/capes/FrostvalSpiritCape.swf&strCapeLink=FrostvalSpiritCape&strCapeName= Holy Eve Cloak&strHelmFile=items/helms/FrostvalSpiritAntlerHelm.swf&strHelmLink=FrostvalSpiritAntlerHelm&strHelmName= Holy Eve Knight Antlers&strPetFile=items/pets/InfinityDragonFounderEvil.swf&strPetLink=InfinityDragonFounderEvil&strPetName=Epic Doom Dragon (Founder)&strMiscFile=items/grounds/EternalChaosGroundRune.swf&strMiscLink=EternalChaosGroundRune&strMiscName=Eternal Chaos Ground Rune&WeaponID=106107&CapeID=106106&HelmID=106103&ArmorID=106100&HairID=502&CustArmorID=106100&strCustArmorFile=KnightBeforeFrostval.swf&strCustArmorLink=KnightBeforeFrostval&strCustArmorName=Knight of the Holy Eve&CustHelmID=106103&strCustHelmFile=items/helms/FrostvalSpiritAntlerHelm.swf&strCustHelmLink=FrostvalSpiritAntlerHelm&strCustHelmName= Holy Eve Knight Antlers&CustCapeID=106106&strCustCapeFile=items/capes/FrostvalSpiritCape.swf&strCustCapeLink=FrostvalSpiritCape&strCustCapeName= Holy Eve Cloak&CustWeaponID=106107&strCustWeaponFile=items/swords/FrostvalSword.swf&strCustWeaponLink=FrostvalSword&strCustWeaponType=Sword&strCustWeaponName=Regal Noel Blade&bgindex=0",
+  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16737792&intColorBase=10040064&intColorAccessory=10040064&level=83&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=83 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=AT.swf&strClassLink=AT&strArmorName=ArchFiend%27s Transcendence&strWeaponFile=items/swords/ATBlade.swf&strWeaponLink=ATBlade&strWeaponType=Dagger&strWeaponName=Fiendish Transcendence Blades&strCapeFile=items/capes/CCATBackblades.swf&strCapeLink=CCATBackblades&strCapeName=Prismatic Fiendish BackBlades&strHelmFile=items/helms/ATHood.swf&strHelmLink=ATHood&strHelmName=Fiendish Horned Hood&strPetFile=items/pets/AFTDLarva.swf&strPetLink=AFTDLarva&strPetName=Archfiend Transcendence Battle Larva&strMiscFile=items/grounds/CCNSWGround.swf&strMiscLink=CCNSWGround&strMiscName=Fimbulvetr Rune&WeaponID=75175&CapeID=75394&HelmID=75169&ArmorID=75167&HairID=502&CustArmorID=75167&strCustArmorFile=AT.swf&strCustArmorLink=AT&strCustArmorName=ArchFiend%27s Transcendence&CustHelmID=75169&strCustHelmFile=items/helms/ATHood.swf&strCustHelmLink=ATHood&strCustHelmName=Fiendish Horned Hood&CustWeaponID=75175&strCustWeaponFile=items/swords/ATBlade.swf&strCustWeaponLink=ATBlade&strCustWeaponType=Dagger&strCustWeaponName=Fiendish Transcendence Blades&CustCapeID=75394&strCustCapeFile=items/capes/CCATBackblades.swf&strCustCapeLink=CCATBackblades&strCustCapeName=Prismatic Fiendish BackBlades&bgindex=9",
   "links": {
     "Darkblood StormKing": "http://aqwwiki.wikidot.com/Darkblood StormKing",
-    "Regal Noel Blade": "http://aqwwiki.wikidot.com/Regal Noel Blade",
-    "Knight of the Holy Eve": "http://aqwwiki.wikidot.com/Knight of the Holy Eve",
-    "Holy Eve Knight Antlers": "http://aqwwiki.wikidot.com/ Holy Eve Knight Antlers",
-    "Holy Eve Cloak": "http://aqwwiki.wikidot.com/ Holy Eve Cloak",
-    "Epic Doom Dragon (Founder)": "http://aqwwiki.wikidot.com/Epic Doom Dragon (Founder)",
-    "Eternal Chaos Ground Rune": "http://aqwwiki.wikidot.com/Eternal Chaos Ground Rune"
+    "Fiendish Transcendence Blades": "http://aqwwiki.wikidot.com/Fiendish Transcendence Blades",
+    "ArchFiend's Transcendence": "http://aqwwiki.wikidot.com/ArchFiend",
+    "Fiendish Horned Hood": "http://aqwwiki.wikidot.com/Fiendish Horned Hood",
+    "Prismatic Fiendish BackBlades": "http://aqwwiki.wikidot.com/Prismatic Fiendish BackBlades",
+    "Archfiend Transcendence Battle Larva": "http://aqwwiki.wikidot.com/Archfiend Transcendence Battle Larva",
+    "Fimbulvetr Rune": "http://aqwwiki.wikidot.com/Fimbulvetr Rune"
   },
   "badges": [
     {
@@ -369,8 +369,26 @@
       "categoria": "Support",
       "descricao": "You are a Forsaken Warlock! Even the Dragon Emperors must tread carefully when you are near!",
       "imagem": "https://game.aq.com/game/gamefiles/badges/forsaken-warlock.jpg"
+    },
+    {
+      "titulo": "Mindbreaker",
+      "categoria": "Support",
+      "descricao": "You unlocked this badge by obtaining the Mindbreaker Package!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-Mindbreaker.jpg"
+    },
+    {
+      "titulo": "Obsidian DragonSlayer",
+      "categoria": "Support",
+      "descricao": "You unlocked this badge by purchasing a membership or AdventureCoin package. Thank you!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-obsidiandragonslayer.jpg"
+    },
+    {
+      "titulo": "ArchFiend's Transcendence",
+      "categoria": "Support",
+      "descricao": "You unlocked this badge by purchasing a membership or AdventureCoin package. Thank you!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/charbadge-archfiendjan2023.jpg"
     }
   ],
   "url": "https://account.aq.com/CharPage?id=ldonator",
-  "atualizado": "2026-12-24T00:00:43.836Z"
+  "atualizado": "2026-12-25T00:00:31.767Z"
 }
