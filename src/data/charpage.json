@@ -1,6 +1,6 @@
 {
   "nome": "lDoNAtoR",
-  "nivel": 85,
+  "nivel": 86,
   "class": "Darkblood StormKing",
   "faction": "Good",
   "guild": "BR Ultimate Team",
@@ -11,7 +11,7 @@
   "pet": "Archfiend Transcendence Battle Larva",
   "misc": "Fimbulvetr Rune",
   "swf": "https://game.aq.com/game/gamefiles/etc/chardetail/characterB.swf?v=2",
-  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16737792&intColorBase=10040064&intColorAccessory=10040064&level=85&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=85 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=AT.swf&strClassLink=AT&strArmorName=ArchFiend%27s Transcendence&strWeaponFile=items/swords/sword12.swf&strWeaponLink=&strWeaponType=Sword&strWeaponName=Blade of Awe&strCapeFile=items/capes/CCATBackblades.swf&strCapeLink=CCATBackblades&strCapeName=Prismatic Fiendish BackBlades&strHelmFile=items/helms/ATHood.swf&strHelmLink=ATHood&strHelmName=Fiendish Horned Hood&strPetFile=items/pets/AFTDLarva.swf&strPetLink=AFTDLarva&strPetName=Archfiend Transcendence Battle Larva&strMiscFile=items/grounds/CCNSWGround.swf&strMiscLink=CCNSWGround&strMiscName=Fimbulvetr Rune&WeaponID=17585&CapeID=75394&HelmID=75169&ArmorID=75167&HairID=502&CustArmorID=75167&strCustArmorFile=AT.swf&strCustArmorLink=AT&strCustArmorName=ArchFiend%27s Transcendence&CustHelmID=75169&strCustHelmFile=items/helms/ATHood.swf&strCustHelmLink=ATHood&strCustHelmName=Fiendish Horned Hood&CustWeaponID=75175&strCustWeaponFile=items/swords/ATBlade.swf&strCustWeaponLink=ATBlade&strCustWeaponType=Dagger&strCustWeaponName=Fiendish Transcendence Blades&CustCapeID=75394&strCustCapeFile=items/capes/CCATBackblades.swf&strCustCapeLink=CCATBackblades&strCustCapeName=Prismatic Fiendish BackBlades&bgindex=9",
+  "flashvars": "&intColorHair=3355443&intColorSkin=15981213&intColorEye=6697728&intColorTrim=16737792&intColorBase=10040064&intColorAccessory=10040064&level=86&guild=BR Ultimate Team&ia1=8392736&strGender=M&strHairFile=hair/M/StreetSpikes.swf&strHairName=StreetSpikes&strName=lDoNAtoR&intLevel=86 --- BR Ultimate Team Guild&strFaction=Good&strClassName=Darkblood StormKing&strClassFile=AT.swf&strClassLink=AT&strArmorName=ArchFiend%27s Transcendence&strWeaponFile=items/swords/sword12.swf&strWeaponLink=&strWeaponType=Sword&strWeaponName=Blade of Awe&strCapeFile=items/capes/CCATBackblades.swf&strCapeLink=CCATBackblades&strCapeName=Prismatic Fiendish BackBlades&strHelmFile=items/helms/ATHood.swf&strHelmLink=ATHood&strHelmName=Fiendish Horned Hood&strPetFile=items/pets/AFTDLarva.swf&strPetLink=AFTDLarva&strPetName=Archfiend Transcendence Battle Larva&strMiscFile=items/grounds/CCNSWGround.swf&strMiscLink=CCNSWGround&strMiscName=Fimbulvetr Rune&WeaponID=17585&CapeID=75394&HelmID=75169&ArmorID=75167&HairID=502&CustArmorID=75167&strCustArmorFile=AT.swf&strCustArmorLink=AT&strCustArmorName=ArchFiend%27s Transcendence&CustHelmID=75169&strCustHelmFile=items/helms/ATHood.swf&strCustHelmLink=ATHood&strCustHelmName=Fiendish Horned Hood&CustWeaponID=75175&strCustWeaponFile=items/swords/ATBlade.swf&strCustWeaponLink=ATBlade&strCustWeaponType=Dagger&strCustWeaponName=Fiendish Transcendence Blades&CustCapeID=75394&strCustCapeFile=items/capes/CCATBackblades.swf&strCustCapeLink=CCATBackblades&strCustCapeName=Prismatic Fiendish BackBlades&bgindex=9",
   "links": {
     "Darkblood StormKing": "http://aqwwiki.wikidot.com/Darkblood StormKing",
     "Blade of Awe": "http://aqwwiki.wikidot.com/Blade of Awe",
@@ -396,5 +396,5 @@
     }
   ],
   "url": "https://account.aq.com/CharPage?id=ldonator",
-  "atualizado": "2026-12-25T18:00:35.086Z"
+  "atualizado": "2026-12-26T12:00:40.339Z"
 }
