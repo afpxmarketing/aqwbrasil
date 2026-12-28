@@ -47,6 +47,12 @@
       "imagem": "https://game.aq.com/game/gamefiles/badges/stubborn.jpg"
     },
     {
+      "titulo": "SkyPirate Slayer",
+      "categoria": "Battle",
+      "descricao": "Awarded to valiant heroes for aiding the SkyGuard in a time of dire need by slaying 100 SkyPirates.",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/skypirate-slayer.jpg"
+    },
+    {
       "titulo": "Derp Moosefish",
       "categoria": "Battle",
       "descricao": "Does this badge really prove that you, who have claimed to have found the amazingly rare Derp Moosefish, are not crazy?",
@@ -141,6 +147,18 @@
       "categoria": "Battle",
       "descricao": "You unlocked this badge by creating a Guild Hub with Guild Launch!",
       "imagem": "https://game.aq.com/game/gamefiles/badges/guild-launch.jpg"
+    },
+    {
+      "titulo": "Zombie Slayer",
+      "categoria": "Battle",
+      "descricao": "You are one of the greatest Zombie Slayers Lore has ever seen. The Undead Assault begins with YOU!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/hoard-zombie-slayer.jpg"
+    },
+    {
+      "titulo": "Frost Defanged",
+      "categoria": "Battle",
+      "descricao": "Congrats! You've taken down Frostfang - reward yourself with a big mug of Moglinberry cider!",
+      "imagem": "https://game.aq.com/game/gamefiles/badges/frost-defanged.jpg"
     },
     {
       "titulo": "Mummy Slayer",
@@ -396,5 +414,5 @@
     }
   ],
   "url": "https://account.aq.com/CharPage?id=ldonator",
-  "atualizado": "2026-12-27T12:00:29.299Z"
+  "atualizado": "2026-12-28T12:00:34.393Z"
 }
