@@ -80,5 +80,7 @@
     "https://aq2d.com/quick-posts/happy_frostval_2026/": "desistiu",
     "https://aq2d.com/posts/frostval_2026": "desistiu"
   },
-  "falhas": {}
+  "falhas": {
+    "https://aq3d.com/news/13-days-of-frostval-plus-new-heroic-skill-summon-guardian-golem/": 1
+  }
 }
