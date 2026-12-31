@@ -81,10 +81,11 @@
     "https://aq2d.com/posts/frostval_2026": "desistiu",
     "https://aq3d.com/news/13-days-of-frostval-plus-new-heroic-skill-summon-guardian-golem/": "desistiu",
     "https://aq2d.com/quick-posts/battleon-briefing-vol-24/": "desistiu",
-    "https://aq3d.com/news/new-years-eve-anything-goes-live-events/": "desistiu"
+    "https://aq3d.com/news/new-years-eve-anything-goes-live-events/": "desistiu",
+    "https://aq3d.com/news/aq3d-year-in-review-2026/": "desistiu"
   },
   "falhas": {
-    "https://aq3d.com/news/aq3d-year-in-review-2026/": 2,
-    "https://aq2d.com/quick-posts/revenge_of_the_dark_claw_suit/": 1
+    "https://aq2d.com/quick-posts/revenge_of_the_dark_claw_suit/": 2,
+    "https://aq2d.com/quick-posts/clawsuit-fixes-patchnotes/": 1
   }
 }
