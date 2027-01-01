@@ -83,9 +83,11 @@
     "https://aq2d.com/quick-posts/battleon-briefing-vol-24/": "desistiu",
     "https://aq3d.com/news/new-years-eve-anything-goes-live-events/": "desistiu",
     "https://aq3d.com/news/aq3d-year-in-review-2026/": "desistiu",
-    "https://aq2d.com/quick-posts/revenge_of_the_dark_claw_suit/": "desistiu"
+    "https://aq2d.com/quick-posts/revenge_of_the_dark_claw_suit/": "desistiu",
+    "https://aq2d.com/quick-posts/clawsuit-fixes-patchnotes/": "desistiu"
   },
   "falhas": {
-    "https://aq2d.com/quick-posts/clawsuit-fixes-patchnotes/": 2
+    "https://www.aq.com/gamedesignnotes/aqw-frostvalevecaroling-23dec26-10565": 1,
+    "https://www.aq.com/gamedesignnotes/aqw-nye2027-30dec26-10570": 1
   }
 }
