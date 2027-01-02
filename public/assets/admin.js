@@ -54,6 +54,12 @@
     (function add(lista) { lista.forEach(function (f) { if (f === null || f === undefined || f === false) return; if (Array.isArray(f)) return add(f); el.appendChild(f instanceof Node ? f : document.createTextNode(String(f))); }); })(filhos);
     return el;
   }
+  // Troca o conteúdo de um elemento. O replaceChildren nativo transforma lista em
+  // "[object HTMLDivElement]" e null em "null"; aqui listas são abertas e vazios, ignorados.
+  function preencher(el) {
+    var nos = Array.prototype.slice.call(arguments, 1).flat(Infinity).filter(function (f) { return f !== null && f !== undefined && f !== false; });
+    el.replaceChildren.apply(el, nos);
+  }
   var NS = 'http://www.w3.org/2000/svg';
   function s(tag, a, filhos) { var e = document.createElementNS(NS, tag); Object.keys(a || {}).forEach(function (k) { if (a[k] !== null && a[k] !== undefined) e.setAttribute(k, a[k]); }); (filhos || []).forEach(function (f) { if (f) e.appendChild(f); }); return e; }
 
@@ -215,7 +221,7 @@
       guia.setAttribute('x1', x(i)); guia.setAttribute('x2', x(i)); guia.setAttribute('opacity', 1);
       pontos.forEach(function (c, k) { c.setAttribute('cx', x(i)); c.setAttribute('cy', y(+series[k].dados[i].n)); c.setAttribute('opacity', 1); });
       var d0 = series[0].dados[i];
-      dica.replaceChildren(h('b', opcoes.rotuloDica ? opcoes.rotuloDica(d0, i) : (d0.dia ? new Date(d0.dia + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' }) : '')),
+      preencher(dica, h('b', opcoes.rotuloDica ? opcoes.rotuloDica(d0, i) : (d0.dia ? new Date(d0.dia + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' }) : '')),
         series.map(function (se, k) { return h('div', h('i', { style: { background: se.cor || PALETA[k % PALETA.length] } }), se.nome + ': ', h('strong', nf.format(+se.dados[i].n))); }));
       dica.hidden = false;
       var lx = x(i) * r.width / W;
@@ -855,7 +861,7 @@
           var p = lerFrontmatter(ta.value);
           prev.innerHTML = (p.fm.titulo ? '<h1>' + p.fm.titulo.replace(/</g, '&lt;') + '</h1>' : '') + (p.fm.descricao ? '<p class="lead">' + p.fm.descricao.replace(/</g, '&lt;') + '</p>' : '') + markdownParaHtml(p.corpo);
           var itens = checagemSeo(ta.value, tipo), ok = itens.filter(function (x) { return x.ok; }).length;
-          seo.replaceChildren(h('li.seo-nota', h('b', ok + '/' + itens.length), ' itens de qualidade'), itens.map(function (x) { return h('li.' + (x.ok ? 'ok' : 'nao'), h('i', x.ok ? '✓' : '!'), h('span', x.txt), x.val ? h('small', x.val) : null); }));
+          preencher(seo, h('li.seo-nota', h('b', ok + '/' + itens.length), ' itens de qualidade'), itens.map(function (x) { return h('li.' + (x.ok ? 'ok' : 'nao'), h('i', x.ok ? '✓' : '!'), h('span', x.txt), x.val ? h('small', x.val) : null); }));
         }
         var t; ta.addEventListener('input', function () { clearTimeout(t); t = setTimeout(atualizar, 250); });
         atualizar();
@@ -1085,7 +1091,7 @@
       function desenhar() {
         var v = coletar(form), c = cores[v.tipo] || COR.azul;
         prev.style.setProperty('--c', c);
-        prev.replaceChildren(h('span', v.texto || 'Escreva o aviso para ver a prévia.'), v.link ? h('a', { href: '#' }, v.botao || 'Ver mais') : null, h('i', '×'));
+        preencher(prev, h('span', v.texto || 'Escreva o aviso para ver a prévia.'), v.link ? h('a', { href: '#' }, v.botao || 'Ver mais') : null, h('i', '×'));
       }
       var ate = a.ate ? a.ate.replace(' ', 'T').slice(0, 16) : '';
       form.append(
