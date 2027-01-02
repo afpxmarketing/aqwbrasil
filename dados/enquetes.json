@@ -1,0 +1,405 @@
+{
+ "inicio": "2026-12-11",
+ "enquetes": [
+  {
+   "id": "e001",
+   "pergunta": "Qual é o seu jogo principal da Artix hoje?",
+   "opcoes": [
+    "AQWorlds",
+    "AQ3D",
+    "AQW Infinity",
+    "Jogo mais de um"
+   ]
+  },
+  {
+   "id": "e002",
+   "pergunta": "Quanto tempo você joga AQW por dia?",
+   "opcoes": [
+    "Menos de 30 min",
+    "De 30 min a 1h",
+    "De 1h a 3h",
+    "Mais de 3h"
+   ]
+  },
+  {
+   "id": "e003",
+   "pergunta": "O que você mais faz no AQW?",
+   "opcoes": [
+    "Farm de itens",
+    "Upar classes",
+    "Caçar badges e achievements",
+    "Fashion e coleção"
+   ]
+  },
+  {
+   "id": "e004",
+   "pergunta": "Você é membro (Membership) no AQW?",
+   "opcoes": [
+    "Sim, agora",
+    "Já fui",
+    "Nunca fui",
+    "Pretendo virar"
+   ]
+  },
+  {
+   "id": "e005",
+   "pergunta": "Qual tipo de evento você mais curte?",
+   "opcoes": [
+    "Eventos sazonais",
+    "Sagas novas da história",
+    "Bosses semanais",
+    "Releases de merge shop"
+   ]
+  },
+  {
+   "id": "e006",
+   "pergunta": "Qual época do ano é a melhor no AQW?",
+   "opcoes": [
+    "Frostval",
+    "Mogloween",
+    "Friday the 13th",
+    "Aniversário do jogo"
+   ]
+  },
+  {
+   "id": "e007",
+   "pergunta": "Você prefere jogar sozinho ou em grupo?",
+   "opcoes": [
+    "Sozinho",
+    "Com a guild",
+    "Com amigos",
+    "Depende do farm"
+   ]
+  },
+  {
+   "id": "e008",
+   "pergunta": "Qual é a sua prioridade de farm agora?",
+   "opcoes": [
+    "Classe nova",
+    "Arma ou item 51%",
+    "Reputação de facção",
+    "Ouro e AC"
+   ]
+  },
+  {
+   "id": "e009",
+   "pergunta": "Você participa de alguma guild?",
+   "opcoes": [
+    "Sim, ativa",
+    "Sim, mas parada",
+    "Não, mas quero",
+    "Não ligo pra guild"
+   ]
+  },
+  {
+   "id": "e010",
+   "pergunta": "Como você descobre as novidades do AQW?",
+   "opcoes": [
+    "Design Notes",
+    "Twitter/X da Artix",
+    "YouTubers",
+    "Aqui no AQWBRASIL"
+   ]
+  },
+  {
+   "id": "e011",
+   "pergunta": "Qual tipo de classe você curte mais?",
+   "opcoes": [
+    "Dano em área",
+    "Dano em alvo único",
+    "Suporte e cura",
+    "Tanque"
+   ]
+  },
+  {
+   "id": "e012",
+   "pergunta": "Quantas classes você já tem no rank 10?",
+   "opcoes": [
+    "Até 5",
+    "De 6 a 15",
+    "De 16 a 40",
+    "Mais de 40"
+   ]
+  },
+  {
+   "id": "e013",
+   "pergunta": "Qual personagem da Artix é o seu favorito?",
+   "opcoes": [
+    "Artix",
+    "Cysero",
+    "Zorbak",
+    "Drakath"
+   ]
+  },
+  {
+   "id": "e014",
+   "pergunta": "Você assiste às lives da Artix na sexta?",
+   "opcoes": [
+    "Sempre",
+    "Às vezes",
+    "Só vejo o resumo",
+    "Nunca vi"
+   ]
+  },
+  {
+   "id": "e015",
+   "pergunta": "Qual é o melhor tipo de item para coleção?",
+   "opcoes": [
+    "Armaduras",
+    "Capas",
+    "Armas",
+    "Pets"
+   ]
+  },
+  {
+   "id": "e016",
+   "pergunta": "Você usa o Book of Lore para farmar badges?",
+   "opcoes": [
+    "Uso sempre",
+    "Uso às vezes",
+    "Não sabia que dava",
+    "Não ligo pra badges"
+   ]
+  },
+  {
+   "id": "e017",
+   "pergunta": "Como você prefere ganhar AC?",
+   "opcoes": [
+    "Comprando pacotes",
+    "Daily login e eventos",
+    "Membership",
+    "Não uso AC"
+   ]
+  },
+  {
+   "id": "e018",
+   "pergunta": "Qual é o farm mais chato do AQW?",
+   "opcoes": [
+    "Reputação de facção",
+    "Drops com chance baixa",
+    "Quests longas de saga",
+    "Ouro para merge"
+   ]
+  },
+  {
+   "id": "e019",
+   "pergunta": "Você já jogou o AQ3D?",
+   "opcoes": [
+    "Jogo bastante",
+    "Joguei um pouco",
+    "Nunca joguei",
+    "Quero começar"
+   ]
+  },
+  {
+   "id": "e020",
+   "pergunta": "Você já testou o AQW Infinity?",
+   "opcoes": [
+    "Jogo bastante",
+    "Testei",
+    "Ainda não",
+    "Nem sabia que existe"
+   ]
+  },
+  {
+   "id": "e021",
+   "pergunta": "Em qual servidor você mais joga?",
+   "opcoes": [
+    "Twilly",
+    "Yorumi",
+    "Artix",
+    "Outro"
+   ]
+  },
+  {
+   "id": "e022",
+   "pergunta": "Você joga mais no PC ou no celular?",
+   "opcoes": [
+    "PC",
+    "Celular",
+    "Os dois",
+    "Tablet"
+   ]
+  },
+  {
+   "id": "e023",
+   "pergunta": "Há quanto tempo você joga AQW?",
+   "opcoes": [
+    "Menos de 1 ano",
+    "De 1 a 5 anos",
+    "De 5 a 10 anos",
+    "Mais de 10 anos"
+   ]
+  },
+  {
+   "id": "e024",
+   "pergunta": "O que deixaria o AQW melhor pra você?",
+   "opcoes": [
+    "Mais conteúdo de história",
+    "Menos farm repetitivo",
+    "Mais eventos",
+    "Melhor desempenho do jogo"
+   ]
+  },
+  {
+   "id": "e025",
+   "pergunta": "Você prefere quests de história ou farm de boss?",
+   "opcoes": [
+    "História",
+    "Boss",
+    "Os dois igualmente",
+    "Nenhum, só fashion"
+   ]
+  },
+  {
+   "id": "e026",
+   "pergunta": "Você já completou alguma classe lendária difícil de farmar?",
+   "opcoes": [
+    "Já, várias",
+    "Já, uma",
+    "Estou farmando",
+    "Ainda não"
+   ]
+  },
+  {
+   "id": "e027",
+   "pergunta": "Qual recompensa te motiva mais?",
+   "opcoes": [
+    "Item raro",
+    "Badge",
+    "Classe forte",
+    "Título e conquista"
+   ]
+  },
+  {
+   "id": "e028",
+   "pergunta": "Você costuma ajudar jogadores novos?",
+   "opcoes": [
+    "Sempre",
+    "Quando pedem",
+    "Raramente",
+    "Sou o novato"
+   ]
+  },
+  {
+   "id": "e029",
+   "pergunta": "Você usa guias para farmar?",
+   "opcoes": [
+    "Sempre",
+    "Só nos difíceis",
+    "Raramente",
+    "Nunca"
+   ]
+  },
+  {
+   "id": "e030",
+   "pergunta": "Qual formato de conteúdo você mais consome sobre AQW?",
+   "opcoes": [
+    "Vídeos longos",
+    "Shorts e Reels",
+    "Guias escritos",
+    "Lives"
+   ]
+  },
+  {
+   "id": "e031",
+   "pergunta": "Você prefere itens de AC ou de ouro?",
+   "opcoes": [
+    "AC",
+    "Ouro",
+    "Tanto faz",
+    "Só os de drop"
+   ]
+  },
+  {
+   "id": "e032",
+   "pergunta": "Qual é o seu maior objetivo no AQW?",
+   "opcoes": [
+    "Coleção completa",
+    "Classes no rank 10",
+    "Todas as badges",
+    "Só me divertir"
+   ]
+  },
+  {
+   "id": "e033",
+   "pergunta": "Quantas horas por semana você farma?",
+   "opcoes": [
+    "Menos de 3h",
+    "De 3h a 10h",
+    "De 10h a 20h",
+    "Mais de 20h"
+   ]
+  },
+  {
+   "id": "e034",
+   "pergunta": "Você já participou de um evento ao vivo dentro do jogo?",
+   "opcoes": [
+    "Vários",
+    "Um ou dois",
+    "Nunca",
+    "Não sabia que tinha"
+   ]
+  },
+  {
+   "id": "e035",
+   "pergunta": "Qual é a sua facção preferida para farmar rep?",
+   "opcoes": [
+    "Good ou Evil",
+    "Chaos",
+    "Lore",
+    "Outra"
+   ]
+  },
+  {
+   "id": "e036",
+   "pergunta": "Você monta seu visual com cor de armadura personalizada?",
+   "opcoes": [
+    "Sempre",
+    "Às vezes",
+    "Nunca",
+    "Nem sabia que dava"
+   ]
+  },
+  {
+   "id": "e037",
+   "pergunta": "Você acompanha a história principal do AQW?",
+   "opcoes": [
+    "Acompanho tudo",
+    "Só os pontos principais",
+    "Pulo as cutscenes",
+    "Não ligo pra história"
+   ]
+  },
+  {
+   "id": "e038",
+   "pergunta": "Qual dia da semana você mais joga?",
+   "opcoes": [
+    "Sexta (dia de release)",
+    "Sábado",
+    "Domingo",
+    "Durante a semana"
+   ]
+  },
+  {
+   "id": "e039",
+   "pergunta": "Você gostaria de um encontro da comunidade AQW BR?",
+   "opcoes": [
+    "Online, com certeza",
+    "Presencial seria demais",
+    "Talvez",
+    "Não"
+   ]
+  },
+  {
+   "id": "e040",
+   "pergunta": "O que você quer ver mais aqui no AQWBRASIL?",
+   "opcoes": [
+    "Mais guias",
+    "Mais notícias",
+    "Mais vídeos",
+    "Mais jogos e desafios"
+   ]
+  }
+ ]
+}
